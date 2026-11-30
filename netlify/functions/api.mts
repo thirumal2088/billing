@@ -567,6 +567,25 @@ async function route(req: Request): Promise<Response> {
     return json({ ok: true });
   }
 
+  // Optional WhatsApp setup metadata. Keys are never accepted or returned by this route.
+  if (path === "/api/settings/whatsapp-setup" && method === "GET") {
+    await requireAdmin(req);
+    const { rows } = await q("SELECT value FROM settings WHERE key = 'whatsapp_setup'");
+    return json({ setup: rows[0]?.value || null });
+  }
+  if (path === "/api/settings/whatsapp-setup" && method === "PUT") {
+    await requireAdmin(req);
+    const body = await readJson(req);
+    const setup = {
+      provider: String(body?.provider ?? "").trim().slice(0, 100),
+      phone: String(body?.phone ?? "").trim().slice(0, 20),
+      phoneId: String(body?.phoneId ?? "").trim().slice(0, 100),
+    };
+    if (setup.phone && !/^\+?[0-9\s-]{7,20}$/.test(setup.phone)) throw new HttpError(400, "Invalid business phone number.");
+    await q("INSERT INTO settings (key, value, updated_at) VALUES ('whatsapp_setup', $1::jsonb, NOW()) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW()", [JSON.stringify(setup)]);
+    return json({ ok: true, setup });
+  }
+
   // --- shared shop settings ---
   if (path === "/api/settings/shop" && method === "GET") {
     await requireStaff(req);
