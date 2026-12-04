@@ -68,7 +68,12 @@ function startInvoicePrint(){
 .customer-matches{display:grid;gap:5px;max-height:240px;overflow:auto;padding:6px;border:1px solid #cedaea;border-radius:8px}.customer-matches[hidden]{display:none}.customer-matches button{text-align:left;width:100%}</style><style id="rackquickcss">.rack-result{border:1px solid #d5e0ee;border-radius:12px;padding:14px;margin:12px 0;background:#f7faff}.rack-hero{font-size:clamp(30px,7vw,55px);font-weight:900;line-height:1.15;color:#133c73;margin:7px 0}.rack-result .actions{margin-top:10px}.rack-result .muted{font-size:13px}.rack-result button{margin:4px}.rack-tag{font-weight:700}.rack-result input{max-width:145px;display:inline-block}.rack-result .rack-line{display:flex;align-items:center;flex-wrap:wrap;gap:8px}</style><style>.stagebox{background:#f8fbff;border:1px solid #cbd8ea;border-radius:12px;padding:15px;margin:12px 0}.stage-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:9px 0}.stage-row input[type=text]{flex:1;min-width:125px}.stage-row .stage-note{flex:2;min-width:130px}.stage-row button{padding:8px}.stage-controls{display:flex;gap:8px;flex-wrap:wrap}.stagebox .muted{font-size:13px}</style><style id="dynamicprintstyle"></style><style>.loginscreen{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:16px;background:linear-gradient(110deg,#fc6b50,#ffc638,#25aa8a,#276ac4,#8139a7);overflow:auto}.loginscreen.hidden{display:none!important}.loginpanel{width:100%;max-width:400px;margin:0}.loginpanel h1{margin:0;font-size:24px}.loginpanel h2{margin:14px 0 4px}.loginpanel button{width:100%;margin-top:14px}.loginerror{color:#b53645;font-weight:600;min-height:1em;margin:10px 0 0}#userbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:13px;font-weight:600}#userbar button{padding:6px 11px}.syncpill{background:#ffffffd9;color:#0e284b;border-radius:20px;padding:4px 10px}.syncpill.offline{background:#ffe3e3;color:#8c1d2a}.importbox{border:1px solid #cbd8ea;background:#f8fbff;border-radius:12px;padding:14px;margin-top:10px}.importbox ul{margin:8px 0;padding-left:20px}.staffrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-bottom:1px solid #e1e8f0;padding:9px 0}.staffrow span{flex:1;min-width:180px}.staffrow button{padding:7px 10px}@media print{.loginscreen{display:none!important}}</style><style>
 #printdialog.hidden{display:none!important}
 @media print{#previewdialog{display:none!important}#printdialog{display:none!important}#invoiceprint{width:100%;min-height:0!important}#invoiceprint table{min-width:0!important;table-layout:fixed}#invoiceprint th,#invoiceprint td{overflow-wrap:anywhere}#invoiceprint img{max-width:100%}}
+#customerprint{display:none}
 @media screen{#printarea{display:none}}
+@media print{
+ #printarea[data-customer] #invoiceprint{display:none!important}
+ #printarea[data-customer] #customerprint{display:block;font-family:Arial,sans-serif}
+}
 @media screen {
   #previewpaper {
     width: 100%;
@@ -143,8 +148,8 @@ button.compact-bill-menu{min-width:32px;min-height:36px;padding:3px;color:#164d8
  .compact-bill-amounts .bill-payment-line{display:grid;justify-items:end;gap:0}
  button.compact-bill-menu,.compact-bill button.bill-edit{min-width:28px;padding-inline:2px}
 }
-#billactions,#paymentdialog{width:min(420px,calc(100% - 24px));padding:16px;border:1px solid #cbd9ea;border-radius:12px;color:inherit}
-#billactions::backdrop,#paymentdialog::backdrop{background:#10223b99}
+#billactions,#paymentdialog,#customerdetailsdialog{width:min(420px,calc(100% - 24px));padding:16px;border:1px solid #cbd9ea;border-radius:12px;color:inherit}
+#billactions::backdrop,#paymentdialog::backdrop,#customerdetailsdialog::backdrop{background:#10223b99}
 .bill-actions-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .bill-actions-heading h2{margin:0;overflow-wrap:anywhere}
 #billactionbuttons button{min-height:44px}
@@ -256,13 +261,22 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
   </div>
  </form>
 </dialog>
-<div id="printdialog" class="hidden" role="dialog" aria-modal="true" aria-label="Print invoice settings" style="position:fixed;inset:0;background:#10223b99;z-index:9999;display:flex;align-items:center;justify-content:center;padding:15px"><div class="panel" style="width:min(480px,100%);max-height:90vh;overflow:auto;margin:0"><h2>Invoice Print / PDF</h2><label>Paper Size</label><select id="paperpreset" onchange="updatePrintWidth()"><option value="a4">A4 Portrait — 210 × 297 mm</option><option value="58">Thermal 58 mm</option><option value="80">Thermal 80 mm (3-inch class)</option><option value="100">Thermal 100 mm (4-inch class)</option><option value="custom">Custom width (mm)</option></select><div id="customwidthbox" class="hidden"><label>Paper width in mm</label><input type="number" id="customwidth" min="40" max="210" value="80"></div><p class="muted">Select the matching paper size in your printer's Windows driver / browser print settings. For PDF, choose “Save as PDF” in the print destination.</p><div class="actions"><button onclick="startInvoicePrint()">Print / Save as PDF</button><button class="secondary" onclick="closePrintDialog()">Cancel</button></div></div></div><div id="previewdialog" class="hidden" role="dialog" aria-modal="true" aria-label="Invoice preview" style="position:fixed;inset:0;background:#10223bd9;z-index:9998;overflow:auto;padding:15px"><div style="max-width:850px;margin:auto"><div class="panel" style="position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px"><b style="flex:1">👁 Invoice Preview</b><button type="button" onclick="openPrintDialog()">🖨 Print / PDF</button><button type="button" style="background:#188653" onclick="whatsappCurrent()">💬 WhatsApp</button><button type="button" class="secondary" onclick="closeInvoicePreview()">Close ✕</button></div><section id="previewrack" class="panel hidden" aria-label="Rack">
+<dialog id="customerdetailsdialog" aria-labelledby="customerdetailstitle">
+ <h2 id="customerdetailstitle">Customer Details</h2>
+ <div id="customerdetailsrows"></div>
+ <div class="actions">
+  <button type="button" onclick="printCustomerDetails()">Print Details</button>
+  <button type="button" onclick="exportCustomerDetails()">Download Excel</button>
+  <button type="button" class="secondary" onclick="$('customerdetailsdialog').close()">Close</button>
+ </div>
+</dialog>
+<div id="printdialog" class="hidden" role="dialog" aria-modal="true" aria-label="Print invoice settings" style="position:fixed;inset:0;background:#10223b99;z-index:9999;display:flex;align-items:center;justify-content:center;padding:15px"><div class="panel" style="width:min(480px,100%);max-height:90vh;overflow:auto;margin:0"><h2>Invoice Print / PDF</h2><label>Paper Size</label><select id="paperpreset" onchange="updatePrintWidth()"><option value="a4">A4 Portrait — 210 × 297 mm</option><option value="58">Thermal 58 mm</option><option value="80">Thermal 80 mm (3-inch class)</option><option value="100">Thermal 100 mm (4-inch class)</option><option value="custom">Custom width (mm)</option></select><div id="customwidthbox" class="hidden"><label>Paper width in mm</label><input type="number" id="customwidth" min="40" max="210" value="80"></div><p class="muted">Select the matching paper size in your printer's Windows driver / browser print settings. For PDF, choose “Save as PDF” in the print destination.</p><div class="actions"><button onclick="startInvoicePrint()">Print / Save as PDF</button><button class="secondary" onclick="closePrintDialog()">Cancel</button></div></div></div><div id="previewdialog" class="hidden" role="dialog" aria-modal="true" aria-label="Invoice preview" style="position:fixed;inset:0;background:#10223bd9;z-index:9998;overflow:auto;padding:15px"><div style="max-width:850px;margin:auto"><div class="panel" style="position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px"><b style="flex:1">👁 Invoice Preview</b><button type="button" onclick="openPrintDialog()">🖨 Print / PDF</button><button type="button" style="background:#188653" onclick="whatsappCurrent()">💬 WhatsApp</button><button type="button" class="secondary" onclick="openCustomerDetails()">Customer Details</button><button type="button" class="secondary" onclick="closeInvoicePreview()">Close ✕</button></div><section id="previewrack" class="panel hidden" aria-label="Rack">
 <h3>Rack</h3><output id="previewracknumber" aria-live="polite"></output>
 <div id="previewrackactions" class="actions">
 <input id="previewrackinput" aria-label="Rack number" inputmode="numeric" placeholder="1–50 (blank = auto)" maxlength="24">
 <button type="button" onclick="savePreviewRack()">Save Rack</button>
 <button type="button" class="secondary" onclick="deliverPreviewBill()">Delivered</button>
-</div></section><div id="previewpaper" style="background:white;box-shadow:0 8px 30px #1115;border-radius:8px;overflow:auto"></div><p style="color:white;text-align:center">WhatsApp opens a prefilled message. Attach the saved PDF manually before sending.</p></div></div><div id="printarea"><div id="invoiceprint"></div></div><script>
+</div></section><div id="previewpaper" style="background:white;box-shadow:0 8px 30px #1115;border-radius:8px;overflow:auto"></div><p style="color:white;text-align:center">WhatsApp opens a prefilled message. Attach the saved PDF manually before sending.</p></div></div><div id="printarea"><div id="invoiceprint"></div><div id="customerprint"></div></div><script>
 const UPI='BHARATPE2C0Y0N0U1U34312@unitype',KEY='rainbow_billing_v3';let bills=[],currentType='order',editId=null,editVersion=null;const $=id=>document.getElementById(id),money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function persist(versions={}){
  for(const bill of bills){
   if(bill.type==='order'&&bill.status==='Delivered'){
@@ -620,6 +634,40 @@ function qrInto(el,amount,size=130){el.innerHTML='';if(typeof QRCode==='undefine
 function printInvoice(b){activePreviewBill=b;const shop=shopDetails();let a=amounts(b.items),rows=b.items.map((i,j)=>'<tr><td>'+(j+1)+'</td><td>'+esc(i.desc)+'</td><td>'+i.qty+'</td><td>'+money(i.rate)+'</td><td>'+money(i.qty*i.rate)+'</td></tr>').join('');let due=balance(b);$('invoiceprint').innerHTML='<div class="invoicehead"><div><img class="invoice-brand" src="assets/justhue-invoice-logo.webp" alt="JUSTHUE® — Wear Your Colour"></div><div style="text-align:center"><h1>'+esc(shop.shopname)+'</h1><small>RAINBOW GARMENTS PRODUCTION BY JUSTHUE®</small><p class="invsmall">T-Shirt Printing | Jersey & Sportswear | Corporate Tees | School / College / Teams</p></div><div class="invsmall"><b>GSTIN: '+esc(shop.shopgst)+'</b><br>☎ '+esc(shop.shopphone)+'<br>WhatsApp: 9042295343</div></div><h2 style="text-align:center">TAX INVOICE / <span lang="ta">வரி விலைப்பட்டியல்</span></h2><div class="invoicegrid"><div><b>Bill To / <span lang="ta">வாடிக்கையாளர்</span>:</b><p>'+esc(b.customer)+'<br>'+esc(b.mobile)+'</p>'+(isOrderBill(b)?'<b>Order Type / <span lang="ta">ஆர்டர் வகை</span>:</b> '+esc(billingTypeLabel(b))+(b.teamName?' — '+esc(b.teamName):'')+'<br>':'')+'<b>Remarks / <span lang="ta">குறிப்பு</span>:</b> '+esc(b.remarks)+'</div><div><span class="invoice-id-label"><span lang="ta">பில் எண்</span> / Invoice No.</span><strong class="invoice-number invoice-id-value">'+esc(b.no)+'</strong><b>Invoice Date / <span lang="ta">பில் தேதி</span>:</b> '+esc(b.date)+(isShopSale(b)?'<br><b>Shop Sale</b>'+(b.takenby?'<br><b>Billed By / <span lang="ta">பில் போட்டவர்</span>:</b> '+esc(b.takenby):''):'<br><b>Delivery Date / <span lang="ta">டெலிவரி தேதி</span>:</b> '+esc(b.delivery)+'<br><b>Status / <span lang="ta">நிலை</span>:</b> '+esc(b.status))+'</div></div><table class="invtable"><thead><tr><th>S.No</th><th>Description / <span lang="ta">பொருள்</span></th><th>Qty / <span lang="ta">எண்ணிக்கை</span></th><th>Rate (₹) / <span lang="ta">விலை (₹)</span></th><th>Amount (₹) / <span lang="ta">தொகை (₹)</span></th></tr></thead><tbody>'+rows+'</tbody></table><div class="totals"><div><span>Taxable Value / <span lang="ta">வரி விதிக்கத்தக்க தொகை</span></span><span>'+money(a.subtotal)+'</span></div><div><span>CGST</span><span>'+money(a.tax/2)+'</span></div><div><span>SGST</span><span>'+money(a.tax/2)+'</span></div><div><span>Discount / <span lang="ta">தள்ளுபடி</span></span><span>-'+money(b.discount||0)+'</span></div><div><span>Reward Redeemed / <span lang="ta">பயன்படுத்திய புள்ளிகள்</span></span><span>-'+money(b.redeemed||0)+'</span></div><div><span>Total Amount / <span lang="ta">மொத்தம்</span></span><span>'+money(b.total)+'</span></div><div><span>Paid / <span lang="ta">செலுத்தியது</span></span><span>'+money(paid(b))+'</span></div><div><span>Balance / <span lang="ta">மீதி</span></span><span>'+money(due)+'</span></div></div><div class="invfooter"><div class="invsmall"><b>BharatPe Fixed QR</b><br><img src="assets/bharatpe-fixed-qr.png" alt="Fixed payment QR"></div><div class="invsmall">📍 '+esc(shop.shopaddress).replace(/\r?\n/g,'<br>')+'<br>PIN: '+esc(shop.shoppin)+'</div></div><section class="invoice-design" hidden></section><p class="invoice-greeting" lang="ta">இந்த நாள் இனிய நாளாக அமைய வாழ்த்துக்கள்.<br>வாழ்க வையகம்!<br>வாழ்க வளமுடன்!</p>';openInvoicePreview();loadInvoiceDesigns(b)}
 
 let activePreviewBill=null;
+function customerDetailRows(bill){
+ const contact=bill.teamContact||{};
+ const customer=bill.customer==='Walk-in Customer'?'':bill.customer;
+ return [
+  ['Name',customer||bill.receiver||''],
+  ['Phone Number',bill.mobile||bill.receiverphone||''],
+  ['PIN Code',contact.pin||bill.pincode||''],
+  ['Town / Village',[...new Set([contact.town||bill.city,bill.village].filter(Boolean))].join(', ')]
+ ].map(([label,value])=>[label,String(value)]);
+}
+function customerDetailMarkup(bill){
+ return customerDetailRows(bill).map(([label,value])=>'<p><b>'+esc(label)+'</b><br>'+esc(value||'—')+'</p>').join('');
+}
+function openCustomerDetails(){
+ if(!activePreviewBill)return;
+ $('customerdetailsrows').innerHTML=customerDetailMarkup(activePreviewBill);
+ $('customerdetailsdialog').showModal();
+}
+function printCustomerDetails(){
+ if(!activePreviewBill)return;
+ $('customerdetailsdialog').close();
+ openPrintDialog('<h1>Customer Details</h1>'+customerDetailMarkup(activePreviewBill));
+}
+function exportCustomerDetails(){
+ const bill=activePreviewBill;
+ if(!bill)return;
+ if(typeof XLSX==='undefined'){alert('Excel export is unavailable. Reload the billing page and try again.');return}
+ const sheet=XLSX.utils.aoa_to_sheet(customerDetailRows(bill));
+ sheet['!cols']=[{wch:20},{wch:42}];
+ const book=XLSX.utils.book_new();
+ XLSX.utils.book_append_sheet(book,sheet,'Customer Details');
+ const suffix=String(bill.no||'Draft').replace(/[^a-z0-9-]/gi,'_');
+ XLSX.writeFile(book,'Customer_Details_'+suffix+'.xlsx');
+}
 function savedPreviewOrder(){
  return bills.find(b=>b===activePreviewBill&&isOrderBill(b));
 }
@@ -938,7 +986,12 @@ function printCourier(id){
 function exportMonthly(){let m=$('exportmonth').value,cat=$('exportcategory').value,type=$('exporttype').value,category=$('exportordercategory').value;if(!m)return alert('Select month');let rows=bills.filter(b=>b.date?.startsWith(m)&&(type==='all'||(isShopSale(b)?type==='direct':type==='order'))&&(category==='all'||(category==='shop'?isShopSale(b):isOrderBill(b)&&(b.orderCategory||'team')===category))&&(cat==='all'||(cat==='gst'?b.items.some(i=>Number(i.gst)>0):b.items.every(i=>Number(i.gst)===0))));let head=['Invoice','Date','Customer','Phone','Type','Order Category','Team Name','Taxable Value','Included GST','Discount Amount','Discount Coins','Total','Paid','Balance','Status'];let csv=[head,...rows.map(b=>[b.no,b.date,b.customer,b.mobile,b.type,b.type==='order'?billingTypeLabel(b):"",b.teamName||"",b.subtotal,b.tax,b.discount||0,b.redeemed||0,b.total,paid(b),balance(b),b.status])].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Rainbow_'+cat+'_'+m+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
 
 let printIsCourier=false;
-function openPrintDialog(){document.getElementById('printdialog').classList.remove('hidden');updatePrintWidth()}
+function openPrintDialog(customerContent=''){
+ $('customerprint').innerHTML=customerContent;
+ $('printarea').toggleAttribute('data-customer',Boolean(customerContent));
+ $('printdialog').classList.remove('hidden');
+ updatePrintWidth();
+}
 function closePrintDialog(){document.getElementById('printdialog').classList.add('hidden')}
 function updatePrintWidth(){document.getElementById('customwidthbox').classList.toggle('hidden',document.getElementById('paperpreset').value!=='custom')}
 async function startInvoicePrint(){
