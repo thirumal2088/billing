@@ -118,43 +118,38 @@ button.save-bill{display:block;width:min(100%,320px);margin:0 auto 14px;backgrou
 .rack-save-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px}
 .rack-save-row input{width:155px;max-width:100%;min-width:0}
 .order-queue{display:grid;gap:8px}
-.mobile-bills,.mobile-bill-row{display:none}
+.compact-bills{display:grid;gap:3px;max-width:900px}
+.compact-bill{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:5px;padding:4px 6px;border:1px solid #dce5ef;border-radius:8px;background:#f7faff}
+.compact-bill:nth-child(even){background:#eef4fa}
+button.compact-bill-summary{display:grid;gap:2px;min-width:0;min-height:40px;padding:2px 0;background:transparent;color:inherit;text-align:left}
+.compact-bill-summary small{font-size:11px;color:#50637b}
+.compact-bill-summary strong{font-size:13px}
+.compact-bill-summary small,.compact-bill-summary strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.compact-bill-amounts{display:grid;justify-items:end;gap:2px;font-size:12px;font-variant-numeric:tabular-nums}
+.compact-bill-amounts strong{font-size:14px}
+.compact-bill-amounts .bill-tax{color:#50637b;font-size:10px;margin-right:5px}
+.compact-bill-amounts .bill-payment-line{display:flex;align-items:center;gap:5px;white-space:nowrap}
+button.compact-bill-menu{min-width:32px;min-height:36px;padding:3px;color:#164d8c;background:transparent;font-size:19px}
+@media screen and (max-width:420px){
+ .compact-bill{gap:3px;padding-inline:3px}
+ .compact-bill-amounts{font-size:11px}
+ .compact-bill-amounts strong{font-size:13px}
+ .compact-bill-amounts .bill-payment-line{display:grid;justify-items:end;gap:0}
+ button.compact-bill-menu,.compact-bill button.bill-edit{min-width:28px;padding-inline:2px}
+}
 #billactions,#paymentdialog{width:min(420px,calc(100% - 24px));padding:16px;border:1px solid #cbd9ea;border-radius:12px;color:inherit}
 #billactions::backdrop,#paymentdialog::backdrop{background:#10223b99}
 .bill-actions-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .bill-actions-heading h2{margin:0;overflow-wrap:anywhere}
 #billactionbuttons button{min-height:44px}
 .bill-list-totals{display:flex;flex-wrap:wrap;gap:5px 12px;margin:8px 0;font-size:13px}
-.bill-finances{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:4px;align-items:center;padding:0 8px 5px;font-size:12px}
-.bill-finances span,.bill-finances button{min-width:0;overflow-wrap:anywhere}
-.bill-finances small,.bill-table-amount small{display:block}
-button.invoice-balance{background:transparent;color:#164d8c;text-align:left;text-decoration:underline;padding:2px 0;font:inherit}
+button.invoice-balance{background:#fff0ce;color:#624000;text-align:center;min-height:26px;padding:3px 6px;font:inherit;border-radius:8px;text-decoration:underline}
 button.bill-edit{color:#164d8c;background:transparent;padding:4px;min-width:32px;min-height:34px}
 #paymentdialog .actions{margin-top:12px}
 #paymenthistory{font-size:13px;max-height:130px;overflow:auto}
 #billingstaffentry .staff-removal{display:flex;gap:6px;align-items:center;margin-top:8px}
 #billingstaffentry .staff-removal select{min-width:0}
 #billingstaffentry .staff-removal button{white-space:nowrap}
-@media screen and (max-width:720px){
- .desktop-bills,.dashboard-bill-card{display:none}
- .mobile-bills,#recent{display:grid;gap:6px}
- .mobile-bill-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:3px}
- button.mobile-bill-summary{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:7px;width:100%;min-width:0;min-height:44px;padding:7px 9px;background:transparent;color:inherit;text-align:left;font-size:13px}
- .mobile-bill-summary strong,.mobile-bill-summary span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
- .mobile-bill-row .bill-finances{grid-column:1/-1}
- .mobile-bill-row button.invoice-balance{min-height:34px}
- button.mobile-bill-menu{min-width:44px;min-height:44px;padding:4px;font-size:20px}
- .mobile-bill-row{border:1px solid #cbd9ea;border-radius:8px}
-}
-.order-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:12px;border:1px solid #cbd9ea;border-radius:10px;overflow-wrap:anywhere}
-.order-card button{min-height:44px}
-.order-card p{margin:4px 0}
-.queue-pending{background:#fff4b8}.queue-cut{background:#ffdfbd}.queue-packed{background:#dceaff}.queue-delivered{background:#d9f4df}
-.diary-row{display:grid;grid-template-columns:25px minmax(0,1fr) minmax(0,.7fr) minmax(0,1.8fr);gap:6px;align-items:center;margin:6px 0}
-.diary-row input{min-width:0;padding:8px}
-.invoice-design figure{margin:8px 0;break-inside:avoid;text-align:center}
-.invoice-design img{display:block;width:auto;height:auto;max-width:100%;max-height:105mm;margin:auto;object-fit:contain}
-.invoice-greeting{text-align:center;font-size:.9em;line-height:1.5;margin:8px 0;break-inside:avoid}
 @media(max-width:600px){
  .order-card{grid-template-columns:minmax(0,1fr)}
  .order-card .actions{margin:4px 0}
@@ -381,9 +376,9 @@ function assignRack(id,input=''){
 function clearRack(id){let b=bills.find(x=>x.id===id);if(!b||!confirm('Clear this rack assignment?'))return;b.rackNo='';if(b.status==='Ready in Rack')b.status='Packing Completed';persist();renderDashboard()}
 function markRackDelivered(id){let b=bills.find(x=>x.id===id);if(!b||!confirm('Confirm parcel handed over to customer?'))return;b.status='Delivered';persist();renderDashboard();renderHistory();renderCredit();return true}
 function renderDashboard(){let orders=bills.filter(b=>b.type==='order'),direct=bills.filter(b=>b.type==='direct');$('stats').innerHTML=[['Order Sales',orders.reduce((s,b)=>s+b.total,0)],['Direct Sales',direct.reduce((s,b)=>s+b.total,0)],['Total Collection',bills.reduce((s,b)=>s+paid(b),0)],['Credit Balance',bills.reduce((s,b)=>s+balance(b),0)]].map(([k,v])=>'<div class="stat">'+k+'<b>'+money(v)+'</b></div>').join('');let pending=bills.filter(b=>b.type==='order'&&b.status==='Pending Bills').reverse();$('pendingcount').textContent=pending.length+' pending';let q=$('dashsearch').value.trim().toLowerCase();rackQuickResults(q);const matches=q?bills.filter(b=>searchBill(b,q)).reverse():[];
- $('dashresults').innerHTML=q?'<h3>Search Results</h3>'+billListTotals(matches)+'<div class="order-queue">'+matches.map(b=>dashboardCard(b,false)).join('')+'</div>':'';
+ $('dashresults').innerHTML=q?'<h3>Search Results</h3>'+billListTotals(matches)+'<div class="compact-bills">'+matches.map(b=>dashboardBillRow(b,false)).join('')+'</div>':'';
  const visible=pending.filter(b=>!skippedPending.has(b.id)).slice(0,10);
- $('pendingrows').innerHTML=visible.length?billListTotals(visible)+'<div class="order-queue">'+visible.map(b=>dashboardCard(b,true)).join('')+'</div>':'<p class="muted">No pending bills to show.</p>';$('recent').innerHTML=bills.length?tableBills(bills.slice(-6).reverse()):'<p>No bills yet.</p>'}
+ $('pendingrows').innerHTML=visible.length?billListTotals(visible)+'<div class="compact-bills">'+visible.map(b=>dashboardBillRow(b,true)).join('')+'</div>':'<p class="muted">No pending bills to show.</p>';$('recent').innerHTML=bills.length?billList(bills.slice(-6).reverse()):'<p>No bills yet.</p>'}
 const statuses=['Pending Bills','Packing Completed','Ready in Rack','Courier / Bus','Delivered'];function statusSelect(b){return b.type==='direct'?'<span class="pill">Direct Sale</span>':'<select aria-label="Move status" onchange="moveStatus(\''+b.id+'\',this.value)">'+statuses.map(s=>'<option '+(b.status===s?'selected':'')+'>'+s+'</option>').join('')+'</select>'}function rackButton(b){
  if(b.type!=='order'||b.status==='Delivered')return '';
  const action='assignRack('+JSON.stringify(b.id)+')';
@@ -396,19 +391,13 @@ function historyBillActions(bill){
   (bill.type==='order'?orderButton('openStages',bill,'Stages','secondary')+' ':'')+
   (balance(bill)>0.009?orderButton('addPayment',bill,'+ Payment','secondary'):'');
 }
-function tableBills(arr,numberRows=false){
+function billList(arr,numberRows=false){
  const serialNumbers=numberRows?new Map(bills.map((bill,index)=>[bill,index+1])):null;
- const desktopRows=arr.map(b=>'<tr'+(b.type==='order'?' class="'+queueClass(b)+'"':'')+'>'+
-  (numberRows?'<td>'+serialNumbers.get(b)+'</td>':'')+'<td>'+billEditButton(b)+esc(b.no)+'</td><td>'+esc(b.date)+
-  '</td><td>'+esc(b.customer)+'</td><td>'+esc(billingTypeLabel(b))+'</td><td class="bill-table-amount">'+money(b.total)+
-  '<small>'+billQuantity(b)+' pcs · Paid '+money(paid(b))+'</small></td><td>'+billBalanceButton(b)+'</td><td>'+statusSelect(b)+'</td><td>'+historyBillActions(b)+'</td></tr>').join('');
- const mobileRows=arr.map(b=>mobileBillRow(b,historyBillActions(b))).join('');
- return billListTotals(arr)+'<div class="desktop-bills scroll"><table><thead><tr>'+
-  (numberRows?'<th scope="col">S.No</th>':'')+
-  '<th>Bill</th><th>Date</th><th>Customer</th><th>Type</th><th>Total</th><th>Balance</th><th>Move Status</th><th>Actions</th></tr></thead><tbody>'+
-  desktopRows+'</tbody></table></div><div class="mobile-bills">'+mobileRows+'</div>';
+ return billListTotals(arr)+'<div class="compact-bills">'+
+  arr.map(bill=>compactBillRow(bill,historyBillActions(bill),serialNumbers?.get(bill))).join('')+
+  '</div>';
 }
-function renderHistory(){let type=$('filtertype').value,status=$('filterstatus').value,q=$('filtersearch').value.toLowerCase(),category=$('filterordercategory').value;let arr=bills.filter(b=>(type==='all'||b.type===type)&&(status==='all'||b.status===status)&&(category==='all'||(b.type==='order'&&(b.orderCategory||'team')===category))&&searchBill(b,q));$('historyrows').innerHTML=tableBills(arr,true)}function renderCredit(){$('creditrows').innerHTML=tableBills(bills.filter(b=>balance(b)>0.009).reverse())}function moveStatus(id,s){let b=bills.find(x=>x.id===id);if(!b||b.type==='direct')return;if(s==='Ready in Rack'){
+function renderHistory(){let type=$('filtertype').value,status=$('filterstatus').value,q=$('filtersearch').value.toLowerCase(),category=$('filterordercategory').value;let arr=bills.filter(b=>(type==='all'||b.type===type)&&(status==='all'||b.status===status)&&(category==='all'||(b.type==='order'&&(b.orderCategory||'team')===category))&&searchBill(b,q));$('historyrows').innerHTML=billList(arr,true)}function renderCredit(){$('creditrows').innerHTML=billList(bills.filter(b=>balance(b)>0.009).reverse())}function moveStatus(id,s){let b=bills.find(x=>x.id===id);if(!b||b.type==='direct')return;if(s==='Ready in Rack'){
  if(!reserveRack(b)){renderHistory();renderDashboard();renderCredit();return}
  }else b.status=s;
  persist();renderHistory();renderDashboard();renderCredit()}
@@ -543,24 +532,31 @@ function billBalanceButton(bill,label=''){
  return '<button class="invoice-balance" type="button" aria-label="Add payment for bill '+esc(bill.no)+
   ', balance '+money(due)+'" onclick="'+productionAction('addPayment',bill)+'">'+text+'</button>';
 }
-function billFinances(bill){
- return '<div class="bill-finances"><span>'+billQuantity(bill)+' pcs</span><span><small>Total</small>'+money(bill.total)+
-  '</span><span><small>Paid</small>'+money(paid(bill))+'</span>'+billBalanceButton(bill,'<small>Balance</small>')+'</div>';
-}
-function mobileBillRow(bill,actions){
- return '<div class="mobile-bill-row '+(bill.type==='order'?queueClass(bill):'')+'">'+billEditButton(bill)+
-  '<button type="button" class="mobile-bill-summary" onclick="openBillActions(this)" aria-haspopup="dialog">'+
-  '<strong>'+esc(bill.no)+'</strong><span>'+esc(bill.customer)+'</span></button>'+
-  '<button type="button" class="mobile-bill-menu secondary" onclick="openBillActions(this)" aria-haspopup="dialog" aria-label="Actions for bill '+esc(bill.no)+'">⋯</button>'+billFinances(bill)+
-  '<template><p>'+[bill.date,billingTypeLabel(bill),villageName(bill),latestProcess(bill)].filter(Boolean).map(esc).join(' · ')+
-  '</p><p>Balance '+money(balance(bill))+'</p>'+statusSelect(bill)+'</template>'+
-  '<template><div class="actions">'+actions+'</div></template></div>';
+function compactBillRow(bill,actions,serial){
+ const items=bill.items||[];
+ const description=items.map(item=>item.desc).filter(Boolean).join(', ');
+ const subtitle=[bill.customer,billQuantity(bill)+' pcs',description].filter(Boolean).join(' · ');
+ const taxable=items.some(item=>Number(item.gst)>0);
+ const details=[serial?'#'+serial:'',bill.date,billingTypeLabel(bill),villageName(bill),latestProcess(bill)].filter(Boolean);
+ const due=balance(bill);
+ return '<article class="compact-bill">'+billEditButton(bill)+
+  '<button type="button" class="compact-bill-summary" onclick="openBillActions(this)" aria-haspopup="dialog">'+
+  '<small>'+esc(bill.no)+'</small><strong title="'+esc(subtitle)+'">'+esc(subtitle)+'</strong></button>'+
+  '<div class="compact-bill-amounts"><div><span class="bill-tax">'+(taxable?'GST':'NO GST')+
+  '</span><strong aria-label="Total '+money(bill.total)+'">'+money(bill.total)+'</strong></div>'+
+  '<div class="bill-payment-line"><span>Paid '+money(paid(bill))+'</span>'+
+  (due>=0.01?billBalanceButton(bill,'Due '):'<span>Fully paid</span>')+'</div></div>'+
+  '<button type="button" class="compact-bill-menu" onclick="openBillActions(this)" aria-haspopup="dialog" aria-label="Actions for bill '+esc(bill.no)+'">⋯</button>'+
+  '<template><p><strong>'+esc(bill.customer)+'</strong></p><p>'+details.map(esc).join(' · ')+'</p>'+
+  (description?'<p>'+esc(description)+'</p>':'')+
+  '<p>'+billQuantity(bill)+' pcs · Total '+money(bill.total)+' · Paid '+money(paid(bill))+' · Balance '+money(due)+'</p>'+
+  statusSelect(bill)+'</template><template><div class="actions">'+actions+'</div></template></article>';
 }
 function openBillActions(button){
- const row=button.closest('.mobile-bill-row');
+ const row=button.closest('.compact-bill');
  const [details,actions]=row.querySelectorAll('template');
- const summary=row.querySelector('.mobile-bill-summary');
- $('billactiontitle').textContent=summary.children[0].textContent+' · '+summary.children[1].textContent;
+ const summary=row.querySelector('.compact-bill-summary');
+ $('billactiontitle').textContent=summary.children[0].textContent;
  $('billactiondetails').replaceChildren(details.content.cloneNode(true));
  $('billactionbuttons').replaceChildren(actions.content.cloneNode(true));
  $('billactions').showModal();
@@ -570,13 +566,12 @@ $('billactionbuttons').addEventListener('click',event=>{
  if(event.target.closest('button'))$('billactions').close();
 },true);
 $('billactiondetails').addEventListener('change',()=>$('billactions').close(),true);
-function dashboardCard(bill,allowSkip){
+function dashboardBillRow(bill,allowSkip){
  const rack=esc('assignRack('+JSON.stringify(bill.id)+',this.previousElementSibling.value)');
  const assign=bill.type==='order'&&bill.status!=='Delivered'?
   '<div class="rack-save-row"><input aria-label="Rack number" inputmode="numeric" placeholder="1–50 (blank = auto)"><button type="button" onclick="'+rack+'">Save Rack</button></div>':'';
  const actions=orderButton('printBill',bill,'Preview')+orderButton('sendWhatsApp',bill,'WhatsApp')+assign+(allowSkip?orderButton('skipPending',bill,'Skip'):'');
- return '<div class="dashboard-bill-card">'+orderCard(bill,billEditButton(bill)+billFinances(bill)+statusSelect(bill),actions)+
-  '</div>'+mobileBillRow(bill,actions);
+ return compactBillRow(bill,actions);
 }
 function isCustomOrder(bill){
  return bill.type==='order'&&['team','single'].includes(bill.orderCategory||'team');
