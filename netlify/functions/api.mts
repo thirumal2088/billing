@@ -161,6 +161,17 @@ async function createSession(staffId: number) {
 // ---------- bills ----------
 const prefixFor = (type: string) => (type === "order" ? "RS" : "DS");
 
+function normalizeFulfillment(bill: any) {
+  if (bill.type === "direct" || bill.orderCategory === "shop") {
+    delete bill.rackNo;
+    delete bill.lastRackNo;
+    bill.status = "Shop Sale";
+  } else if (bill.type === "order" && bill.status === "Delivered") {
+    delete bill.rackNo;
+    delete bill.lastRackNo;
+  }
+}
+
 function rackSlot(value: unknown): number {
   const match = /^(?:(?:rack|r)\s*[-#]?\s*)?(\d+)$/i.exec(String(value ?? "").trim());
   const number = match ? Number(match[1]) : 0;
@@ -183,10 +194,7 @@ function cleanBill(input: any): any {
     if (!p || typeof p !== "object" || !Number.isFinite(Number(p.amount))) throw new HttpError(400, "Invalid payment entry.");
     p.amount = Number(p.amount);
   }
-  if (bill.type === "order" && bill.status === "Delivered") {
-    delete bill.rackNo;
-    delete bill.lastRackNo;
-  }
+  normalizeFulfillment(bill);
   if (JSON.stringify(bill).length > MAX_BILL_BYTES) throw new HttpError(413, "This bill is too large to save.");
   return bill;
 }
@@ -202,10 +210,11 @@ async function nextInvoiceNumber(c: Client, type: string): Promise<string> {
 
 async function rackTaken(c: Client, bill: any): Promise<boolean> {
   const slot = rackSlot(bill.rackNo);
-  if (bill.type !== "order" || bill.status === "Delivered" || !slot) return false;
+  if (bill.type !== "order" || bill.orderCategory === "shop" || bill.status === "Delivered" || !slot) return false;
   const { rows } = await c.query(
     `SELECT body->>'rackNo' AS rack FROM bills
      WHERE id <> $1 AND type = 'order' AND COALESCE(body->>'status','') <> 'Delivered'
+       AND COALESCE(body->>'orderCategory','') <> 'shop'
        AND COALESCE(body->>'rackNo','') <> ''`,
     [bill.id],
   );
@@ -243,6 +252,8 @@ async function saveBills(staff: Staff, changes: any[]) {
           throw new HttpError(409, `Another staff member just updated ${existing.no}. The latest copy has been loaded — please make your change again.`);
         bill.no = existing.no;
         bill.type = existing.type;
+        if (existing.body.orderCategory === "shop") bill.orderCategory = "shop";
+        normalizeFulfillment(bill);
         const oldPayments = Array.isArray(existing.body.payments) ? existing.body.payments : [];
         const kept = oldPayments.every((p: any, i: number) => stable(p) === stable(bill.payments[i]));
         if (!kept) throw new HttpError(400, "Existing payment entries cannot be removed or changed.");
