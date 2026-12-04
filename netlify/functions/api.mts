@@ -516,8 +516,7 @@ async function route(req: Request): Promise<Response> {
       q(`SELECT value FROM settings WHERE key = 'billing_staff_names'`),
     ]);
     const seq = rows.reduce((max, row) => Math.max(max, Number(row.change_seq)), since);
-    const billingStaffNames = Object.values(settingsRows[0]?.value ?? {}).map(String);
-    return json({ bills: rows.map(billRow), seq, billingStaffNames });
+    return json({ bills: rows.map(billRow), seq, billingStaff: settingsRows[0]?.value ?? {} });
   }
   if (path === "/api/bills" && method === "POST") {
     const staff = await requireStaff(req);
@@ -576,11 +575,11 @@ async function route(req: Request): Promise<Response> {
     const { rows } = await q(
       `INSERT INTO settings (key, value, updated_at)
        VALUES ('billing_staff_names', jsonb_build_object($1::text, $2::text), NOW())
-       ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value || settings.value, updated_at = NOW()
-       RETURNING value ->> $1::text AS name`,
-      [key, name],
+       ON CONFLICT (key) DO UPDATE SET value = settings.value || EXCLUDED.value, updated_at = NOW()
+       RETURNING value`,
+      [key, body.remove === true ? null : name],
     );
-    return json({ name: rows[0].name });
+    return json({ billingStaff: rows[0].value });
   }
 
   // --- shared shop settings ---
