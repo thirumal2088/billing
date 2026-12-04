@@ -511,12 +511,13 @@ async function route(req: Request): Promise<Response> {
   if (path === "/api/bills" && method === "GET") {
     await requireStaff(req);
     const since = Math.max(0, Number(url.searchParams.get("since")) || 0);
-    const { rows } = await q(
-      `SELECT body, version, sequence, change_seq FROM bills WHERE change_seq > $1 ORDER BY sequence`,
-      [since],
-    );
+    const [{ rows }, { rows: settingsRows }] = await Promise.all([
+      q(`SELECT body, version, sequence, change_seq FROM bills WHERE change_seq > $1 ORDER BY sequence`, [since]),
+      q(`SELECT value FROM settings WHERE key = 'billing_staff_names'`),
+    ]);
     const seq = rows.reduce((max, row) => Math.max(max, Number(row.change_seq)), since);
-    return json({ bills: rows.map(billRow), seq });
+    const billingStaffNames = Object.values(settingsRows[0]?.value ?? {}).map(String);
+    return json({ bills: rows.map(billRow), seq, billingStaffNames });
   }
   if (path === "/api/bills" && method === "POST") {
     const staff = await requireStaff(req);
@@ -565,6 +566,21 @@ async function route(req: Request): Promise<Response> {
     await q(`DELETE FROM attachments WHERE id = $1`, [id]);
     await files().delete(id);
     return json({ ok: true });
+  }
+
+  if (path === "/api/settings/billing-staff" && method === "POST") {
+    await requireStaff(req);
+    const body = await readJson(req);
+    const name = checkName(body?.name);
+    const key = name.toLowerCase();
+    const { rows } = await q(
+      `INSERT INTO settings (key, value, updated_at)
+       VALUES ('billing_staff_names', jsonb_build_object($1::text, $2::text), NOW())
+       ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value || settings.value, updated_at = NOW()
+       RETURNING value ->> $1::text AS name`,
+      [key, name],
+    );
+    return json({ name: rows[0].name });
   }
 
   // --- shared shop settings ---
