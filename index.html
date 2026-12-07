@@ -229,7 +229,7 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
 </div></section>
 <section id="history" class="page"><div class="panel"><h2>Order Bill History</h2><div class="grid"><div><label>Customer Order Category</label><select id="filterordercategory" onchange="renderHistory()"><option value="all">All Orders</option><option value="team">Team Orders</option><option value="single">Single Orders</option></select></div><div><label>Order Status</label><select id="filterstatus" onchange="renderHistory()"><option value="all">All Statuses</option><option>Pending Bills</option><option>Packing Completed</option><option>Ready in Rack</option><option>Courier / Bus</option><option>Delivered</option></select></div><div><label>Search</label><input id="filtersearch" oninput="renderHistory()" placeholder="Bill no / customer / mobile"></div></div><div id="historyrows" class="scroll"></div></div></section>
 <section id="production" class="page"><div class="panel"><h2>உற்பத்தி</h2><div id="productionqueues"></div><div id="stageeditor" hidden></div></div></section><section id="credit" class="page"><div class="panel"><h2>Credit List — Orders & Shop Sales</h2><div id="creditrows" class="scroll"></div></div></section>
-<section id="reports" class="page"><div class="panel"><h2>Monthly GST / Normal Bill Export</h2><div class="grid"><div><label>Month</label><input id="exportmonth" type="month"></div><div><label>Category</label><select id="exportcategory"><option value="gst">GST Bills</option><option value="normal">Normal Bills (No GST)</option><option value="all">All Bills</option></select></div><div><label>Order Category</label><select id="exportordercategory"><option value="all">All Order Types</option><option value="team">Team Orders</option><option value="single">Single Orders</option><option value="shop">Shop Sale</option></select></div><div><label>Billing Type</label><select id="exporttype"><option value="all">Both</option><option value="order">Custom Orders</option><option value="direct">Shop Sales</option></select></div></div><button onclick="exportMonthly()">Export Excel-compatible CSV</button><p class="muted">CSV opens in Excel. For PDF, use browser Print → Save as PDF from the invoice.</p></div></section><section id="settings" class="page"><div class="panel"><h2>Shop / Sender Details</h2><div class="grid"><div><label>Shop Name</label><input id="shopname" value="RAINBOW SPORTS"></div><div><label>Shop Phone</label><input id="shopphone" value="9943295343"></div><div><label>Full Address</label><textarea id="shopaddress">Bommidi, Pappireddipatti Taluk, Dharmapuri District, Tamil Nadu</textarea></div><div><label>Shop PIN Code</label><input id="shoppin" value="635301" inputmode="numeric" maxlength="6"></div><div><label>GSTIN (verify)</label><input id="shopgst" value="33ALFPT8682N1Z9" maxlength="15"></div></div><button onclick="saveShop()">Save Shop Details</button><h3>Billing Staff Names</h3><p id="billingstafflist"></p><h2>Payment QR Settings</h2><p>UPI ID (locked in this version): <b>BHARATPE2C0Y0N0U1U34312@unitype</b></p><p class="muted">Fixed QR is the original BharatPe QR image. Amount QR uses a UPI payment URI and should be tested with a small payment before use. QR scanning does not automatically confirm payment.</p><div class="qrrow"><div class="qrbox"><img id="fixedqr" src="assets/bharatpe-fixed-qr.png" alt="Original BharatPe QR"><div>Fixed QR</div></div><div><label>Custom Amount ₹</label><input id="qramount" type="number" min="0" value="1" oninput="makeQR()"><div id="dynamicqr"></div><div>Amount QR</div></div></div><hr><h3>Backup / Import</h3><div class="actions"><button onclick="backup()">Download JSON Backup</button><button class="secondary" onclick="document.getElementById('restorefile').click()">Import JSON Backup (safe)</button><button class="secondary" onclick="importBrowserBills()">Import bills saved in this browser</button><input type="file" id="restorefile" accept=".json,application/json" class="hidden" onchange="restoreBackup(event)"></div><p class="muted">All PCs and mobile phones now share one secure online database. Import never replaces or deletes anything: bills already in the shared database are skipped, and you see a summary before anything is added. Old bills saved inside this browser are left untouched.</p><div id="importpanel" class="importbox hidden" aria-live="polite"></div></div><div class="panel"><h2>My Account</h2><p id="accountinfo" class="muted"></p><div class="grid"><div><label>Current Password</label><input id="pwcurrent" type="password" autocomplete="current-password"></div><div><label>New Password (min 8 characters)</label><input id="pwnext" type="password" autocomplete="new-password"></div></div><div class="actions"><button onclick="changePassword()">Change Password</button><button class="secondary" onclick="signOut()">Sign out</button></div></div><div class="panel hidden" id="staffpanel"><h2>Staff Logins (Admin)</h2><p class="muted">Each staff member signs in with their own mobile number and password. Disabled staff are signed out immediately.</p><div id="stafflist"></div><h3>Add Staff Login</h3><div class="grid"><div><label>Name</label><input id="newstaffname" maxlength="80"></div><div><label>Mobile Number</label><input id="newstaffmobile" inputmode="tel" maxlength="14"></div><div><label>Password (min 8 characters)</label><input id="newstaffpassword" type="password" autocomplete="new-password"></div><div><label>Role</label><select id="newstaffrole"><option value="staff">Staff</option><option value="admin">Admin</option></select></div></div><button onclick="addStaff()">Add Staff Login</button></div></section>
+<section id="reports" class="page"><div class="panel"><h2>Customer Details</h2><button type="button" onclick="exportAllCustomerDetails()">Download Customer Details Excel</button></div><div class="panel"><h2>Monthly GST / Normal Bill Export</h2><div class="grid"><div><label>Month</label><input id="exportmonth" type="month"></div><div><label>Category</label><select id="exportcategory"><option value="gst">GST Bills</option><option value="normal">Normal Bills (No GST)</option><option value="all">All Bills</option></select></div><div><label>Order Category</label><select id="exportordercategory"><option value="all">All Order Types</option><option value="team">Team Orders</option><option value="single">Single Orders</option><option value="shop">Shop Sale</option></select></div><div><label>Billing Type</label><select id="exporttype"><option value="all">Both</option><option value="order">Custom Orders</option><option value="direct">Shop Sales</option></select></div></div><button onclick="exportMonthly()">Export Excel-compatible CSV</button><p class="muted">CSV opens in Excel. For PDF, use browser Print → Save as PDF from the invoice.</p></div></section><section id="settings" class="page"><div class="panel"><h2>Shop / Sender Details</h2><div class="grid"><div><label>Shop Name</label><input id="shopname" value="RAINBOW SPORTS"></div><div><label>Shop Phone</label><input id="shopphone" value="9943295343"></div><div><label>Full Address</label><textarea id="shopaddress">Bommidi, Pappireddipatti Taluk, Dharmapuri District, Tamil Nadu</textarea></div><div><label>Shop PIN Code</label><input id="shoppin" value="635301" inputmode="numeric" maxlength="6"></div><div><label>GSTIN (verify)</label><input id="shopgst" value="33ALFPT8682N1Z9" maxlength="15"></div></div><button onclick="saveShop()">Save Shop Details</button><h3>Billing Staff Names</h3><p id="billingstafflist"></p><h2>Payment QR Settings</h2><p>UPI ID (locked in this version): <b>BHARATPE2C0Y0N0U1U34312@unitype</b></p><p class="muted">Fixed QR is the original BharatPe QR image. Amount QR uses a UPI payment URI and should be tested with a small payment before use. QR scanning does not automatically confirm payment.</p><div class="qrrow"><div class="qrbox"><img id="fixedqr" src="assets/bharatpe-fixed-qr.png" alt="Original BharatPe QR"><div>Fixed QR</div></div><div><label>Custom Amount ₹</label><input id="qramount" type="number" min="0" value="1" oninput="makeQR()"><div id="dynamicqr"></div><div>Amount QR</div></div></div><hr><h3>Backup / Import</h3><div class="actions"><button onclick="backup()">Download JSON Backup</button><button class="secondary" onclick="document.getElementById('restorefile').click()">Import JSON Backup (safe)</button><button class="secondary" onclick="importBrowserBills()">Import bills saved in this browser</button><input type="file" id="restorefile" accept=".json,application/json" class="hidden" onchange="restoreBackup(event)"></div><p class="muted">All PCs and mobile phones now share one secure online database. Import never replaces or deletes anything: bills already in the shared database are skipped, and you see a summary before anything is added. Old bills saved inside this browser are left untouched.</p><div id="importpanel" class="importbox hidden" aria-live="polite"></div></div><div class="panel"><h2>My Account</h2><p id="accountinfo" class="muted"></p><div class="grid"><div><label>Current Password</label><input id="pwcurrent" type="password" autocomplete="current-password"></div><div><label>New Password (min 8 characters)</label><input id="pwnext" type="password" autocomplete="new-password"></div></div><div class="actions"><button onclick="changePassword()">Change Password</button><button class="secondary" onclick="signOut()">Sign out</button></div></div><div class="panel hidden" id="staffpanel"><h2>Staff Logins (Admin)</h2><p class="muted">Each staff member signs in with their own mobile number and password. Disabled staff are signed out immediately.</p><div id="stafflist"></div><h3>Add Staff Login</h3><div class="grid"><div><label>Name</label><input id="newstaffname" maxlength="80"></div><div><label>Mobile Number</label><input id="newstaffmobile" inputmode="tel" maxlength="14"></div><div><label>Password (min 8 characters)</label><input id="newstaffpassword" type="password" autocomplete="new-password"></div><div><label>Role</label><select id="newstaffrole"><option value="staff">Staff</option><option value="admin">Admin</option></select></div></div><button onclick="addStaff()">Add Staff Login</button></div></section>
 </main>
 <dialog id="billactions" aria-labelledby="billactiontitle">
  <div class="bill-actions-heading">
@@ -707,16 +707,36 @@ function printInvoice(b){activePreviewBill=b;const shop=shopDetails();let a=amou
 let activePreviewBill=null;
 function customerDetailRows(bill){
  const contact=bill.teamContact||{};
- const customer=bill.customer==='Walk-in Customer'?'':bill.customer;
+ const name=bill.customer==='Walk-in Customer'?'':bill.customer;
+ const suffix=aadhaarSuffix(contact.aadhaar);
  return [
-  ['Name',customer||bill.receiver||''],
-  ['Phone Number',bill.mobile||bill.receiverphone||''],
-  ['PIN Code',contact.pin||bill.pincode||''],
-  ['Town / Village',[...new Set([contact.town||bill.city,bill.village].filter(Boolean))].join(', ')]
- ].map(([label,value])=>[label,String(value)]);
+  ['Name',name||bill.receiver],
+  ['Phone Number',bill.mobile||bill.receiverphone],
+  ['PIN Code',contact.pin||bill.pincode],
+  ['Alternate Phone',contact.phone2||bill.receiverphone2],
+  ['Door No. / Street',contact.street||bill.address],
+  ['Town / Village',uniqueDetails([contact.town||bill.city,bill.village]).join(', ')],
+  ['District',contact.district||bill.district],
+  ['State',contact.state||(hasCourierDetails(bill)?bill.state:'')],
+  ['Landmark',contact.landmark||bill.landmark],
+  ['Email',bill.email],
+  ['GSTIN',contact.gstin],
+  ['PAN',contact.pan],
+  ['Aadhaar (Last 4 Digits)',suffix?'XXXX XXXX '+suffix:''],
+  ['Receiver Name',bill.receiver],
+  ['Receiver Phone',bill.receiverphone],
+  ['Second Receiver Phone',bill.receiverphone2],
+  ['Courier Address',bill.address],
+  ['Courier Town / City',bill.city],
+  ['Courier District',bill.district],
+  ['Courier State',hasCourierDetails(bill)?bill.state:''],
+  ['Courier PIN Code',bill.pincode],
+  ['Courier Landmark',bill.landmark],
+  ['Courier / Transport',courierServiceName(bill)]
+ ].map(([label,value])=>[label,String(value??'')]);
 }
 function customerDetailMarkup(bill){
- return customerDetailRows(bill).map(([label,value])=>'<p><b>'+esc(label)+'</b><br>'+esc(value||'—')+'</p>').join('');
+ return customerDetailRows(bill).filter(([label,value],index)=>value||index<3).map(([label,value])=>'<p><b>'+esc(label)+'</b><br>'+esc(value||'—')+'</p>').join('');
 }
 function openCustomerDetails(){
  if(!activePreviewBill)return;
@@ -738,6 +758,26 @@ function exportCustomerDetails(){
  XLSX.utils.book_append_sheet(book,sheet,'Customer Details');
  const suffix=String(bill.no||'Draft').replace(/[^a-z0-9-]/gi,'_');
  XLSX.writeFile(book,'Customer_Details_'+suffix+'.xlsx');
+}
+function exportAllCustomerDetails(){
+ if(typeof XLSX==='undefined'){alert('Excel export is unavailable. Reload the billing page and try again.');return;}
+ const records=bills.map(bill=>({
+  bill,
+  details:customerDetailRows(bill),
+  hasContact:uniqueDetails([bill.customer==='Walk-in Customer'?'':bill.customer,bill.mobile,bill.receiver,bill.receiverphone,bill.email,bill.address,bill.pincode,bill.teamContact?.street,bill.teamContact?.pin]).length>0
+ })).filter(record=>record.hasContact);
+ if(!records.length){alert('No saved customer details to download.');return;}
+ const headers=[...records[0].details.map(([label])=>label),'Invoice No.','Invoice Date','Sale Type'];
+ const rows=records.map(({bill,details})=>[
+  ...details.map(([,value])=>value),
+  String(bill.no||''),String(bill.date||''),billingTypeLabel(bill)
+ ]);
+ const sheet=XLSX.utils.aoa_to_sheet([headers,...rows]);
+ sheet['!cols']=headers.map(label=>({wch:Math.max(18,label.length+2)}));
+ sheet['!autofilter']={ref:sheet['!ref']};
+ const book=XLSX.utils.book_new();
+ XLSX.utils.book_append_sheet(book,sheet,'Customer Details');
+ XLSX.writeFile(book,'Rainbow_Sports_Customer_Details.xlsx');
 }
 function savedPreviewOrder(){
  return bills.find(b=>b===activePreviewBill&&isOrderBill(b));
