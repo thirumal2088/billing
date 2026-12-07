@@ -192,19 +192,21 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
   <p id="billingstafffeedback" role="status"></p>
  </form>
 </details></div><div><label for="customer" id="customerlabel">2. Customer Name</label><input id="customer" placeholder="Type name to search customers" autocomplete="off"><div id="customerMatches" class="customer-matches order-only" hidden></div></div><div><label for="mobile" id="mobilelabel">Mobile Number (optional)</label><input id="mobile" type="tel" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="Enter customer phone number"><small id="phonehint" class="muted order-only" aria-live="polite">Enter existing mobile number to fill customer name automatically.</small></div></div><div class="order-only"><label for="village">ஊர் / Village</label><input id="village" autocomplete="address-level2"></div><div id="ordertypepanel" class="grid order-only" style="margin-top:10px"><div><label>Order Type *</label><select id="ordertype" onchange="toggleTeamName()"><option value="team">Team Order</option><option value="single">Single Order</option></select></div><div id="teamnamebox"><label>Team Name (Optional)</label><input id="teamname" placeholder="Cricket Club / School / Team"></div></div><details id="teamcontactpanel" class="order-only">
-<summary>Team Contact &amp; Address</summary>
+<summary>Billing Contact &amp; Address</summary>
 <div class="grid">
 <div><label for="teamphone2">Second Mobile Number (optional)</label><input id="teamphone2" type="tel" inputmode="numeric" maxlength="15" autocomplete="off"></div>
-<div><label for="teamaadhaar">Aadhaar Number (optional)</label><input id="teamaadhaar" type="password" inputmode="numeric" maxlength="12" autocomplete="off"></div>
+<div><label for="teamaadhaar">Aadhaar (last 4 digits, optional)</label><input id="teamaadhaar" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></div>
 <div><label for="teampan">PAN (optional)</label><input id="teampan" type="password" maxlength="10" autocomplete="off" autocapitalize="characters"></div>
+<div><label for="teamgstin">Customer GSTIN (optional)</label><input id="teamgstin" maxlength="15" autocapitalize="characters"></div>
+<div><label for="teamlandmark">Landmark</label><input id="teamlandmark" maxlength="120"></div>
 <div><label for="teamstreet">Door No. / Street</label><input id="teamstreet" maxlength="160"></div>
 <div><label for="teamtown">Town / ஊர்</label><input id="teamtown" maxlength="80"></div>
 <div><label for="teamdistrict">District</label><input id="teamdistrict" maxlength="80"></div>
 <div><label for="teamstate">State</label><input id="teamstate" maxlength="80"></div>
-<div><label for="teampin">PIN Code (optional)</label><input id="teampin" inputmode="numeric" maxlength="6"></div>
+<div><label for="teampin">PIN Code (optional)</label><input id="teampin" inputmode="numeric" maxlength="6" oninput="lookupPostalPin(this, 'teamdistrict', 'teamstate')"><small id="teampinstatus" role="status"></small></div>
 </div>
-<button type="button" class="secondary" onclick="useTeamAddressForCourier()">Use Team Address for Courier</button>
-</details><div class="order-gst order-only"><label for="billgst">GST (Inclusive)</label><select id="billgst" onchange="calculate()"><option value="0">Non-GST</option><option value="5" selected>5%</option><option value="12">12%</option><option value="18">18%</option></select></div><div class="actions order-only"><button class="secondary" onclick="viewCustomerBills()">Previous Bills</button></div><div id="customerhistory" class="muted order-only"></div><h3>Items</h3><div class="scroll"><table class="bill-items"><thead><tr><th scope="col">S.No</th><th>Description</th><th>Qty</th><th>Rate ₹</th><th>Total ₹</th><th aria-label="Remove item"></th></tr></thead><tbody id="itemrows"></tbody></table></div><div class="actions"><button class="secondary" onclick="addItem()">+ Add Item</button></div><input type="hidden" id="billdate"><div class="order-only"><details id="extraoptions"><summary style="cursor:pointer;font-weight:bold;padding:10px 0">Optional Details (Delivery / Courier / Email / Status)</summary><div class="grid"><div id="deliveryfield"><label>Expected Delivery Date (Optional)</label><input type="date" id="deliverydate"></div><div><label>Order / Delivery Status</label><select id="status"><option value="Pending Bills">Pending Bills</option><option value="Packing Completed">Packing Completed</option><option value="Ready in Rack">Ready in Rack</option><option value="Courier / Bus">Courier / Bus</option><option value="Delivered">Delivered</option></select></div><div><label>Delivered By</label><select id="deliveredby"></select></div><div><label>Customer Email (Optional)</label><input id="email" type="email" placeholder="Optional email"></div></div><label style="display:block;margin:12px 0"><input type="checkbox" id="couriertoggle" onchange="document.getElementById('courierfields').style.display=this.checked?'block':'none'"> Courier / Parcel — Add Receiver Details</label><div id="courierfields" style="display:none"><div class="grid"><div><label>Receiver Name</label><input id="receiver" placeholder="Receiver name"></div><div><label>Receiver Phone</label><input id="receiverphone" placeholder="Receiver phone"></div><div><label for="receiverphone2">Second Receiver Phone</label><input id="receiverphone2" type="tel" maxlength="15"></div><div><label>Door / Street / Area</label><input id="address" placeholder="Address"></div><div><label>Village / City</label><input id="city"></div><div><label>District</label><input id="district"></div><div><label>State</label><input id="state" value="Tamil Nadu"></div><div><label>PIN Code</label><input id="pincode" maxlength="6" inputmode="numeric"></div><div><label>Landmark</label><input id="landmark"></div></div></div></details><div class="voice-controls">
+<button type="button" class="secondary" onclick="useTeamAddressForCourier()">Use Billing Address for Courier</button>
+</details><div class="order-gst order-only"><label for="billgst">GST (Inclusive)</label><select id="billgst" onchange="calculate()"><option value="0">Non-GST</option><option value="5" selected>5%</option><option value="12">12%</option><option value="18">18%</option></select></div><div class="actions order-only"><button class="secondary" onclick="viewCustomerBills()">Previous Bills</button></div><div id="customerhistory" class="muted order-only"></div><h3>Items</h3><div class="scroll"><table class="bill-items"><thead><tr><th scope="col">S.No</th><th>Description</th><th>Qty</th><th>Rate ₹</th><th>Total ₹</th><th aria-label="Remove item"></th></tr></thead><tbody id="itemrows"></tbody></table></div><div class="actions"><button class="secondary" onclick="addItem()">+ Add Item</button></div><input type="hidden" id="billdate"><div class="order-only"><details id="extraoptions"><summary style="cursor:pointer;font-weight:bold;padding:10px 0">Optional Details (Delivery / Courier / Email / Status)</summary><div class="grid"><div id="deliveryfield"><label>Expected Delivery Date (Optional)</label><input type="date" id="deliverydate"></div><div><label>Order / Delivery Status</label><select id="status"><option value="Pending Bills">Pending Bills</option><option value="Packing Completed">Packing Completed</option><option value="Ready in Rack">Ready in Rack</option><option value="Courier / Bus">Courier / Bus</option><option value="Delivered">Delivered</option></select></div><div><label>Delivered By</label><select id="deliveredby"></select></div><div><label>Customer Email (Optional)</label><input id="email" type="email" placeholder="Optional email"></div></div><label style="display:block;margin:12px 0"><input type="checkbox" id="couriertoggle" onchange="document.getElementById('courierfields').style.display=this.checked?'block':'none'"> Courier / Parcel — Add Receiver Details</label><div id="courierfields" style="display:none"><div class="grid"><div><label>Receiver Name</label><input id="receiver" placeholder="Receiver name"></div><div><label>Receiver Phone</label><input id="receiverphone" placeholder="Receiver phone"></div><div><label for="receiverphone2">Second Receiver Phone</label><input id="receiverphone2" type="tel" maxlength="15"></div><div><label>Door / Street / Area</label><input id="address" placeholder="Address"></div><div><label>Village / City</label><input id="city"></div><div><label>District</label><input id="district"></div><div><label>State</label><input id="state" value="Tamil Nadu"></div><div><label>PIN Code</label><input id="pincode" maxlength="6" inputmode="numeric" oninput="lookupPostalPin(this, 'district', 'state')"><small id="pincodestatus" role="status"></small></div><div><label>Landmark</label><input id="landmark"></div></div></div></details><div class="voice-controls">
 <button type="button" id="recordbtn" class="voice-note-button" onclick="toggleVoiceRecording()">
  <span id="recordlabel">🎙 Voice Note</span>
  <span id="recordtimer" aria-hidden="true" hidden>00:00</span>
@@ -294,21 +296,65 @@ function billingTypeLabel(bill){
  return bill.orderCategory==='single'?'Single Order':'Team Order';
 }
 const TEAM_CONTACT_FIELDS={
- phone2:'teamphone2',aadhaar:'teamaadhaar',pan:'teampan',street:'teamstreet',
+ phone2:'teamphone2',aadhaar:'teamaadhaar',pan:'teampan',gstin:'teamgstin',landmark:'teamlandmark',street:'teamstreet',
  town:'teamtown',district:'teamdistrict',state:'teamstate',pin:'teampin'
 };
+function aadhaarSuffix(value){
+ const digits=String(value||'').replace(/\D/g,'');
+ return digits.length>=4?digits.slice(-4):'';
+}
+const postalPinRequests=new WeakMap();
+async function lookupPostalPin(input,districtId,stateId){
+ const status=$(input.id+'status'), district=$(districtId), state=$(stateId);
+ const pin=input.value=input.value.replace(/\D/g,'').slice(0,6);
+ const previous=postalPinRequests.get(input);
+ previous?.abort();
+ postalPinRequests.delete(input);
+ status.textContent='';
+ if(!/^[1-9]\d{5}$/.test(pin))return;
+ const request=new AbortController();
+ postalPinRequests.set(input,request);
+ const oldDistrict=district.value, oldState=state.value;
+ const timer=setTimeout(()=>request.abort(),6000);
+ const stillCurrent=()=>postalPinRequests.get(input)===request&&input.value===pin;
+ status.textContent='Looking up PIN…';
+ try{
+  const response=await fetch('https://api.postalpincode.in/pincode/'+pin,{signal:request.signal});
+  if(!response.ok)throw new Error('PIN lookup failed');
+  const [result]=await response.json();
+  if(!stillCurrent())return;
+  const offices=result?.PostOffice||[];
+  const districts=[...new Set(offices.map(office=>office.District).filter(Boolean))];
+  const states=[...new Set(offices.map(office=>office.State).filter(Boolean))];
+  if(districts.length===1&&district.value===oldDistrict)district.value=districts[0];
+  if(states.length===1&&state.value===oldState)state.value=states[0];
+  status.textContent=districts.length===1&&states.length===1?'':'Check the PIN or enter district and state manually.';
+ }catch{
+  if(stillCurrent())status.textContent='PIN lookup unavailable. Enter district and state manually.';
+ }finally{
+  clearTimeout(timer);
+ }
+}
 function fillTeamContact(contact={}){
- for(const [key,id] of Object.entries(TEAM_CONTACT_FIELDS))$(id).value=contact[key]||'';
+ for(const id of ['teampin','pincode']){
+  const input=$(id);
+  postalPinRequests.get(input)?.abort();
+  postalPinRequests.delete(input);
+  $(id+'status').textContent='';
+ }
+ for(const [key,id] of Object.entries(TEAM_CONTACT_FIELDS))$(id).value=key==='aadhaar'?aadhaarSuffix(contact[key]):contact[key]||'';
 }
 function readTeamContact(){
  const contact=Object.fromEntries(Object.entries(TEAM_CONTACT_FIELDS).map(([key,id])=>[key,$(id).value.trim()]));
  contact.pan=contact.pan.toUpperCase();
+ contact.gstin=contact.gstin.toUpperCase();
+ contact.aadhaar=aadhaarSuffix(contact.aadhaar);
  return Object.fromEntries(Object.entries(contact).filter(([,value])=>value));
 }
 function toggleTeamName(){
  const team=$('ordertype').value==='team';
  $('teamnamebox').style.display=team?'':'none';
- $('teamcontactpanel').hidden=!team;
+ $('teamcontactpanel').hidden=false;
 }
 function teamCourierDetails(bill){
  const c=bill.teamContact||{};
@@ -316,7 +362,7 @@ function teamCourierDetails(bill){
   receiver:bill.customer||bill.teamName||'',
   receiverphone:bill.mobile||'',receiverphone2:c.phone2||'',
   address:[c.street,bill.village].filter(Boolean).join(', '),
-  city:c.town||'',district:c.district||'',state:c.state||'',pincode:c.pin||'',landmark:''
+  city:c.town||'',district:c.district||'',state:c.state||'',pincode:c.pin||'',landmark:c.landmark||''
  };
 }
 function useTeamAddressForCourier(){
@@ -324,7 +370,7 @@ function useTeamAddressForCourier(){
   teamContact:readTeamContact(),customer:$('customer').value.trim(),teamName:$('teamname').value.trim(),
   mobile:$('mobile').value.trim(),village:$('village').value.trim()
  });
- if(!address.address&&!address.city){alert('Enter a street, village or town first.');return}
+ if(!address.address&&!address.city&&!address.pincode){alert('Enter a street, village or town first.');return}
  for(const [key,value] of Object.entries(address))$(key).value=value;
  $('couriertoggle').checked=true;
  $('courierfields').style.display='block';
@@ -363,7 +409,7 @@ function formBill(){let items=getItems(),a=amounts(items);
   id:crypto.randomUUID(),no:nextNo('direct'),type:'direct',orderCategory:null,
   takenby:$('takenby').value,customer:$('customer').value.trim(),mobile:phoneDigits($('mobile').value),date:$('billdate').value,status:'Shop Sale',items,...a,payments:[]
  };
- let redemption=validRedeem(a.total);a.total=Math.max(0,a.total-redemption-(Math.max(0,+$('discount').value||0)));return {village:$('village').value.trim(),...($('ordertype').value==='team'?{teamContact:readTeamContact()}:{}),diary:readDiary(),discount:Math.max(0,+$('discount').value||0),id:editId||crypto.randomUUID(),no:editId?bills.find(x=>x.id===editId).no:nextNo(currentType),type:currentType,orderCategory:currentType==='order'?$('ordertype').value:null,teamName:currentType==='order'&&$('ordertype').value==='team'?$('teamname').value.trim():'',customer:$('customer').value.trim()||'Walk-in Customer',mobile:$('mobile').value,receiver:$('receiver').value,receiverphone:$('receiverphone').value,receiverphone2:$('receiverphone2').value,address:$('address').value,city:$('city').value,district:$('district').value,state:$('state').value,pincode:$('pincode').value,landmark:$('landmark').value,email:$('email').value,takenby:$('takenby').value,deliveredby:$('deliveredby').value,redeemed:currentType==='order'?redemption:0,date:$('billdate').value,delivery:currentType==='direct'?$('billdate').value:$('deliverydate').value,status:currentType==='direct'?'Direct Sale':$('status').value,paymode:bills.find(x=>x.id===editId)?.paymode||'Cash',remarks:$('remarks').value,items,...a,payments:editId?[...bills.find(x=>x.id===editId).payments]:[],stages:editId?[...(bills.find(x=>x.id===editId).stages||[])]:[]}}
+ let redemption=validRedeem(a.total);a.total=Math.max(0,a.total-redemption-(Math.max(0,+$('discount').value||0)));return {village:$('village').value.trim(),teamContact:readTeamContact(),diary:readDiary(),discount:Math.max(0,+$('discount').value||0),id:editId||crypto.randomUUID(),no:editId?bills.find(x=>x.id===editId).no:nextNo(currentType),type:currentType,orderCategory:currentType==='order'?$('ordertype').value:null,teamName:currentType==='order'&&$('ordertype').value==='team'?$('teamname').value.trim():'',customer:$('customer').value.trim()||'Walk-in Customer',mobile:$('mobile').value,receiver:$('receiver').value,receiverphone:$('receiverphone').value,receiverphone2:$('receiverphone2').value,address:$('address').value,city:$('city').value,district:$('district').value,state:$('state').value,pincode:$('pincode').value,landmark:$('landmark').value,email:$('email').value,takenby:$('takenby').value,deliveredby:$('deliveredby').value,redeemed:currentType==='order'?redemption:0,date:$('billdate').value,delivery:currentType==='direct'?$('billdate').value:$('deliverydate').value,status:currentType==='direct'?'Direct Sale':$('status').value,paymode:bills.find(x=>x.id===editId)?.paymode||'Cash',remarks:$('remarks').value,items,...a,payments:editId?[...bills.find(x=>x.id===editId).payments]:[],stages:editId?[...(bills.find(x=>x.id===editId).stages||[])]:[]}}
 let savingBill=false;
 function updateBillButton(){
  const button=$('savebill');
@@ -631,7 +677,7 @@ function applyEditorPayments(bill){
 function previewDraft(){const bill=formBill();if(applyEditorPayments(bill))printInvoice(bill)}
 function printBill(id){let b=bills.find(x=>x.id===id);if(b)printInvoice(b)}function qrUri(amount){let p=new URLSearchParams({pa:UPI,pn:'RAINBOW SPORTS',cu:'INR'});if(Number(amount)>0)p.set('am',Number(amount).toFixed(2));return 'upi://pay?'+p.toString()}
 function qrInto(el,amount,size=130){el.innerHTML='';if(typeof QRCode==='undefined'){el.textContent='QR generator needs internet access';return}new QRCode(el,{text:qrUri(amount),width:size,height:size,correctLevel:QRCode.CorrectLevel.M})}function makeQR(){qrInto($('dynamicqr'),$('qramount').value,140)}
-function printInvoice(b){activePreviewBill=b;const shop=shopDetails();let a=amounts(b.items),rows=b.items.map((i,j)=>'<tr><td>'+(j+1)+'</td><td>'+esc(i.desc)+'</td><td>'+i.qty+'</td><td>'+money(i.rate)+'</td><td>'+money(i.qty*i.rate)+'</td></tr>').join('');let due=balance(b);$('invoiceprint').innerHTML='<div class="invoicehead"><div><img class="invoice-brand" src="assets/justhue-invoice-logo.webp" alt="JUSTHUE® — Wear Your Colour"></div><div style="text-align:center"><h1>'+esc(shop.shopname)+'</h1><small>RAINBOW GARMENTS PRODUCTION BY JUSTHUE®</small><p class="invsmall">T-Shirt Printing | Jersey & Sportswear | Corporate Tees | School / College / Teams</p></div><div class="invsmall"><b>GSTIN: '+esc(shop.shopgst)+'</b><br>☎ '+esc(shop.shopphone)+'<br>WhatsApp: 9042295343</div></div><h2 style="text-align:center">TAX INVOICE / <span lang="ta">வரி விலைப்பட்டியல்</span></h2><div class="invoicegrid"><div><b>Bill To / <span lang="ta">வாடிக்கையாளர்</span>:</b><p>'+esc(b.customer)+'<br>'+esc(b.mobile)+'</p>'+(isOrderBill(b)?'<b>Order Type / <span lang="ta">ஆர்டர் வகை</span>:</b> '+esc(billingTypeLabel(b))+(b.teamName?' — '+esc(b.teamName):'')+'<br>':'')+'<b>Remarks / <span lang="ta">குறிப்பு</span>:</b> '+esc(b.remarks)+'</div><div><span class="invoice-id-label"><span lang="ta">பில் எண்</span> / Invoice No.</span><strong class="invoice-number invoice-id-value">'+esc(b.no)+'</strong><b>Invoice Date / <span lang="ta">பில் தேதி</span>:</b> '+esc(b.date)+(isShopSale(b)?'<br><b>Shop Sale</b>'+(b.takenby?'<br><b>Billed By / <span lang="ta">பில் போட்டவர்</span>:</b> '+esc(b.takenby):''):'<br><b>Delivery Date / <span lang="ta">டெலிவரி தேதி</span>:</b> '+esc(b.delivery)+'<br><b>Status / <span lang="ta">நிலை</span>:</b> '+esc(b.status))+'</div></div><table class="invtable"><thead><tr><th>S.No</th><th>Description / <span lang="ta">பொருள்</span></th><th>Qty / <span lang="ta">எண்ணிக்கை</span></th><th>Rate (₹) / <span lang="ta">விலை (₹)</span></th><th>Amount (₹) / <span lang="ta">தொகை (₹)</span></th></tr></thead><tbody>'+rows+'</tbody></table><div class="totals"><div><span>Taxable Value / <span lang="ta">வரி விதிக்கத்தக்க தொகை</span></span><span>'+money(a.subtotal)+'</span></div><div><span>CGST</span><span>'+money(a.tax/2)+'</span></div><div><span>SGST</span><span>'+money(a.tax/2)+'</span></div><div><span>Discount / <span lang="ta">தள்ளுபடி</span></span><span>-'+money(b.discount||0)+'</span></div><div><span>Reward Redeemed / <span lang="ta">பயன்படுத்திய புள்ளிகள்</span></span><span>-'+money(b.redeemed||0)+'</span></div><div><span>Total Amount / <span lang="ta">மொத்தம்</span></span><span>'+money(b.total)+'</span></div><div><span>Paid / <span lang="ta">செலுத்தியது</span></span><span>'+money(paid(b))+'</span></div><div><span>Balance / <span lang="ta">மீதி</span></span><span>'+money(due)+'</span></div></div><div class="invfooter"><div class="invsmall"><b>BharatPe Fixed QR</b><br><img src="assets/bharatpe-fixed-qr.png" alt="Fixed payment QR"></div><div class="invsmall">📍 '+esc(shop.shopaddress).replace(/\r?\n/g,'<br>')+'<br>PIN: '+esc(shop.shoppin)+'</div></div><section class="invoice-design" hidden></section><p class="invoice-greeting" lang="ta">இந்த நாள் இனிய நாளாக அமைய வாழ்த்துக்கள்.<br>வாழ்க வையகம்!<br>வாழ்க வளமுடன்!</p>';openInvoicePreview();loadInvoiceDesigns(b)}
+function printInvoice(b){activePreviewBill=b;const shop=shopDetails();let a=amounts(b.items),rows=b.items.map((i,j)=>'<tr><td>'+(j+1)+'</td><td>'+esc(i.desc)+'</td><td>'+i.qty+'</td><td>'+money(i.rate)+'</td><td>'+money(i.qty*i.rate)+'</td></tr>').join('');let due=balance(b);$('invoiceprint').innerHTML='<div class="invoicehead"><div><img class="invoice-brand" src="assets/justhue-invoice-logo.webp" alt="JUSTHUE® — Wear Your Colour"></div><div style="text-align:center"><h1>'+esc(shop.shopname)+'</h1><small>RAINBOW GARMENTS PRODUCTION BY JUSTHUE®</small><p class="invsmall">T-Shirt Printing | Jersey & Sportswear | Corporate Tees | School / College / Teams</p></div><div class="invsmall"><b>GSTIN: '+esc(shop.shopgst)+'</b><br>☎ '+esc(shop.shopphone)+'<br>WhatsApp: 9042295343</div></div><h2 style="text-align:center">TAX INVOICE / <span lang="ta">வரி விலைப்பட்டியல்</span></h2><div class="invoicegrid"><div><b>Bill To / <span lang="ta">வாடிக்கையாளர்</span>:</b><p>'+invoiceCustomerMarkup(b)+'</p>'+(isOrderBill(b)?'<b>Order Type / <span lang="ta">ஆர்டர் வகை</span>:</b> '+esc(billingTypeLabel(b))+(b.teamName?' — '+esc(b.teamName):'')+'<br>':'')+'<b>Remarks / <span lang="ta">குறிப்பு</span>:</b> '+esc(b.remarks)+'</div><div><span class="invoice-id-label"><span lang="ta">பில் எண்</span> / Invoice No.</span><strong class="invoice-number invoice-id-value">'+esc(b.no)+'</strong><b>Invoice Date / <span lang="ta">பில் தேதி</span>:</b> '+esc(b.date)+(isShopSale(b)?'<br><b>Shop Sale</b>'+(b.takenby?'<br><b>Billed By / <span lang="ta">பில் போட்டவர்</span>:</b> '+esc(b.takenby):''):'<br><b>Delivery Date / <span lang="ta">டெலிவரி தேதி</span>:</b> '+esc(b.delivery)+'<br><b>Status / <span lang="ta">நிலை</span>:</b> '+esc(b.status))+'</div></div><table class="invtable"><thead><tr><th>S.No</th><th>Description / <span lang="ta">பொருள்</span></th><th>Qty / <span lang="ta">எண்ணிக்கை</span></th><th>Rate (₹) / <span lang="ta">விலை (₹)</span></th><th>Amount (₹) / <span lang="ta">தொகை (₹)</span></th></tr></thead><tbody>'+rows+'</tbody></table><div class="totals"><div><span>Taxable Value / <span lang="ta">வரி விதிக்கத்தக்க தொகை</span></span><span>'+money(a.subtotal)+'</span></div><div><span>CGST</span><span>'+money(a.tax/2)+'</span></div><div><span>SGST</span><span>'+money(a.tax/2)+'</span></div><div><span>Discount / <span lang="ta">தள்ளுபடி</span></span><span>-'+money(b.discount||0)+'</span></div><div><span>Reward Redeemed / <span lang="ta">பயன்படுத்திய புள்ளிகள்</span></span><span>-'+money(b.redeemed||0)+'</span></div><div><span>Total Amount / <span lang="ta">மொத்தம்</span></span><span>'+money(b.total)+'</span></div><div><span>Paid / <span lang="ta">செலுத்தியது</span></span><span>'+money(paid(b))+'</span></div><div><span>Balance / <span lang="ta">மீதி</span></span><span>'+money(due)+'</span></div></div><div class="invfooter"><div class="invsmall"><b>BharatPe Fixed QR</b><br><img src="assets/bharatpe-fixed-qr.png" alt="Fixed payment QR"></div><div class="invsmall">📍 '+esc(shop.shopaddress).replace(/\r?\n/g,'<br>')+'<br>PIN: '+esc(shop.shoppin)+'</div></div><section class="invoice-design" hidden></section><p class="invoice-greeting" lang="ta">இந்த நாள் இனிய நாளாக அமைய வாழ்த்துக்கள்.<br>வாழ்க வையகம்!<br>வாழ்க வளமுடன்!</p>';openInvoicePreview();loadInvoiceDesigns(b)}
 
 let activePreviewBill=null;
 function customerDetailRows(bill){
@@ -968,18 +1014,47 @@ function shopDetails(){
 }
 function loadShop(){let d=shopDetails();for(let k of ['shopname','shopphone','shopaddress','shoppin','shopgst'])if(d[k])$(k).value=d[k]}
 async function saveShop(){let d={};for(let k of ['shopname','shopphone','shopaddress','shoppin','shopgst'])d[k]=$(k).value;try{sharedShop=(await api('/api/settings/shop',{method:'PUT',body:{shop:d}})).shop;alert('Shop details saved for all staff')}catch(e){alert('Shop details not saved: '+e.message)}}
+function uniqueDetails(values){
+ return [...new Set(values.map(value=>String(value||'').trim()).filter(Boolean))];
+}
+function courierDestination(bill){
+ const team=teamCourierDetails(bill);
+ const hasCourierAddress=Boolean(bill.address||bill.city||bill.pincode||bill.district||bill.landmark);
+ const address=hasCourierAddress?bill:team;
+ return {
+  name:bill.receiver||team.receiver,
+  phones:uniqueDetails([bill.receiverphone||team.receiverphone,bill.receiverphone2||team.receiverphone2]),
+  address:uniqueDetails([address.address,address.landmark,address.city,address.district,address.state,address.pincode])
+ };
+}
+function invoiceCustomerMarkup(bill){
+ if(!isOrderBill(bill))return uniqueDetails([bill.customer,bill.mobile]).map(esc).join('<br>');
+ const contact=bill.teamContact||{};
+ const destination=courierDestination(bill);
+ const name=bill.customer==='Walk-in Customer'?(bill.receiver||bill.customer):bill.customer;
+ const team=teamCourierDetails(bill);
+ const billingAddress=uniqueDetails([team.address,team.landmark,team.city,team.district,team.state,team.pincode]);
+ const suffix=aadhaarSuffix(contact.aadhaar);
+ return uniqueDetails([
+  name,
+  destination.name&&destination.name!==name?'Receiver: '+destination.name:'',
+  ...uniqueDetails([bill.mobile,contact.phone2,...destination.phones]),
+  billingAddress.join(', '),
+  destination.address.join(', ')===billingAddress.join(', ')?'':destination.address.join(', '),
+  contact.gstin?'GSTIN: '+contact.gstin:'',
+  contact.pan?'PAN: '+contact.pan:'',
+  suffix?'Aadhaar: XXXX XXXX '+suffix:''
+ ]).map(esc).join('<br>');
+}
 function printCourier(id){
  const bill=bills.find(x=>x.id===id);
  if(!bill||!isOrderBill(bill))return;
- const d=shopDetails(),team=teamCourierDetails(bill);
- const hasCourierAddress=Boolean(bill.address||bill.city||bill.pincode);
- const destination=hasCourierAddress?bill:team;
- const address=[destination.address,destination.landmark,destination.city,destination.district,destination.state,destination.pincode];
- const phones=[...new Set((hasCourierAddress?[bill.receiverphone||bill.mobile,bill.receiverphone2]:[team.receiverphone,team.receiverphone2]).filter(Boolean))];
+ const d=shopDetails();
+ const {name,address,phones}=courierDestination(bill);
  $('invoiceprint').innerHTML='<h1>COURIER / PARCEL LABEL</h1><div style="border:2px solid #111;padding:18px;margin:15px 0">'+
   '<h2>FROM</h2><b>'+esc(d.shopname)+'</b><p>'+esc(d.shopaddress)+'</p><p>PIN: '+esc(d.shoppin)+
   ' | Phone: '+esc(d.shopphone)+'</p><p>GSTIN: '+esc(d.shopgst)+'</p></div>'+
-  '<div style="border:2px solid #111;padding:18px"><h2>TO</h2><b>'+esc(bill.receiver||team.receiver)+'</b><p>'+
+  '<div style="border:2px solid #111;padding:18px"><h2>TO</h2><b>'+esc(name)+'</b><p>'+
   address.filter(Boolean).map(esc).join(', ')+'</p><p>Phone: '+phones.map(esc).join(' / ')+'</p><h2>Invoice: '+esc(bill.no)+'</h2></div>';
  setTimeout(openPrintDialog,150);
 }
