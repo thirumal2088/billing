@@ -129,13 +129,41 @@ button.save-bill{display:block;width:min(100%,320px);margin:0 auto 14px;backgrou
 @media print{#invoiceprint .invoice-id-value{font-size:1.8em}}
 .invoicehead .invoice-brand{display:block;width:100px;height:auto;max-width:100%;margin:auto;clip-path:polygon(30% 0,100% 0,100% 100%,0 100%,0 20%)}
 .shop-sale-editor .order-only{display:none!important}
+#customerpurchasehistory details{border-bottom:1px solid #dbe3ed;padding:10px 0}
+#customerpurchasehistory summary{cursor:pointer;padding:4px 0}
+.purchase-history-line{display:inline-flex;width:calc(100% - 24px);justify-content:space-between;gap:12px;align-items:baseline}
+.purchase-history-line span{overflow-wrap:anywhere}
+.purchase-history-line strong{white-space:nowrap}
+.purchase-history-bills{padding-left:16px}
+.purchase-history-bills div{padding:8px 0}
+.status-yellow{--status-ink:#654600;--status-fill:#ffe599;--status-accent:#a87100}
+.status-orange{--status-ink:#792800;--status-fill:#ffd3ad;--status-accent:#c34704}
+.status-green{--status-ink:#07502c;--status-fill:#bbefcb;--status-accent:#198448}
+#orderstatusstats{margin-top:14px}
+.order-status-card,.status-heading,.status-list-totals,.status-pill{background:var(--status-fill);color:var(--status-ink);border:1px solid var(--status-accent);font-weight:800}
+.order-status-card{border-left-width:5px}
+.order-status-card small{display:block;margin-top:4px;font-weight:750}
+.status-heading,.status-list-totals{padding:8px 12px;border-radius:8px}
+.compact-bill.order-status-row,.rack-result.order-status-row,.order-card.order-status-row{background:var(--status-fill,#f7faff);border-left:4px solid var(--status-accent,#dce5ef);color:var(--status-ink,#132c4c)}
+.order-status-row .compact-bill-summary,.order-status-row .bill-tax,.order-status-row .rack-hero,.order-status-row .rack-tag{color:var(--status-ink,#132c4c)}
+#deliveryfield{margin:12px 0}
+#deliveryfield input{max-width:280px;min-height:44px}
+#teamcontactpanel{margin:14px 0;border:2px solid #315c96;border-radius:10px;background:#f0f5ff}
+#teamcontactsummary{padding:14px 16px;color:#173a68;font-size:1.2rem;font-weight:750;cursor:pointer}
+#teamcontactsummary:focus-visible{outline:3px solid #315c96;outline-offset:2px}
+#teamcontactpanel>.grid{padding:4px 16px 12px}
+#teamcontactpanel input{font-size:1rem;min-height:44px}
+#teamcontactpanel>button{margin:0 16px 14px}
+.invoice-delivery-date{display:inline-block;margin:4px 0;font-size:1.05em;font-weight:700}
 .compact-bills{display:grid;gap:3px;max-width:900px}
 .compact-bill{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:5px;padding:4px 6px;border:1px solid #dce5ef;border-radius:8px;background:#f7faff}
 .compact-bill:nth-child(even){background:#eef4fa}
 button.compact-bill-summary{display:grid;gap:2px;min-width:0;min-height:40px;padding:2px 0;background:transparent;color:inherit;text-align:left}
-.compact-bill-summary .invoice-number{font-size:16px;font-weight:800;color:#132c4c;line-height:1.2;letter-spacing:.015em}
+.bill-card-identifiers{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-width:0}
+.bill-card-identifiers .invoice-number{display:inline-block;max-width:100%;padding:3px 7px;border:1px solid #183d74;border-radius:5px;background:#183d74;color:#fff;font-size:15px;font-weight:800;line-height:1.2;letter-spacing:.015em;overflow-wrap:anywhere;white-space:normal}
+.bill-card-identifiers .bill-customer-phone{color:#203755;font-size:13px;font-weight:750;line-height:1.3;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .compact-bill-summary strong{font-size:13px}
-.compact-bill-summary .invoice-number,.compact-bill-summary strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.compact-bill-summary strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .compact-bill-amounts{display:grid;justify-items:end;gap:2px;font-size:12px;font-variant-numeric:tabular-nums}
 .compact-bill-amounts strong{font-size:14px}
 .compact-bill-amounts .bill-tax{color:#50637b;font-size:10px;margin-right:5px}
@@ -177,7 +205,7 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
  #dashboard .rack-save-row{display:flex;flex-wrap:wrap}
 }
 </style></head><body><div id="loginscreen" class="loginscreen"><form class="panel loginpanel" id="loginform" onsubmit="event.preventDefault();submitLogin()"><h1>🌈 RAINBOW SPORTS</h1><p class="muted">JUSTHUE® • Billing & Order Management</p><h2 id="logintitle">Staff Login</h2><div id="setupfields" class="hidden"><p class="muted">First-time setup: create the owner (admin) login. You need the setup key saved in the Netlify project settings.</p><label>Setup Key</label><input id="setupkey" type="password" autocomplete="off"><label>Your Name</label><input id="setupname" maxlength="80"></div><label>Mobile Number</label><input id="loginmobile" inputmode="tel" autocomplete="username" maxlength="14" required><label>Password</label><input id="loginpassword" type="password" autocomplete="current-password" required><p id="loginerror" class="loginerror" role="alert"></p><button id="loginbutton" type="submit">Sign in</button></form></div><header><h1>🌈 RAINBOW SPORTS — BOMMIDI</h1><small>JUSTHUE® • Billing & Order Management</small><div id="userbar" class="hidden"><span id="syncstate" class="syncpill">● Connecting…</span><span id="username"></span><button type="button" class="secondary" onclick="signOut()">Sign out</button></div></header><main><div class="tabs"><button onclick="show('dashboard')" id="tabdashboard">Dashboard</button><button onclick="newBill('order')" id="taborder">Order</button><button onclick="show('shopsales')" id="tabshopsales">Shop Sale</button><button onclick="show('history')" id="tabhistory">Bill History</button><button onclick="show('production')" id="tabproduction">உற்பத்தி</button><button onclick="show('credit')" id="tabcredit">Credit List</button><button onclick="show('reports')" id="tabreports">Monthly Exports</button><button onclick="show('settings')" id="tabsettings">Settings / Backup</button></div>
-<section id="dashboard" class="page"><div class="panel"><h2>Dashboard</h2><div class="grid" id="stats"></div></div><div class="panel"><h3>Pending Bills <span id="pendingcount" class="pill"></span></h3><p class="muted">Dashboard-ல் அதிகபட்சம் 10 Pending Customer Orders. Skip என்பது இந்த பட்டியலில் மட்டும் தற்காலிகமாக மறைக்கும்; பில்லின் Status மாறாது.</p><div class="grid"><div><label>Quick Search — Phone / Invoice No / Bill No / Customer Name</label><input id="dashsearch" oninput="renderDashboard()" placeholder="Search any bill..." autocomplete="off"></div></div><div id="rackquickresults" aria-live="polite"></div><div id="dashresults"></div><div id="pendingrows"></div><div class="actions"><button class="secondary" onclick="resetSkipped()">Show Skipped Bills</button><button class="secondary" onclick="show('history')">View All Bill History</button></div></div><div class="panel"><h3>Recent Bills</h3><div id="recent"></div></div></section>
+<section id="dashboard" class="page"><div class="panel"><h2>Dashboard</h2><div class="grid" id="stats"></div><div class="grid" id="orderstatusstats"></div></div><div class="panel"><h3>Pending Bills <span id="pendingcount" class="pill status-pill status-yellow"></span></h3><p class="muted">Dashboard-ல் அதிகபட்சம் 10 Pending Customer Orders. Skip என்பது இந்த பட்டியலில் மட்டும் தற்காலிகமாக மறைக்கும்; பில்லின் Status மாறாது.</p><div class="grid"><div><label>Quick Search — Phone / Invoice No / Bill No / Customer Name</label><input id="dashsearch" oninput="renderDashboard()" placeholder="Search any bill..." autocomplete="off"></div></div><div id="rackquickresults" aria-live="polite"></div><div id="dashresults"></div><div id="pendingrows"></div><div class="actions"><button class="secondary" onclick="resetSkipped()">Show Skipped Bills</button><button class="secondary" onclick="show('history')">View All Bill History</button></div></div><div class="panel"><h3>Recent Bills</h3><div id="recent"></div></div></section>
 <section id="editor" class="page"><div class="panel"><h2 id="editortitle">New Bill</h2><div class="grid"><div><label for="takenby" id="takenbylabel">1. Staff Name / Order Taken By *</label><select id="takenby"></select>
 <details id="billingstaffentry">
  <summary>+ Add Staff Name</summary>
@@ -191,20 +219,33 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
   </div>
   <p id="billingstafffeedback" role="status"></p>
  </form>
-</details></div><div><label for="customer" id="customerlabel">2. Customer Name</label><input id="customer" placeholder="Type name to search customers" autocomplete="off"><div id="customerMatches" class="customer-matches order-only" hidden></div></div><div><label for="mobile" id="mobilelabel">Mobile Number (optional)</label><input id="mobile" type="tel" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="Enter customer phone number"><small id="phonehint" class="muted order-only" aria-live="polite">Enter existing mobile number to fill customer name automatically.</small></div></div><div class="order-only"><label for="village">ஊர் / Village</label><input id="village" autocomplete="address-level2"></div><div id="ordertypepanel" class="grid order-only" style="margin-top:10px"><div><label>Order Type *</label><select id="ordertype" onchange="toggleTeamName()"><option value="team">Team Order</option><option value="single">Single Order</option></select></div><div id="teamnamebox"><label>Team Name (Optional)</label><input id="teamname" placeholder="Cricket Club / School / Team"></div></div><details id="teamcontactpanel" class="order-only">
-<summary>Team Contact &amp; Address</summary>
+</details></div><div><label for="customer" id="customerlabel">2. Customer Name</label><input id="customer" placeholder="Type name to search customers" autocomplete="off"><div id="customerMatches" class="customer-matches order-only" hidden></div></div><div><label for="mobile" id="mobilelabel">Mobile Number (optional)</label><input id="mobile" type="tel" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="Enter customer phone number"><small id="phonehint" class="muted order-only" aria-live="polite">Enter existing mobile number to fill customer name automatically.</small></div></div><div class="order-only"><label for="village">ஊர் / Village</label><input id="village" autocomplete="address-level2"></div><div id="ordertypepanel" class="grid order-only" style="margin-top:10px"><div><label>Order Type *</label><select id="ordertype" onchange="toggleTeamName()"><option value="team">Team Order</option><option value="single">Single Order</option></select></div><div id="teamnamebox"><label>Team Name (Optional)</label><input id="teamname" placeholder="Cricket Club / School / Team"></div></div><div id="deliveryfield" class="order-only"><label for="deliverydate">Expected Delivery Date (Optional)</label><input type="date" id="deliverydate"></div><details id="teamcontactpanel" class="order-only">
+<summary id="teamcontactsummary">Team Contact &amp; Address</summary>
 <div class="grid">
 <div><label for="teamphone2">Second Mobile Number (optional)</label><input id="teamphone2" type="tel" inputmode="numeric" maxlength="15" autocomplete="off"></div>
-<div><label for="teamaadhaar">Aadhaar Number (optional)</label><input id="teamaadhaar" type="password" inputmode="numeric" maxlength="12" autocomplete="off"></div>
-<div><label for="teampan">PAN (optional)</label><input id="teampan" type="password" maxlength="10" autocomplete="off" autocapitalize="characters"></div>
+<div><label for="teamaadhaar">Aadhaar (last 4 digits, optional)</label><input id="teamaadhaar" type="text" spellcheck="false" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+<div><label for="teampan">PAN (optional)</label><input id="teampan" type="text" spellcheck="false" maxlength="10" autocomplete="off" autocapitalize="characters"></div>
+<div><label for="teamgstin">Customer GSTIN (optional)</label><input id="teamgstin" maxlength="15" autocapitalize="characters"></div>
+<div><label for="teamlandmark">Landmark</label><input id="teamlandmark" maxlength="120"></div>
 <div><label for="teamstreet">Door No. / Street</label><input id="teamstreet" maxlength="160"></div>
 <div><label for="teamtown">Town / ஊர்</label><input id="teamtown" maxlength="80"></div>
 <div><label for="teamdistrict">District</label><input id="teamdistrict" maxlength="80"></div>
 <div><label for="teamstate">State</label><input id="teamstate" maxlength="80"></div>
-<div><label for="teampin">PIN Code (optional)</label><input id="teampin" inputmode="numeric" maxlength="6"></div>
+<div><label for="teampin">PIN Code (optional)</label><input id="teampin" inputmode="numeric" maxlength="6" oninput="lookupPostalPin(this, 'teamdistrict', 'teamstate')"><small id="teampinstatus" role="status"></small></div>
 </div>
-<button type="button" class="secondary" onclick="useTeamAddressForCourier()">Use Team Address for Courier</button>
-</details><div class="order-gst order-only"><label for="billgst">GST (Inclusive)</label><select id="billgst" onchange="calculate()"><option value="0">Non-GST</option><option value="5" selected>5%</option><option value="12">12%</option><option value="18">18%</option></select></div><div class="actions order-only"><button class="secondary" onclick="viewCustomerBills()">Previous Bills</button></div><div id="customerhistory" class="muted order-only"></div><h3>Items</h3><div class="scroll"><table class="bill-items"><thead><tr><th scope="col">S.No</th><th>Description</th><th>Qty</th><th>Rate ₹</th><th>Total ₹</th><th aria-label="Remove item"></th></tr></thead><tbody id="itemrows"></tbody></table></div><div class="actions"><button class="secondary" onclick="addItem()">+ Add Item</button></div><input type="hidden" id="billdate"><div class="order-only"><details id="extraoptions"><summary style="cursor:pointer;font-weight:bold;padding:10px 0">Optional Details (Delivery / Courier / Email / Status)</summary><div class="grid"><div id="deliveryfield"><label>Expected Delivery Date (Optional)</label><input type="date" id="deliverydate"></div><div><label>Order / Delivery Status</label><select id="status"><option value="Pending Bills">Pending Bills</option><option value="Packing Completed">Packing Completed</option><option value="Ready in Rack">Ready in Rack</option><option value="Courier / Bus">Courier / Bus</option><option value="Delivered">Delivered</option></select></div><div><label>Delivered By</label><select id="deliveredby"></select></div><div><label>Customer Email (Optional)</label><input id="email" type="email" placeholder="Optional email"></div></div><label style="display:block;margin:12px 0"><input type="checkbox" id="couriertoggle" onchange="document.getElementById('courierfields').style.display=this.checked?'block':'none'"> Courier / Parcel — Add Receiver Details</label><div id="courierfields" style="display:none"><div class="grid"><div><label>Receiver Name</label><input id="receiver" placeholder="Receiver name"></div><div><label>Receiver Phone</label><input id="receiverphone" placeholder="Receiver phone"></div><div><label for="receiverphone2">Second Receiver Phone</label><input id="receiverphone2" type="tel" maxlength="15"></div><div><label>Door / Street / Area</label><input id="address" placeholder="Address"></div><div><label>Village / City</label><input id="city"></div><div><label>District</label><input id="district"></div><div><label>State</label><input id="state" value="Tamil Nadu"></div><div><label>PIN Code</label><input id="pincode" maxlength="6" inputmode="numeric"></div><div><label>Landmark</label><input id="landmark"></div></div></div></details><div class="voice-controls">
+<button type="button" class="secondary" onclick="useTeamAddressForCourier()">Use Billing Address for Courier</button>
+</details><div class="order-gst order-only"><label for="billgst">GST (Inclusive)</label><select id="billgst" onchange="calculate()"><option value="0">Non-GST</option><option value="5" selected>5%</option><option value="12">12%</option><option value="18">18%</option></select></div><div class="actions order-only"><button class="secondary" onclick="viewCustomerBills()">Previous Bills</button></div><div id="customerhistory" class="muted order-only"></div><h3>Items</h3><div class="scroll"><table class="bill-items"><thead><tr><th scope="col">S.No</th><th>Description</th><th>Qty</th><th>Rate ₹</th><th>Total ₹</th><th aria-label="Remove item"></th></tr></thead><tbody id="itemrows"></tbody></table></div><div class="actions"><button class="secondary" onclick="addItem()">+ Add Item</button></div><input type="hidden" id="billdate"><div><details id="extraoptions"><summary style="cursor:pointer;font-weight:bold;padding:10px 0">Optional Details (Customer / Courier / Status)</summary><div class="grid order-only"><div><label>Order / Delivery Status</label><select id="status"><option value="Pending Bills">Pending Bills</option><option value="Packing Completed">Packing Completed</option><option value="Ready in Rack">Ready in Rack</option><option value="Courier / Bus">Courier / Bus</option><option value="Delivered">Delivered</option></select></div><div><label>Delivered By</label><select id="deliveredby"></select></div></div><div class="grid"><div><label for="email">Customer Email (Optional)</label><input id="email" type="email" autocomplete="email"></div><div><label for="customerbirthdate">Date of Birth (Optional)</label><input id="customerbirthdate" type="date" autocomplete="bday"></div><div><label for="customerweddingdate">Wedding Date (Optional)</label><input id="customerweddingdate" type="date"></div></div><details id="customerphotopanel">
+ <summary>Customer Photo (Optional)</summary>
+ <div class="actions">
+  <button type="button" class="secondary" onclick="$('customerphotofile').click()">Upload Photo</button>
+  <button type="button" class="secondary" onclick="$('customerphotocamera').click()">Take Photo</button>
+  <button type="button" class="danger" id="removecustomerphoto" onclick="removeCustomerPhoto()" hidden>Remove Photo</button>
+ </div>
+ <input id="customerphotofile" type="file" accept="image/jpeg,image/png,image/webp" onchange="chooseCustomerPhoto(this)" hidden>
+ <input id="customerphotocamera" type="file" accept="image/*" capture="environment" onchange="chooseCustomerPhoto(this)" hidden>
+ <img id="customerphotopreview" alt="Customer photo preview" style="width:144px;height:144px;object-fit:contain" hidden>
+ <p id="customerphotostatus" role="status"></p>
+</details><div><label for="courierservice">Courier / Transport (optional)</label><select id="courierservice" onchange="toggleOtherCourierService()"><option value="">Select courier / transport</option><option value="ST Courier">ST Courier</option><option value="Professional Courier">Professional Courier</option><option value="MSS Transport">MSS Transport</option><option value="other">Other Transport</option></select></div><div id="othercourierservicefield" hidden><label for="othercourierservice">Courier / Transport Name</label><input id="othercourierservice" maxlength="80" autocomplete="organization"></div><label style="display:block;margin:12px 0"><input type="checkbox" id="couriertoggle" onchange="document.getElementById('courierfields').style.display=this.checked?'block':'none'"> Courier / Parcel — Add Receiver Details</label><div id="courierfields" style="display:none"><div class="grid"><div><label>Receiver Name</label><input id="receiver" placeholder="Receiver name"></div><div><label>Receiver Phone</label><input id="receiverphone" placeholder="Receiver phone"></div><div><label for="receiverphone2">Second Receiver Phone</label><input id="receiverphone2" type="tel" maxlength="15"></div><div><label>Door / Street / Area</label><input id="address" placeholder="Address"></div><div><label>Village / City</label><input id="city"></div><div><label>District</label><input id="district"></div><div><label>State</label><input id="state" value="Tamil Nadu"></div><div><label>PIN Code</label><input id="pincode" maxlength="6" inputmode="numeric" oninput="lookupPostalPin(this, 'district', 'state')"><small id="pincodestatus" role="status"></small></div><div><label>Landmark</label><input id="landmark"></div></div></div></details></div><div class="order-only"><div class="voice-controls">
 <button type="button" id="recordbtn" class="voice-note-button" onclick="toggleVoiceRecording()">
  <span id="recordlabel">🎙 Voice Note</span>
  <span id="recordtimer" aria-hidden="true" hidden>00:00</span>
@@ -227,7 +268,12 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
 </div></section>
 <section id="history" class="page"><div class="panel"><h2>Order Bill History</h2><div class="grid"><div><label>Customer Order Category</label><select id="filterordercategory" onchange="renderHistory()"><option value="all">All Orders</option><option value="team">Team Orders</option><option value="single">Single Orders</option></select></div><div><label>Order Status</label><select id="filterstatus" onchange="renderHistory()"><option value="all">All Statuses</option><option>Pending Bills</option><option>Packing Completed</option><option>Ready in Rack</option><option>Courier / Bus</option><option>Delivered</option></select></div><div><label>Search</label><input id="filtersearch" oninput="renderHistory()" placeholder="Bill no / customer / mobile"></div></div><div id="historyrows" class="scroll"></div></div></section>
 <section id="production" class="page"><div class="panel"><h2>உற்பத்தி</h2><div id="productionqueues"></div><div id="stageeditor" hidden></div></div></section><section id="credit" class="page"><div class="panel"><h2>Credit List — Orders & Shop Sales</h2><div id="creditrows" class="scroll"></div></div></section>
-<section id="reports" class="page"><div class="panel"><h2>Monthly GST / Normal Bill Export</h2><div class="grid"><div><label>Month</label><input id="exportmonth" type="month"></div><div><label>Category</label><select id="exportcategory"><option value="gst">GST Bills</option><option value="normal">Normal Bills (No GST)</option><option value="all">All Bills</option></select></div><div><label>Order Category</label><select id="exportordercategory"><option value="all">All Order Types</option><option value="team">Team Orders</option><option value="single">Single Orders</option><option value="shop">Shop Sale</option></select></div><div><label>Billing Type</label><select id="exporttype"><option value="all">Both</option><option value="order">Custom Orders</option><option value="direct">Shop Sales</option></select></div></div><button onclick="exportMonthly()">Export Excel-compatible CSV</button><p class="muted">CSV opens in Excel. For PDF, use browser Print → Save as PDF from the invoice.</p></div></section><section id="settings" class="page"><div class="panel"><h2>Shop / Sender Details</h2><div class="grid"><div><label>Shop Name</label><input id="shopname" value="RAINBOW SPORTS"></div><div><label>Shop Phone</label><input id="shopphone" value="9943295343"></div><div><label>Full Address</label><textarea id="shopaddress">Bommidi, Pappireddipatti Taluk, Dharmapuri District, Tamil Nadu</textarea></div><div><label>Shop PIN Code</label><input id="shoppin" value="635301" inputmode="numeric" maxlength="6"></div><div><label>GSTIN (verify)</label><input id="shopgst" value="33ALFPT8682N1Z9" maxlength="15"></div></div><button onclick="saveShop()">Save Shop Details</button><h3>Billing Staff Names</h3><p id="billingstafflist"></p><h2>Payment QR Settings</h2><p>UPI ID (locked in this version): <b>BHARATPE2C0Y0N0U1U34312@unitype</b></p><p class="muted">Fixed QR is the original BharatPe QR image. Amount QR uses a UPI payment URI and should be tested with a small payment before use. QR scanning does not automatically confirm payment.</p><div class="qrrow"><div class="qrbox"><img id="fixedqr" src="assets/bharatpe-fixed-qr.png" alt="Original BharatPe QR"><div>Fixed QR</div></div><div><label>Custom Amount ₹</label><input id="qramount" type="number" min="0" value="1" oninput="makeQR()"><div id="dynamicqr"></div><div>Amount QR</div></div></div><hr><h3>Backup / Import</h3><div class="actions"><button onclick="backup()">Download JSON Backup</button><button class="secondary" onclick="document.getElementById('restorefile').click()">Import JSON Backup (safe)</button><button class="secondary" onclick="importBrowserBills()">Import bills saved in this browser</button><input type="file" id="restorefile" accept=".json,application/json" class="hidden" onchange="restoreBackup(event)"></div><p class="muted">All PCs and mobile phones now share one secure online database. Import never replaces or deletes anything: bills already in the shared database are skipped, and you see a summary before anything is added. Old bills saved inside this browser are left untouched.</p><div id="importpanel" class="importbox hidden" aria-live="polite"></div></div><div class="panel"><h2>My Account</h2><p id="accountinfo" class="muted"></p><div class="grid"><div><label>Current Password</label><input id="pwcurrent" type="password" autocomplete="current-password"></div><div><label>New Password (min 8 characters)</label><input id="pwnext" type="password" autocomplete="new-password"></div></div><div class="actions"><button onclick="changePassword()">Change Password</button><button class="secondary" onclick="signOut()">Sign out</button></div></div><div class="panel hidden" id="staffpanel"><h2>Staff Logins (Admin)</h2><p class="muted">Each staff member signs in with their own mobile number and password. Disabled staff are signed out immediately.</p><div id="stafflist"></div><h3>Add Staff Login</h3><div class="grid"><div><label>Name</label><input id="newstaffname" maxlength="80"></div><div><label>Mobile Number</label><input id="newstaffmobile" inputmode="tel" maxlength="14"></div><div><label>Password (min 8 characters)</label><input id="newstaffpassword" type="password" autocomplete="new-password"></div><div><label>Role</label><select id="newstaffrole"><option value="staff">Staff</option><option value="admin">Admin</option></select></div></div><button onclick="addStaff()">Add Staff Login</button></div></section>
+<section id="reports" class="page"><div class="panel">
+ <h2>Customer Purchase History</h2>
+ <label for="purchasehistorysearch">Search by customer name or mobile number</label>
+ <input id="purchasehistorysearch" type="search" oninput="renderCustomerPurchaseHistory()">
+ <div id="customerpurchasehistory"></div>
+</div><div class="panel"><h2>Customer Details</h2><button type="button" onclick="exportAllCustomerDetails()">Download Customer Details Excel</button></div><div class="panel"><h2>Monthly GST / Normal Bill Export</h2><div class="grid"><div><label>Month</label><input id="exportmonth" type="month"></div><div><label>Category</label><select id="exportcategory"><option value="gst">GST Bills</option><option value="normal">Normal Bills (No GST)</option><option value="all">All Bills</option></select></div><div><label>Order Category</label><select id="exportordercategory"><option value="all">All Order Types</option><option value="team">Team Orders</option><option value="single">Single Orders</option><option value="shop">Shop Sale</option></select></div><div><label>Billing Type</label><select id="exporttype"><option value="all">Both</option><option value="order">Custom Orders</option><option value="direct">Shop Sales</option></select></div></div><button onclick="exportMonthly()">Export Excel-compatible CSV</button><p class="muted">CSV opens in Excel. For PDF, use browser Print → Save as PDF from the invoice.</p></div></section><section id="settings" class="page"><div class="panel"><h2>Shop / Sender Details</h2><div class="grid"><div><label>Shop Name</label><input id="shopname" value="RAINBOW SPORTS"></div><div><label>Shop Phone</label><input id="shopphone" value="9943295343"></div><div><label>Full Address</label><textarea id="shopaddress">Bommidi, Pappireddipatti Taluk, Dharmapuri District, Tamil Nadu</textarea></div><div><label>Shop PIN Code</label><input id="shoppin" value="635301" inputmode="numeric" maxlength="6"></div><div><label>GSTIN (verify)</label><input id="shopgst" value="33ALFPT8682N1Z9" maxlength="15"></div></div><button onclick="saveShop()">Save Shop Details</button><h3>Billing Staff Names</h3><p id="billingstafflist"></p><h2>Payment QR Settings</h2><p>UPI ID (locked in this version): <b>BHARATPE2C0Y0N0U1U34312@unitype</b></p><p class="muted">Fixed QR is the original BharatPe QR image. Amount QR uses a UPI payment URI and should be tested with a small payment before use. QR scanning does not automatically confirm payment.</p><div class="qrrow"><div class="qrbox"><img id="fixedqr" src="assets/bharatpe-fixed-qr.png" alt="Original BharatPe QR"><div>Fixed QR</div></div><div><label>Custom Amount ₹</label><input id="qramount" type="number" min="0" value="1" oninput="makeQR()"><div id="dynamicqr"></div><div>Amount QR</div></div></div><hr><h3>Backup / Import</h3><div class="actions"><button onclick="backup()">Download JSON Backup</button><button class="secondary" onclick="document.getElementById('restorefile').click()">Import JSON Backup (safe)</button><button class="secondary" onclick="importBrowserBills()">Import bills saved in this browser</button><input type="file" id="restorefile" accept=".json,application/json" class="hidden" onchange="restoreBackup(event)"></div><p class="muted">All PCs and mobile phones now share one secure online database. Import never replaces or deletes anything: bills already in the shared database are skipped, and you see a summary before anything is added. Old bills saved inside this browser are left untouched.</p><div id="importpanel" class="importbox hidden" aria-live="polite"></div></div><div class="panel"><h2>My Account</h2><p id="accountinfo" class="muted"></p><div class="grid"><div><label>Current Password</label><input id="pwcurrent" type="password" autocomplete="current-password"></div><div><label>New Password (min 8 characters)</label><input id="pwnext" type="password" autocomplete="new-password"></div></div><div class="actions"><button onclick="changePassword()">Change Password</button><button class="secondary" onclick="signOut()">Sign out</button></div></div><div class="panel hidden" id="staffpanel"><h2>Staff Logins (Admin)</h2><p class="muted">Each staff member signs in with their own mobile number and password. Disabled staff are signed out immediately.</p><div id="stafflist"></div><h3>Add Staff Login</h3><div class="grid"><div><label>Name</label><input id="newstaffname" maxlength="80"></div><div><label>Mobile Number</label><input id="newstaffmobile" inputmode="tel" maxlength="14"></div><div><label>Password (min 8 characters)</label><input id="newstaffpassword" type="password" autocomplete="new-password"></div><div><label>Role</label><select id="newstaffrole"><option value="staff">Staff</option><option value="admin">Admin</option></select></div></div><button onclick="addStaff()">Add Staff Login</button></div></section>
 </main>
 <dialog id="billactions" aria-labelledby="billactiontitle">
  <div class="bill-actions-heading">
@@ -285,7 +331,7 @@ const UPI='BHARATPE2C0Y0N0U1U34312@unitype',KEY='rainbow_billing_v3';let bills=[
   }
  }
  return syncBills(versions);
-}function show(page){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(page).classList.add('active');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));let t=$('tab'+(page==='editor'?(currentType==='direct'?'shopsales':'order'):page));if(t)t.classList.add('active');if(page==='dashboard')renderDashboard();if(page==='history')renderHistory();if(page==='shopsales')renderShopSales();if(page==='credit')renderCredit();if(page==='production'){renderProduction();renderStages()}if(page==='settings'){makeQR();loadShop()}if(page==='reports')$('exportmonth').value=new Date().toISOString().slice(0,7)}
+}function show(page){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(page).classList.add('active');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));let t=$('tab'+(page==='editor'?(currentType==='direct'?'shopsales':'order'):page));if(t)t.classList.add('active');if(page==='dashboard')renderDashboard();if(page==='history')renderHistory();if(page==='shopsales')renderShopSales();if(page==='credit')renderCredit();if(page==='production'){renderProduction();renderStages()}if(page==='settings'){makeQR();loadShop()}if(page==='reports'){$('exportmonth').value=new Date().toISOString().slice(0,7);renderCustomerPurchaseHistory()}}
 function nextNo(type){let prefix=type==='order'?'RS':'DS',nums=bills.filter(x=>x.type===type).map(x=>Number(x.no.split('-').pop())||0);return prefix+'-'+String(Math.max(0,...nums)+1).padStart(4,'0')}
 function isShopSale(bill){return bill.type==='direct'||bill.orderCategory==='shop'}
 function isOrderBill(bill){return bill.type==='order'&&!isShopSale(bill)}
@@ -294,21 +340,66 @@ function billingTypeLabel(bill){
  return bill.orderCategory==='single'?'Single Order':'Team Order';
 }
 const TEAM_CONTACT_FIELDS={
- phone2:'teamphone2',aadhaar:'teamaadhaar',pan:'teampan',street:'teamstreet',
+ phone2:'teamphone2',aadhaar:'teamaadhaar',pan:'teampan',gstin:'teamgstin',landmark:'teamlandmark',street:'teamstreet',
  town:'teamtown',district:'teamdistrict',state:'teamstate',pin:'teampin'
 };
+function aadhaarSuffix(value){
+ const digits=String(value||'').replace(/\D/g,'');
+ return digits.length>=4?digits.slice(-4):'';
+}
+const postalPinRequests=new WeakMap();
+async function lookupPostalPin(input,districtId,stateId){
+ const status=$(input.id+'status'), district=$(districtId), state=$(stateId);
+ const pin=input.value=input.value.replace(/\D/g,'').slice(0,6);
+ const previous=postalPinRequests.get(input);
+ previous?.abort();
+ postalPinRequests.delete(input);
+ status.textContent='';
+ if(!/^[1-9]\d{5}$/.test(pin))return;
+ const request=new AbortController();
+ postalPinRequests.set(input,request);
+ const oldDistrict=district.value, oldState=state.value;
+ const timer=setTimeout(()=>request.abort(),6000);
+ const stillCurrent=()=>postalPinRequests.get(input)===request&&input.value===pin;
+ status.textContent='Looking up PIN…';
+ try{
+  const response=await fetch('https://api.postalpincode.in/pincode/'+pin,{signal:request.signal});
+  if(!response.ok)throw new Error('PIN lookup failed');
+  const [result]=await response.json();
+  if(!stillCurrent())return;
+  const offices=result?.PostOffice||[];
+  const districts=[...new Set(offices.map(office=>office.District).filter(Boolean))];
+  const states=[...new Set(offices.map(office=>office.State).filter(Boolean))];
+  if(districts.length===1&&district.value===oldDistrict)district.value=districts[0];
+  if(states.length===1&&state.value===oldState)state.value=states[0];
+  status.textContent=districts.length===1&&states.length===1?'':'Check the PIN or enter district and state manually.';
+ }catch{
+  if(stillCurrent())status.textContent='PIN lookup unavailable. Enter district and state manually.';
+ }finally{
+  clearTimeout(timer);
+ }
+}
 function fillTeamContact(contact={}){
- for(const [key,id] of Object.entries(TEAM_CONTACT_FIELDS))$(id).value=contact[key]||'';
+ for(const id of ['teampin','pincode']){
+  const input=$(id);
+  postalPinRequests.get(input)?.abort();
+  postalPinRequests.delete(input);
+  $(id+'status').textContent='';
+ }
+ for(const [key,id] of Object.entries(TEAM_CONTACT_FIELDS))$(id).value=key==='aadhaar'?aadhaarSuffix(contact[key]):contact[key]||'';
 }
 function readTeamContact(){
  const contact=Object.fromEntries(Object.entries(TEAM_CONTACT_FIELDS).map(([key,id])=>[key,$(id).value.trim()]));
  contact.pan=contact.pan.toUpperCase();
+ contact.gstin=contact.gstin.toUpperCase();
+ contact.aadhaar=aadhaarSuffix(contact.aadhaar);
  return Object.fromEntries(Object.entries(contact).filter(([,value])=>value));
 }
 function toggleTeamName(){
  const team=$('ordertype').value==='team';
  $('teamnamebox').style.display=team?'':'none';
- $('teamcontactpanel').hidden=!team;
+ $('teamcontactpanel').hidden=false;
+ $('teamcontactsummary').textContent=team?'Team Contact & Address':'Billing Contact & Address';
 }
 function teamCourierDetails(bill){
  const c=bill.teamContact||{};
@@ -316,7 +407,7 @@ function teamCourierDetails(bill){
   receiver:bill.customer||bill.teamName||'',
   receiverphone:bill.mobile||'',receiverphone2:c.phone2||'',
   address:[c.street,bill.village].filter(Boolean).join(', '),
-  city:c.town||'',district:c.district||'',state:c.state||'',pincode:c.pin||'',landmark:''
+  city:c.town||'',district:c.district||'',state:c.state||'',pincode:c.pin||'',landmark:c.landmark||''
  };
 }
 function useTeamAddressForCourier(){
@@ -324,7 +415,7 @@ function useTeamAddressForCourier(){
   teamContact:readTeamContact(),customer:$('customer').value.trim(),teamName:$('teamname').value.trim(),
   mobile:$('mobile').value.trim(),village:$('village').value.trim()
  });
- if(!address.address&&!address.city){alert('Enter a street, village or town first.');return}
+ if(!address.address&&!address.city&&!address.pincode){alert('Enter a street, village or town first.');return}
  for(const [key,value] of Object.entries(address))$(key).value=value;
  $('couriertoggle').checked=true;
  $('courierfields').style.display='block';
@@ -332,7 +423,18 @@ function useTeamAddressForCourier(){
  $('status').value='Courier / Bus';
  $('receiver').focus();
 }
-function newBill(type){$('takenbylabel').textContent=type==='direct'?'Staff Name / Billed By *':'1. Staff Name / Order Taken By *';fillTeamContact();$('teamcontactpanel').open=false;$('mobilelabel').textContent='Mobile Number (optional)';$('customerlabel').textContent=type==='direct'?'Customer Name (optional)':'2. Customer Name';$('billingstaffentry').open=false;$('billingstaffname').value='';$('billingstafffeedback').textContent='';$('customerMatches').hidden=true;editVersion=null;resetAttachmentDraft();renderDiary();$('pocketdiary').open=false;$('village').value='';currentType=type;$('editor').classList.toggle('shop-sale-editor',type==='direct');editId=null;renderBillingStaff();updateBillButton();$('editortitle').textContent=(type==='order'?'Customer Order':'Shop Sale')+' — '+nextNo(type)+' (confirmed on save)';['customer','mobile','deliverydate','email','remarks','receiver','receiverphone','receiverphone2','address','city','district','pincode','landmark'].forEach(id=>$(id).value='');$('state').value='Tamil Nadu';$('ordertype').value='team';$('teamname').value='';setBillGst();$('ordertypepanel').style.display=type==='order'?'':'none';toggleTeamName();$('redeem').value=0;$('discount').value=0;$('customerhistory').textContent='';$('customer').dataset.autofilled='no';lastAutoPhone='';$('phonehint').textContent='Enter existing mobile number to fill customer name automatically.';$('takenby').value=type==='direct'?(activeBillingStaffNames().get((currentUser?.name||'').toLowerCase())||''):'';$('deliveredby').value='';$('billdate').value=new Date().toLocaleDateString('en-CA');$('status').value='Pending Bills';resetPaymentEntries('editorpayments','Cash');$('itemrows').innerHTML='';addItem();$('status').parentElement.style.display=type==='direct'?'none':'';$('deliveryfield').style.display=type==='direct'?'none':'';$('extraoptions').open=false;$('couriertoggle').checked=false;$('courierfields').style.display='none';$('rewardpanel').style.display=type==='direct'?'none':'';show('editor');calculate()}
+function toggleOtherCourierService(){
+ $('othercourierservicefield').hidden=$('courierservice').value!=='other';
+}
+function fillCourierService(bill={}){
+ $('courierservice').value=bill.courierservice||'';
+ $('othercourierservice').value=bill.othercourierservice||'';
+ toggleOtherCourierService();
+}
+function courierServiceName(bill){
+ return bill.courierservice==='other'?String(bill.othercourierservice||'').trim():bill.courierservice||'';
+}
+function newBill(type){fillCourierService();$('takenbylabel').textContent=type==='direct'?'Staff Name / Billed By *':'1. Staff Name / Order Taken By *';fillTeamContact();$('teamcontactpanel').open=false;$('mobilelabel').textContent='Mobile Number (optional)';$('customerlabel').textContent=type==='direct'?'Customer Name (optional)':'2. Customer Name';$('billingstaffentry').open=false;$('billingstaffname').value='';$('billingstafffeedback').textContent='';$('customerMatches').hidden=true;editVersion=null;resetAttachmentDraft();renderDiary();$('pocketdiary').open=false;$('village').value='';currentType=type;$('editor').classList.toggle('shop-sale-editor',type==='direct');editId=null;renderBillingStaff();updateBillButton();$('editortitle').textContent=(type==='order'?'Customer Order':'Shop Sale')+' — '+nextNo(type)+' (confirmed on save)';['customer','mobile','deliverydate',...OPTIONAL_CUSTOMER_FIELDS,'remarks','receiver','receiverphone','receiverphone2','address','city','district','pincode','landmark'].forEach(id=>$(id).value='');$('state').value='Tamil Nadu';$('ordertype').value='team';$('teamname').value='';setBillGst();$('ordertypepanel').style.display=type==='order'?'':'none';toggleTeamName();$('redeem').value=0;$('discount').value=0;$('customerhistory').textContent='';$('customer').dataset.autofilled='no';lastAutoPhone='';$('phonehint').textContent='Enter existing mobile number to fill customer name automatically.';$('takenby').value=type==='direct'?(activeBillingStaffNames().get((currentUser?.name||'').toLowerCase())||''):'';$('deliveredby').value='';$('billdate').value=new Date().toLocaleDateString('en-CA');$('status').value='Pending Bills';resetPaymentEntries('editorpayments','Cash');$('itemrows').innerHTML='';addItem();$('status').parentElement.style.display=type==='direct'?'none':'';$('deliveryfield').style.display=type==='direct'?'none':'';$('extraoptions').open=false;$('couriertoggle').checked=false;$('courierfields').style.display='none';$('rewardpanel').style.display=type==='direct'?'none':'';show('editor');calculate()}
 function renumberItemRows(){
  Array.from($('itemrows').rows).forEach((row,index)=>{
   row.cells[0].textContent=String(index+1);
@@ -358,12 +460,30 @@ function getItems(){return [...$('itemrows').children].map(tr=>({desc:tr.querySe
  const a=amounts(items);
  const existing=bills.find(b=>b.id===editId);
  const received=(existing?paid(existing):0)+paymentEntryTotal('editorpayments');let redemption=validRedeem(a.total);a.total=Math.max(0,a.total-redemption-(Math.max(0,+$('discount').value||0)));if(currentType==='order')$('coininfo').textContent='Available: '+availableCoins($('mobile').value,editId)+' Coins | Earn after full payment: '+Math.floor(a.total/100);$('billtotal').textContent='Taxable Value '+money(a.subtotal)+' | Included GST '+money(a.tax)+' | Total '+money(a.total)+' | Balance '+money(Math.max(0,a.total-received))}
-function formBill(){let items=getItems(),a=amounts(items);
- if(currentType==='direct')return {
-  id:crypto.randomUUID(),no:nextNo('direct'),type:'direct',orderCategory:null,
-  takenby:$('takenby').value,customer:$('customer').value.trim(),mobile:phoneDigits($('mobile').value),date:$('billdate').value,status:'Shop Sale',items,...a,payments:[]
+const OPTIONAL_CUSTOMER_FIELDS=['email','customerbirthdate','customerweddingdate'];
+function readOptionalCustomerDetails(){
+ return Object.fromEntries(OPTIONAL_CUSTOMER_FIELDS.map(id=>[id,$(id).value.trim()]));
+}
+const COURIER_ADDRESS_FIELDS=['receiver','receiverphone','receiverphone2','address','city','district','state','pincode','landmark'];
+function readCourierDetails(includeAddress=true){
+ const service=$('courierservice').value;
+ return {
+  ...Object.fromEntries(COURIER_ADDRESS_FIELDS.map(id=>[id,includeAddress?$(id).value.trim():''])),
+  courierservice:service,
+  othercourierservice:service==='other'?$('othercourierservice').value.trim():''
  };
- let redemption=validRedeem(a.total);a.total=Math.max(0,a.total-redemption-(Math.max(0,+$('discount').value||0)));return {village:$('village').value.trim(),...($('ordertype').value==='team'?{teamContact:readTeamContact()}:{}),diary:readDiary(),discount:Math.max(0,+$('discount').value||0),id:editId||crypto.randomUUID(),no:editId?bills.find(x=>x.id===editId).no:nextNo(currentType),type:currentType,orderCategory:currentType==='order'?$('ordertype').value:null,teamName:currentType==='order'&&$('ordertype').value==='team'?$('teamname').value.trim():'',customer:$('customer').value.trim()||'Walk-in Customer',mobile:$('mobile').value,receiver:$('receiver').value,receiverphone:$('receiverphone').value,receiverphone2:$('receiverphone2').value,address:$('address').value,city:$('city').value,district:$('district').value,state:$('state').value,pincode:$('pincode').value,landmark:$('landmark').value,email:$('email').value,takenby:$('takenby').value,deliveredby:$('deliveredby').value,redeemed:currentType==='order'?redemption:0,date:$('billdate').value,delivery:currentType==='direct'?$('billdate').value:$('deliverydate').value,status:currentType==='direct'?'Direct Sale':$('status').value,paymode:bills.find(x=>x.id===editId)?.paymode||'Cash',remarks:$('remarks').value,items,...a,payments:editId?[...bills.find(x=>x.id===editId).payments]:[],stages:editId?[...(bills.find(x=>x.id===editId).stages||[])]:[]}}
+}
+function hasCourierDetails(bill){
+ return COURIER_ADDRESS_FIELDS.some(id=>id!=='state'&&bill[id])||Boolean(courierServiceName(bill));
+}
+function formBill(){let items=getItems(),a=amounts(items);
+ const existing=bills.find(b=>b.id===editId);
+ if(currentType==='direct')return {
+  ...existing,id:existing?.id||crypto.randomUUID(),no:existing?.no||nextNo('direct'),type:'direct',orderCategory:null,
+  takenby:$('takenby').value,customer:$('customer').value.trim(),mobile:phoneDigits($('mobile').value),date:$('billdate').value,status:'Shop Sale',items,...a,payments:[...(existing?.payments||[])],
+  ...readOptionalCustomerDetails(),...readCourierDetails($('couriertoggle').checked)
+ };
+ let redemption=validRedeem(a.total);a.total=Math.max(0,a.total-redemption-(Math.max(0,+$('discount').value||0)));return {village:$('village').value.trim(),teamContact:readTeamContact(),diary:readDiary(),discount:Math.max(0,+$('discount').value||0),id:editId||crypto.randomUUID(),no:editId?bills.find(x=>x.id===editId).no:nextNo(currentType),type:currentType,orderCategory:currentType==='order'?$('ordertype').value:null,teamName:currentType==='order'&&$('ordertype').value==='team'?$('teamname').value.trim():'',customer:$('customer').value.trim()||'Walk-in Customer',mobile:$('mobile').value,...readCourierDetails(),...readOptionalCustomerDetails(),takenby:$('takenby').value,deliveredby:$('deliveredby').value,redeemed:currentType==='order'?redemption:0,date:$('billdate').value,delivery:currentType==='direct'?$('billdate').value:$('deliverydate').value,status:currentType==='direct'?'Direct Sale':$('status').value,paymode:bills.find(x=>x.id===editId)?.paymode||'Cash',remarks:$('remarks').value,items,...a,payments:editId?[...bills.find(x=>x.id===editId).payments]:[],stages:editId?[...(bills.find(x=>x.id===editId).stages||[])]:[]}}
 let savingBill=false;
 function updateBillButton(){
  const button=$('savebill');
@@ -376,7 +496,7 @@ async function saveBill(){
  const token=attachLoadToken;
  updateBillButton();
  try{
-  if(currentType==='order'&&!await prepareBillAttachments(token))return;
+  if((currentType==='order'||editId)&&!await prepareBillAttachments(token))return;
   await savePreparedBill();
  }finally{
   savingBill=false;
@@ -400,13 +520,24 @@ async function prepareBillAttachments(token){
  }
  return true;
 }
-async function savePreparedBill(){let b=formBill();if(!b.items.length||b.items.every(i=>!i.desc.trim()))return alert('Enter at least one item');if(isShopSale(b)&&!b.takenby)return alert('Select the staff member who billed this sale');if(isShopSale(b)&&$('mobile').value.trim()&&!/^\d{10}$/.test(b.mobile))return alert('Enter a 10-digit mobile number or leave it blank');if(b.teamContact?.aadhaar&&!/^\d{12}$/.test(b.teamContact.aadhaar))return alert('Enter 12 digits for Aadhaar or leave it blank');if(b.teamContact?.pan&&!/^[A-Z]{5}\d{4}[A-Z]$/.test(b.teamContact.pan))return alert('Enter a valid PAN format or leave it blank');if(b.teamContact?.pin&&!/^\d{6}$/.test(b.teamContact.pin))return alert('Enter a six-digit PIN or leave it blank');if(isOrderBill(b)&&b.redeemed>availableCoins(b.mobile,b.id))return alert('Not enough reward coins');if(!applyEditorPayments(b))return;
+async function savePreparedBill(){let b=formBill();if(b.courierservice==='other'&&!courierServiceName(b)){$('extraoptions').open=true;$('othercourierservice').focus();return alert('Enter the courier / transport name');}if(!b.items.length||b.items.every(i=>!i.desc.trim()))return alert('Enter at least one item');if(isShopSale(b)&&!b.takenby)return alert('Select the staff member who billed this sale');if(isShopSale(b)&&$('mobile').value.trim()&&!/^\d{10}$/.test(b.mobile))return alert('Enter a 10-digit mobile number or leave it blank');if(b.teamContact?.aadhaar&&!/^\d{4}$/.test(b.teamContact.aadhaar))return alert('Enter the last four Aadhaar digits or leave it blank');if(b.teamContact?.pan&&!/^[A-Z]{5}\d{4}[A-Z]$/.test(b.teamContact.pan))return alert('Enter a valid PAN format or leave it blank');if([b.teamContact?.pin,b.pincode].some(pin=>pin&&!/^[1-9]\d{5}$/.test(pin)))return alert('Enter a six-digit PIN or leave it blank');if(isOrderBill(b)&&b.redeemed>availableCoins(b.mobile,b.id))return alert('Not enough reward coins');if(!applyEditorPayments(b))return;
  let i=bills.findIndex(x=>x.id===b.id);
  if(i>=0&&isOrderBill(b)&&bills[i].status!=='Delivered')b.rackNo=bills[i].rackNo;
  if(isOrderBill(b)&&b.status==='Ready in Rack'&&!b.rackNo&&!reserveRack(b))return;
  if(i>=0&&bills[i].cutCompleted)b.cutCompleted=true;
  if(i>=0)bills[i]=b;else bills.push(b);
- if(!await persist(i>=0?{[b.id]:editVersion}:{}))return;if(isShopSale(b)){show('shopsales');return}try{await commitAttachments(b.id)}catch(e){alert('Bill saved, but attachments could not be saved: '+e.message);return}show('history');printInvoice(b)}
+ if(!await persist(i>=0?{[b.id]:editVersion}:{}))return;
+ try{
+  await commitCustomerPhoto(b.id);
+  if(!isShopSale(b))await commitAttachments(b.id);
+ }catch(e){
+  editId=b.id;
+  editVersion=syncMeta.get(b.id)?.version??null;
+  alert('Bill saved, but attachments could not be saved. Update the bill to retry. '+e.message);
+  return;
+ }
+ if(isShopSale(b)){show('shopsales');return}
+ show('history');printInvoice(b)}
 function paid(b){return (b.payments||[]).reduce((s,p)=>s+p.amount,0)}function balance(b){return Math.max(0,b.total-paid(b))}let skippedPending=new Set();function resetSkipped(){skippedPending.clear();renderDashboard()}function skipPending(id){skippedPending.add(id);renderDashboard()}function searchBill(b,q){return [b.no,b.customer,b.mobile,villageName(b),b.teamName,b.orderCategory,billingTypeLabel(b),b.id].some(v=>String(v??'').toLowerCase().includes(q))}function latestProcess(b){
  if(isShopSale(b))return 'Shop Sale';
  if(b.status==='Delivered')return 'Delivered';
@@ -429,7 +560,8 @@ function rackQuickResults(q){
  box.innerHTML='<h3>Customer Order Lookup ('+found.length+')</h3>'+found.slice(0,25).map(b=>{
  let rackReady=b.type==='order'&&b.status==='Ready in Rack'&&b.rackNo;
  let isDelivered=b.status==='Delivered';
- return '<div class="rack-result"><div><b>'+esc(b.customer||'Customer')+'</b> · '+esc(b.no)+' · '+esc(b.mobile||'')+' · '+esc(billingTypeLabel(b))+'</div>'+
+ const tone=orderStatusTone(b);
+ return '<div class="rack-result'+(tone?' order-status-row '+tone:'')+'"><div>'+billCardIdentifiers(b)+'<b>'+esc(b.customer||'Customer')+'</b> · '+esc(billingTypeLabel(b))+'</div>'+
  (rackReady?'<div class="muted">PARCEL LOCATION</div><div class="rack-hero">'+esc(b.rackNo)+'</div><b class="rack-tag">✓ Ready in Rack</b>':
  '<div class="rack-hero" style="font-size:clamp(19px,4vw,28px)">'+esc(latestProcess(b))+'</div>'+(isDelivered?'<b>Already Delivered</b>':'<span class="muted">Not yet available in an assigned rack</span>'))+
  (b.type==='order'&&!isDelivered?'<div class="actions"><label>Rack Number <input id="rackinput_'+b.id+'" inputmode="numeric" placeholder="1–50 (blank = auto)" value="'+esc(b.rackNo||'')+'" maxlength="24"></label><button onclick="assignRack(&quot;'+esc(b.id)+'&quot;,this.previousElementSibling.querySelector(&quot;input&quot;).value)">Save Rack</button>'+(b.rackNo?'<button class="secondary" onclick="clearRack(&quot;'+b.id+'&quot;)">Clear Rack</button>':'')+'<button class="secondary" onclick="openStages(&quot;'+b.id+'&quot;)">Update Process</button><button class="secondary" onclick="markRackDelivered(&quot;'+b.id+'&quot;)">Delivered</button></div>':'')+'</div>'
@@ -484,10 +616,30 @@ function assignRack(id,input=''){
 }
 function clearRack(id){let b=bills.find(x=>x.id===id);if(!b||!isOrderBill(b)||!confirm('Clear this rack assignment?'))return;b.rackNo='';if(b.status==='Ready in Rack')b.status='Packing Completed';persist();renderDashboard()}
 function markRackDelivered(id){let b=bills.find(x=>x.id===id);if(!b||!isOrderBill(b)||!confirm('Confirm parcel handed over to customer?'))return;b.status='Delivered';persist();renderDashboard();renderHistory();renderCredit();return true}
-function renderDashboard(){let orders=bills.filter(isOrderBill),direct=bills.filter(isShopSale);$('stats').innerHTML=[['Order Sales',orders.reduce((s,b)=>s+b.total,0)],['Shop Sales',direct.reduce((s,b)=>s+b.total,0)],['Order Collection',orders.reduce((s,b)=>s+paid(b),0)],['Order Balance',orders.reduce((s,b)=>s+balance(b),0)]].map(([k,v])=>k==='Shop Sales'?'<button type="button" class="stat secondary" onclick="show(&quot;shopsales&quot;)">Shop Sales<b>'+money(v)+'</b></button>':'<div class="stat">'+k+'<b>'+money(v)+'</b></div>').join('');let pending=orders.filter(b=>b.status==='Pending Bills').reverse();$('pendingcount').textContent=pending.length+' pending';let q=$('dashsearch').value.trim().toLowerCase();rackQuickResults(q);const matches=q?orders.filter(b=>searchBill(b,q)).reverse():[];
+function orderStatusTone(bill){
+ if(bill.status==='Delivered')return 'status-green';
+ if(bill.status==='Ready in Rack')return 'status-orange';
+ if(bill.status==='Pending Bills')return 'status-yellow';
+ return '';
+}
+function orderSummaryValues(orders){
+ const pending=orders.filter(bill=>bill.status==='Pending Bills');
+ return [
+  ['Total Order Bills','status-yellow',orders],
+  ['Pending Bills','status-yellow',pending],
+  ['Cutting Pending','status-yellow',pending.filter(bill=>isCustomOrder(bill)&&!bill.cutCompleted)],
+  ['Ready in Rack','status-orange',orders.filter(bill=>bill.status==='Ready in Rack')],
+  ['Delivered','status-green',orders.filter(bill=>bill.status==='Delivered')]
+ ].map(([label,tone,group])=>({label,tone,count:group.length,total:group.reduce((sum,bill)=>sum+(Number(bill.total)||0),0)}));
+}
+function renderDashboard(){let orders=bills.filter(isOrderBill),direct=bills.filter(isShopSale);
+ $('orderstatusstats').innerHTML=orderSummaryValues(orders).map(({label,tone,count,total})=>
+  '<div class="stat order-status-card '+tone+'">'+esc(label)+'<b>'+money(total)+'</b><small>'+count+(count===1?' bill':' bills')+'</small></div>'
+ ).join('');
+ $('stats').innerHTML=[['Order Sales',orders.reduce((s,b)=>s+b.total,0)],['Shop Sales',direct.reduce((s,b)=>s+b.total,0)],['Order Collection',orders.reduce((s,b)=>s+paid(b),0)],['Order Balance',orders.reduce((s,b)=>s+balance(b),0)]].map(([k,v])=>k==='Shop Sales'?'<button type="button" class="stat secondary" onclick="show(&quot;shopsales&quot;)">Shop Sales<b>'+money(v)+'</b></button>':'<div class="stat">'+k+'<b>'+money(v)+'</b></div>').join('');let pending=orders.filter(b=>b.status==='Pending Bills').reverse();$('pendingcount').textContent=pending.length+' pending';let q=$('dashsearch').value.trim().toLowerCase();rackQuickResults(q);const matches=q?orders.filter(b=>searchBill(b,q)).reverse():[];
  $('dashresults').innerHTML=q?'<h3>Search Results</h3>'+billListTotals(matches)+'<div class="compact-bills">'+matches.map(b=>dashboardBillRow(b,false)).join('')+'</div>':'';
  const visible=pending.filter(b=>!skippedPending.has(b.id)).slice(0,10);
- $('pendingrows').innerHTML=visible.length?billListTotals(visible)+'<div class="compact-bills">'+visible.map(b=>dashboardBillRow(b,true)).join('')+'</div>':'<p class="muted">No pending bills to show.</p>';$('recent').innerHTML=orders.length?billList(orders.slice(-6).reverse()):'<p>No bills yet.</p>'}
+ $('pendingrows').innerHTML=visible.length?billListTotals(visible,'status-yellow')+'<div class="compact-bills">'+visible.map(b=>dashboardBillRow(b,true)).join('')+'</div>':'<p class="muted">No pending bills to show.</p>';$('recent').innerHTML=orders.length?billList(orders.slice(-6).reverse()):'<p>No bills yet.</p>'}
 const statuses=['Pending Bills','Packing Completed','Ready in Rack','Courier / Bus','Delivered'];function statusSelect(b){return isShopSale(b)?'':'<select aria-label="Move status" onchange="moveStatus(\''+b.id+'\',this.value)">'+statuses.map(s=>'<option '+(b.status===s?'selected':'')+'>'+s+'</option>').join('')+'</select>'}function rackButton(b){
  if(!isOrderBill(b)||b.status==='Delivered')return '';
  const action='assignRack('+JSON.stringify(b.id)+')';
@@ -495,7 +647,7 @@ const statuses=['Pending Bills','Packing Completed','Ready in Rack','Courier / B
  return '<button type="button" class="secondary" onclick="'+esc(action)+'">'+esc(label)+'</button> ';
 }
 function historyBillActions(bill){
- if(isShopSale(bill))return orderButton('printBill',bill,'Preview');
+ if(isShopSale(bill))return orderButton('printBill',bill,'Preview')+' '+orderButton('editBill',bill,'Edit','secondary')+(hasCourierDetails(bill)?' '+orderButton('printCourier',bill,'Courier Label','secondary'):'');
  return rackButton(bill)+orderButton('printBill',bill,'Preview')+' '+
   orderButton('sendWhatsApp',bill,'WhatsApp','secondary')+' '+
   (isOrderBill(bill)?orderButton('openStages',bill,'Stages','secondary')+' '+orderButton('printCourier',bill,'Courier Label','secondary')+' ':'')+
@@ -523,7 +675,7 @@ function moveStatus(id,s){let b=bills.find(x=>x.id===id);if(!b||!isOrderBill(b))
  if(!reserveRack(b)){renderHistory();renderDashboard();renderCredit();return}
  }else b.status=s;
  persist();renderHistory();renderDashboard();renderCredit()}
-function editBill(id){let b=bills.find(x=>x.id===id);if(!b||isShopSale(b))return;newBill(b.type);editId=id;fillTeamContact(b.teamContact||{});updateBillButton();editVersion=syncMeta.get(id)?.version??null;$('village').value=villageName(b);renderDiary(Array.isArray(b.diary)?b.diary:[]);loadBillAttachments(id);$('editortitle').textContent='Edit '+b.no;['customer','mobile','deliverydate','email','remarks','receiver','receiverphone','receiverphone2','address','city','district','state','pincode','landmark','email'].forEach(k=>$(k).value=b[k]||'');for(const field of ['takenby','deliveredby'])selectBillingStaff(field,b[field]||'');$('couriertoggle').checked=!!(b.receiver||b.address||b.city||b.pincode||b.receiverphone2);$('courierfields').style.display=$('couriertoggle').checked?'block':'none';$('ordertype').value=b.orderCategory||'team';$('teamname').value=b.teamName||'';toggleTeamName();$('redeem').value=b.redeemed||0;$('discount').value=b.discount||0;$('billdate').value=b.date;$('status').value=b.status;$('itemrows').innerHTML='';setBillGst(b.items);b.items.forEach(addItem);calculate()}
+function editBill(id){let b=bills.find(x=>x.id===id);if(!b)return;newBill(isShopSale(b)?'direct':b.type);editId=id;fillTeamContact(b.teamContact||{});updateBillButton();editVersion=syncMeta.get(id)?.version??null;$('village').value=villageName(b);renderDiary(Array.isArray(b.diary)?b.diary:[]);loadBillAttachments(id);$('editortitle').textContent='Edit '+b.no;['customer','mobile','deliverydate',...OPTIONAL_CUSTOMER_FIELDS,'remarks','receiver','receiverphone','receiverphone2','address','city','district','state','pincode','landmark'].forEach(k=>$(k).value=b[k]||'');$('deliverydate').value=deliveryDateValue(b);$('teamcontactpanel').open=Object.values(b.teamContact||{}).some(Boolean);fillCourierService(b);if(hasCourierDetails(b)||OPTIONAL_CUSTOMER_FIELDS.some(id=>b[id]))$('extraoptions').open=true;for(const field of ['takenby','deliveredby'])selectBillingStaff(field,b[field]||'');$('couriertoggle').checked=COURIER_ADDRESS_FIELDS.some(id=>id!=='state'&&b[id]);$('courierfields').style.display=$('couriertoggle').checked?'block':'none';$('ordertype').value=b.orderCategory||'team';$('teamname').value=b.teamName||'';toggleTeamName();$('redeem').value=b.redeemed||0;$('discount').value=b.discount||0;$('billdate').value=b.date;$('status').value=b.status;$('itemrows').innerHTML='';setBillGst(b.items);b.items.forEach(addItem);calculate()}
 function addPaymentEntry(containerId,mode=''){
  const container=$(containerId);
  const row=$('paymententrytemplate').content.firstElementChild.cloneNode(true);
@@ -631,21 +783,53 @@ function applyEditorPayments(bill){
 function previewDraft(){const bill=formBill();if(applyEditorPayments(bill))printInvoice(bill)}
 function printBill(id){let b=bills.find(x=>x.id===id);if(b)printInvoice(b)}function qrUri(amount){let p=new URLSearchParams({pa:UPI,pn:'RAINBOW SPORTS',cu:'INR'});if(Number(amount)>0)p.set('am',Number(amount).toFixed(2));return 'upi://pay?'+p.toString()}
 function qrInto(el,amount,size=130){el.innerHTML='';if(typeof QRCode==='undefined'){el.textContent='QR generator needs internet access';return}new QRCode(el,{text:qrUri(amount),width:size,height:size,correctLevel:QRCode.CorrectLevel.M})}function makeQR(){qrInto($('dynamicqr'),$('qramount').value,140)}
-function printInvoice(b){activePreviewBill=b;const shop=shopDetails();let a=amounts(b.items),rows=b.items.map((i,j)=>'<tr><td>'+(j+1)+'</td><td>'+esc(i.desc)+'</td><td>'+i.qty+'</td><td>'+money(i.rate)+'</td><td>'+money(i.qty*i.rate)+'</td></tr>').join('');let due=balance(b);$('invoiceprint').innerHTML='<div class="invoicehead"><div><img class="invoice-brand" src="assets/justhue-invoice-logo.webp" alt="JUSTHUE® — Wear Your Colour"></div><div style="text-align:center"><h1>'+esc(shop.shopname)+'</h1><small>RAINBOW GARMENTS PRODUCTION BY JUSTHUE®</small><p class="invsmall">T-Shirt Printing | Jersey & Sportswear | Corporate Tees | School / College / Teams</p></div><div class="invsmall"><b>GSTIN: '+esc(shop.shopgst)+'</b><br>☎ '+esc(shop.shopphone)+'<br>WhatsApp: 9042295343</div></div><h2 style="text-align:center">TAX INVOICE / <span lang="ta">வரி விலைப்பட்டியல்</span></h2><div class="invoicegrid"><div><b>Bill To / <span lang="ta">வாடிக்கையாளர்</span>:</b><p>'+esc(b.customer)+'<br>'+esc(b.mobile)+'</p>'+(isOrderBill(b)?'<b>Order Type / <span lang="ta">ஆர்டர் வகை</span>:</b> '+esc(billingTypeLabel(b))+(b.teamName?' — '+esc(b.teamName):'')+'<br>':'')+'<b>Remarks / <span lang="ta">குறிப்பு</span>:</b> '+esc(b.remarks)+'</div><div><span class="invoice-id-label"><span lang="ta">பில் எண்</span> / Invoice No.</span><strong class="invoice-number invoice-id-value">'+esc(b.no)+'</strong><b>Invoice Date / <span lang="ta">பில் தேதி</span>:</b> '+esc(b.date)+(isShopSale(b)?'<br><b>Shop Sale</b>'+(b.takenby?'<br><b>Billed By / <span lang="ta">பில் போட்டவர்</span>:</b> '+esc(b.takenby):''):'<br><b>Delivery Date / <span lang="ta">டெலிவரி தேதி</span>:</b> '+esc(b.delivery)+'<br><b>Status / <span lang="ta">நிலை</span>:</b> '+esc(b.status))+'</div></div><table class="invtable"><thead><tr><th>S.No</th><th>Description / <span lang="ta">பொருள்</span></th><th>Qty / <span lang="ta">எண்ணிக்கை</span></th><th>Rate (₹) / <span lang="ta">விலை (₹)</span></th><th>Amount (₹) / <span lang="ta">தொகை (₹)</span></th></tr></thead><tbody>'+rows+'</tbody></table><div class="totals"><div><span>Taxable Value / <span lang="ta">வரி விதிக்கத்தக்க தொகை</span></span><span>'+money(a.subtotal)+'</span></div><div><span>CGST</span><span>'+money(a.tax/2)+'</span></div><div><span>SGST</span><span>'+money(a.tax/2)+'</span></div><div><span>Discount / <span lang="ta">தள்ளுபடி</span></span><span>-'+money(b.discount||0)+'</span></div><div><span>Reward Redeemed / <span lang="ta">பயன்படுத்திய புள்ளிகள்</span></span><span>-'+money(b.redeemed||0)+'</span></div><div><span>Total Amount / <span lang="ta">மொத்தம்</span></span><span>'+money(b.total)+'</span></div><div><span>Paid / <span lang="ta">செலுத்தியது</span></span><span>'+money(paid(b))+'</span></div><div><span>Balance / <span lang="ta">மீதி</span></span><span>'+money(due)+'</span></div></div><div class="invfooter"><div class="invsmall"><b>BharatPe Fixed QR</b><br><img src="assets/bharatpe-fixed-qr.png" alt="Fixed payment QR"></div><div class="invsmall">📍 '+esc(shop.shopaddress).replace(/\r?\n/g,'<br>')+'<br>PIN: '+esc(shop.shoppin)+'</div></div><section class="invoice-design" hidden></section><p class="invoice-greeting" lang="ta">இந்த நாள் இனிய நாளாக அமைய வாழ்த்துக்கள்.<br>வாழ்க வையகம்!<br>வாழ்க வளமுடன்!</p>';openInvoicePreview();loadInvoiceDesigns(b)}
+function deliveryDateValue(bill){
+ return bill.delivery||bill.deliverydate||'';
+}
+function invoiceDeliveryDate(bill){
+ const date=deliveryDateValue(bill);
+ if(!date)return '';
+ const parts=/^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+ const display=parts?[parts[3],parts[2],parts[1]].join('/'):date;
+ return '<br><span class="invoice-delivery-date">Delivery Date / <span lang="ta">டெலிவரி தேதி</span>: '+esc(display)+'</span>';
+}
+function printInvoice(b){activePreviewBill=b;const shop=shopDetails();let a=amounts(b.items),rows=b.items.map((i,j)=>'<tr><td>'+(j+1)+'</td><td>'+esc(i.desc)+'</td><td>'+i.qty+'</td><td>'+money(i.rate)+'</td><td>'+money(i.qty*i.rate)+'</td></tr>').join('');let due=balance(b);$('invoiceprint').innerHTML='<div class="invoicehead"><div><img class="invoice-brand" src="assets/justhue-invoice-logo.webp" alt="JUSTHUE® — Wear Your Colour"></div><div style="text-align:center"><h1>'+esc(shop.shopname)+'</h1><small>RAINBOW GARMENTS PRODUCTION BY JUSTHUE®</small><p class="invsmall">T-Shirt Printing | Jersey & Sportswear | Corporate Tees | School / College / Teams</p></div><div class="invsmall"><b>GSTIN: '+esc(shop.shopgst)+'</b><br>☎ '+esc(shop.shopphone)+'<br>WhatsApp: 9042295343</div></div><h2 style="text-align:center">TAX INVOICE / <span lang="ta">வரி விலைப்பட்டியல்</span></h2><div class="invoicegrid"><div><b>Bill To / <span lang="ta">வாடிக்கையாளர்</span>:</b><p>'+invoiceCustomerMarkup(b)+'</p>'+(isOrderBill(b)?'<b>Order Type / <span lang="ta">ஆர்டர் வகை</span>:</b> '+esc(billingTypeLabel(b))+(b.teamName?' — '+esc(b.teamName):'')+'<br>':'')+'<b>Remarks / <span lang="ta">குறிப்பு</span>:</b> '+esc(b.remarks)+'</div><div><span class="invoice-id-label"><span lang="ta">பில் எண்</span> / Invoice No.</span><strong class="invoice-number invoice-id-value">'+esc(b.no)+'</strong><b>Invoice Date / <span lang="ta">பில் தேதி</span>:</b> '+esc(b.date)+(isShopSale(b)?'<br><b>Shop Sale</b>'+(b.takenby?'<br><b>Billed By / <span lang="ta">பில் போட்டவர்</span>:</b> '+esc(b.takenby):''):''+invoiceDeliveryDate(b)+'<br><b>Status / <span lang="ta">நிலை</span>:</b> '+esc(b.status))+'</div></div><table class="invtable"><thead><tr><th>S.No</th><th>Description / <span lang="ta">பொருள்</span></th><th>Qty / <span lang="ta">எண்ணிக்கை</span></th><th>Rate (₹) / <span lang="ta">விலை (₹)</span></th><th>Amount (₹) / <span lang="ta">தொகை (₹)</span></th></tr></thead><tbody>'+rows+'</tbody></table><div class="totals"><div><span>Taxable Value / <span lang="ta">வரி விதிக்கத்தக்க தொகை</span></span><span>'+money(a.subtotal)+'</span></div><div><span>CGST</span><span>'+money(a.tax/2)+'</span></div><div><span>SGST</span><span>'+money(a.tax/2)+'</span></div><div><span>Discount / <span lang="ta">தள்ளுபடி</span></span><span>-'+money(b.discount||0)+'</span></div><div><span>Reward Redeemed / <span lang="ta">பயன்படுத்திய புள்ளிகள்</span></span><span>-'+money(b.redeemed||0)+'</span></div><div><span>Total Amount / <span lang="ta">மொத்தம்</span></span><span>'+money(b.total)+'</span></div><div><span>Paid / <span lang="ta">செலுத்தியது</span></span><span>'+money(paid(b))+'</span></div><div><span>Balance / <span lang="ta">மீதி</span></span><span>'+money(due)+'</span></div></div><div class="invfooter"><div class="invsmall"><b>BharatPe Fixed QR</b><br><img src="assets/bharatpe-fixed-qr.png" alt="Fixed payment QR"></div><div class="invsmall">📍 '+esc(shop.shopaddress).replace(/\r?\n/g,'<br>')+'<br>PIN: '+esc(shop.shoppin)+'</div></div><section class="invoice-design" hidden></section><p class="invoice-greeting" lang="ta">இந்த நாள் இனிய நாளாக அமைய வாழ்த்துக்கள்.<br>வாழ்க வையகம்!<br>வாழ்க வளமுடன்!</p>';openInvoicePreview();loadInvoiceDesigns(b)}
 
 let activePreviewBill=null;
 function customerDetailRows(bill){
  const contact=bill.teamContact||{};
- const customer=bill.customer==='Walk-in Customer'?'':bill.customer;
+ const name=bill.customer==='Walk-in Customer'?'':bill.customer;
+ const suffix=aadhaarSuffix(contact.aadhaar);
  return [
-  ['Name',customer||bill.receiver||''],
-  ['Phone Number',bill.mobile||bill.receiverphone||''],
-  ['PIN Code',contact.pin||bill.pincode||''],
-  ['Town / Village',[...new Set([contact.town||bill.city,bill.village].filter(Boolean))].join(', ')]
- ].map(([label,value])=>[label,String(value)]);
+  ['Name',name||bill.receiver],
+  ['Phone Number',bill.mobile||bill.receiverphone],
+  ['PIN Code',contact.pin||bill.pincode],
+  ['Alternate Phone',contact.phone2||bill.receiverphone2],
+  ['Door No. / Street',contact.street||bill.address],
+  ['Town / Village',uniqueDetails([contact.town||bill.city,bill.village]).join(', ')],
+  ['District',contact.district||bill.district],
+  ['State',contact.state||(hasCourierDetails(bill)?bill.state:'')],
+  ['Landmark',contact.landmark||bill.landmark],
+  ['Email',bill.email],
+  ['Date of Birth',bill.customerbirthdate],
+  ['Wedding Date',bill.customerweddingdate],
+  ['GSTIN',contact.gstin],
+  ['PAN',contact.pan],
+  ['Aadhaar (Last 4 Digits)',suffix?'XXXX XXXX '+suffix:''],
+  ['Receiver Name',bill.receiver],
+  ['Receiver Phone',bill.receiverphone],
+  ['Second Receiver Phone',bill.receiverphone2],
+  ['Courier Address',bill.address],
+  ['Courier Town / City',bill.city],
+  ['Courier District',bill.district],
+  ['Courier State',hasCourierDetails(bill)?bill.state:''],
+  ['Courier PIN Code',bill.pincode],
+  ['Courier Landmark',bill.landmark],
+  ['Courier / Transport',courierServiceName(bill)]
+ ].map(([label,value])=>[label,String(value??'')]);
 }
 function customerDetailMarkup(bill){
- return customerDetailRows(bill).map(([label,value])=>'<p><b>'+esc(label)+'</b><br>'+esc(value||'—')+'</p>').join('');
+ return customerDetailRows(bill).filter(([label,value],index)=>value||index<3).map(([label,value])=>'<p><b>'+esc(label)+'</b><br>'+esc(value||'—')+'</p>').join('');
 }
 function openCustomerDetails(){
  if(!activePreviewBill)return;
@@ -667,6 +851,60 @@ function exportCustomerDetails(){
  XLSX.utils.book_append_sheet(book,sheet,'Customer Details');
  const suffix=String(bill.no||'Draft').replace(/[^a-z0-9-]/gi,'_');
  XLSX.writeFile(book,'Customer_Details_'+suffix+'.xlsx');
+}
+function exportAllCustomerDetails(){
+ if(typeof XLSX==='undefined'){alert('Excel export is unavailable. Reload the billing page and try again.');return;}
+ const records=bills.map(bill=>({
+  bill,
+  details:customerDetailRows(bill),
+  hasContact:uniqueDetails([bill.customer==='Walk-in Customer'?'':bill.customer,bill.mobile,bill.receiver,bill.receiverphone,bill.email,bill.customerbirthdate,bill.customerweddingdate,bill.address,bill.pincode,bill.teamContact?.street,bill.teamContact?.pin]).length>0
+ })).filter(record=>record.hasContact);
+ if(!records.length){alert('No saved customer details to download.');return;}
+ const headers=[...records[0].details.map(([label])=>label),'Invoice No.','Invoice Date','Sale Type'];
+ const rows=records.map(({bill,details})=>[
+  ...details.map(([,value])=>value),
+  String(bill.no||''),String(bill.date||''),billingTypeLabel(bill)
+ ]);
+ const sheet=XLSX.utils.aoa_to_sheet([headers,...rows]);
+ sheet['!cols']=headers.map(label=>({wch:Math.max(18,label.length+2)}));
+ sheet['!autofilter']={ref:sheet['!ref']};
+ const book=XLSX.utils.book_new();
+ XLSX.utils.book_append_sheet(book,sheet,'Customer Details');
+ XLSX.writeFile(book,'Rainbow_Sports_Customer_Details.xlsx');
+}
+function customerPurchaseGroups(records){
+ const groups=new Map();
+ for(const bill of records){
+  const name=String(bill.customer||'').trim();
+  const customerName=name.toLowerCase()==='walk-in customer'?'':name;
+  const phone=phoneDigits(bill.mobile);
+  const normalizedName=customerName.toLowerCase().replace(/\s+/g,' ');
+  const key=phone?'phone:'+phone:normalizedName?'name:'+normalizedName:'';
+  if(!key)continue;
+  if(!groups.has(key))groups.set(key,{phone,name:'',lastNamedDate:'',cents:0,bills:[]});
+  const group=groups.get(key);
+  const date=String(bill.date||'');
+  if(customerName&&(!group.name||date>=group.lastNamedDate)){
+   group.name=customerName;
+   group.lastNamedDate=date;
+  }
+  group.cents+=Math.round((Number(bill.total)||0)*100);
+  group.bills.push(bill);
+ }
+ return [...groups.values()].sort((a,b)=>b.cents-a.cents||(a.name||a.phone).localeCompare(b.name||b.phone));
+}
+function renderCustomerPurchaseHistory(){
+ const query=$('purchasehistorysearch').value.trim().toLowerCase();
+ const queryPhone=phoneDigits(query);
+ const groups=customerPurchaseGroups(bills).filter(group=>!query||group.name.toLowerCase().includes(query)||(queryPhone&&group.phone.includes(queryPhone)));
+ $('customerpurchasehistory').innerHTML=groups.length?groups.map(group=>{
+  const name=group.name||group.phone;
+  const phone=group.name&&group.phone?' <small class="muted">'+esc(group.phone)+'</small>':'';
+  const lines=[...group.bills].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).map(bill=>
+   '<div class="purchase-history-line"><span>'+esc(bill.no)+' · '+esc(bill.date)+'</span><strong>'+money(Number(bill.total)||0)+'</strong></div>'
+  ).join('');
+  return '<details><summary><span class="purchase-history-line"><span>'+esc(name)+phone+'</span><strong>'+money(group.cents/100)+'</strong></span></summary><div class="purchase-history-bills">'+lines+'</div></details>';
+ }).join(''):'<p class="muted">No customer purchases found.</p>';
 }
 function savedPreviewOrder(){
  return bills.find(b=>b===activePreviewBill&&isOrderBill(b));
@@ -727,7 +965,8 @@ function queueClass(bill){
  return bill.cutCompleted?'queue-cut':'queue-pending';
 }
 function orderCard(bill,details,actions){
- return '<article class="order-card '+queueClass(bill)+'"><div><strong>'+esc(bill.no)+' · '+esc(bill.customer)+
+ const tone=orderStatusTone(bill);
+ return '<article class="order-card '+queueClass(bill)+(tone?' order-status-row '+tone:'')+'"><div><strong>'+esc(bill.no)+' · '+esc(bill.customer)+
   '</strong><p>'+esc(villageName(bill)||'ஊர் பதிவாகவில்லை')+' · '+esc(latestProcess(bill))+'</p>'+details+
   '</div><div class="actions">'+actions+'</div></article>';
 }
@@ -738,9 +977,9 @@ function orderButton(handler,bill,label,style=''){
 function billQuantity(bill){
  return (bill.items||[]).reduce((total,item)=>total+(Number(item.qty)||0),0);
 }
-function billListTotals(list){
+function billListTotals(list,tone=''){
  const total=calc=>money(list.reduce((sum,bill)=>sum+calc(bill),0));
- return '<div class="bill-list-totals"><strong>'+list.length+(list.length===1?' bill':' bills')+'</strong><span>Total '+total(bill=>Number(bill.total)||0)+
+ return '<div class="bill-list-totals'+(tone?' status-list-totals '+tone:'')+'"><strong>'+list.length+(list.length===1?' bill':' bills')+'</strong><span>Total '+total(bill=>Number(bill.total)||0)+
   '</span><span>Paid '+total(paid)+'</span><span>Balance '+total(balance)+'</span></div>';
 }
 function billEditButton(bill){
@@ -754,18 +993,24 @@ function billBalanceButton(bill,label=''){
  return '<button class="invoice-balance" type="button" aria-label="Add payment for bill '+esc(bill.no)+
   ', balance '+money(due)+'" onclick="'+productionAction('addPayment',bill)+'">'+text+'</button>';
 }
+function billCardIdentifiers(bill){
+ const phone=String(bill.mobile||bill.receiverphone||'').trim();
+ return '<span class="bill-card-identifiers"><span class="invoice-number" title="Bill number">'+esc(bill.no)+'</span>'+
+  (phone?'<span class="bill-customer-phone" aria-label="Customer phone '+esc(phone)+'">'+esc(phone)+'</span>':'')+'</span>';
+}
 function compactBillRow(bill,actions,serial,allowCollection=false){
  const items=bill.items||[];
  const description=items.map(item=>item.desc).filter(Boolean).join(', ');
- const subtitle=[bill.customer,isShopSale(bill)||!bill.customer?bill.mobile:'',isShopSale(bill)&&bill.takenby?'Billed by '+bill.takenby:'',billQuantity(bill)+' pcs',description].filter(Boolean).join(' · ');
+ const subtitle=[bill.customer,isShopSale(bill)&&bill.takenby?'Billed by '+bill.takenby:'',billQuantity(bill)+' pcs',description].filter(Boolean).join(' · ');
  const taxable=items.some(item=>Number(item.gst)>0);
  const details=[serial?'#'+serial:'',bill.date,billingTypeLabel(bill),villageName(bill),latestProcess(bill)].filter(Boolean);
  const due=balance(bill);
  const shop=isShopSale(bill);
  const open=shop?productionAction('printBill',bill):'openBillActions(this)';
- return '<article class="compact-bill">'+(shop?'':billEditButton(bill))+
+ const tone=orderStatusTone(bill);
+ return '<article class="compact-bill'+(tone?' order-status-row '+tone:'')+'">'+(shop?'':billEditButton(bill))+
   '<button type="button" class="compact-bill-summary" onclick="'+open+'" aria-haspopup="dialog"'+(shop?' style="grid-column:span 2"':'')+'>'+
-  '<span class="invoice-number">'+esc(bill.no)+'</span><strong title="'+esc(subtitle)+'">'+esc(subtitle)+'</strong></button>'+
+  billCardIdentifiers(bill)+'<strong title="'+esc(subtitle)+'">'+esc(subtitle)+'</strong></button>'+
   '<div class="compact-bill-amounts"><div><span class="bill-tax">'+(taxable?'GST':'NO GST')+
   '</span><strong aria-label="Total '+money(bill.total)+'">'+money(bill.total)+'</strong></div>'+
   '<div class="bill-payment-line"><span>Paid '+money(paid(bill))+'</span>'+
@@ -803,12 +1048,12 @@ function isCustomOrder(bill){
 function productionAction(handler,bill){
  return esc(handler+'('+JSON.stringify(bill.id)+')');
 }
-function productionTable(title,orders,actions){
+function productionTable(title,orders,actions,tone=''){
  const rows=orders.map(bill=>orderCard(bill,
   '<p>'+[bill.teamName,bill.delivery].filter(Boolean).map(esc).join(' · ')+'</p>'+
   '<p>'+(bill.items||[]).map(item=>esc(item.desc)+' × '+esc(item.qty)).join(' · ')+'</p>',
   actions(bill))).join('');
- return '<h3>'+title+' ('+orders.length+')</h3>'+(rows?
+ return '<h3'+(tone?' class="status-heading '+tone+'"':'')+'>'+title+' ('+orders.length+')</h3>'+(rows?
   '<div class="order-queue">'+rows+'</div>':'<p class="muted">பட்டியல் காலியாக உள்ளது.</p>');
 }
 function renderProduction(){
@@ -824,12 +1069,12 @@ function renderProduction(){
    button('deliverProduction',bill,'டெலிவரி');
  };
  $('productionqueues').innerHTML=
-  productionTable('வெட்ட வேண்டியது',pending.filter(bill=>!bill.cutCompleted),bill=>button('completeCutting',bill,'வெட்டியாச்சு'))+
-  productionTable('பேக்கிங் செய்ய வேண்டியது',pending.filter(bill=>bill.cutCompleted),bill=>button('completePacking',bill,'பேக்கிங் முடிந்தது'))+
+  productionTable('வெட்ட வேண்டியது',pending.filter(bill=>!bill.cutCompleted),bill=>button('completeCutting',bill,'வெட்டியாச்சு'),'status-yellow')+
+  productionTable('பேக்கிங் செய்ய வேண்டியது',pending.filter(bill=>bill.cutCompleted),bill=>button('completePacking',bill,'பேக்கிங் முடிந்தது'),'status-yellow')+
   productionTable('பேக்கிங் முடிந்தது',packed,dispatch)+
-  productionTable('ரேக்கில் உள்ளது',racked,bill=>'ரேக் '+esc(bill.rackNo||'')+' '+button('deliverProduction',bill,'டெலிவரி'))+
+  productionTable('ரேக்கில் உள்ளது',racked,bill=>'ரேக் '+esc(bill.rackNo||'')+' '+button('deliverProduction',bill,'டெலிவரி'),'status-orange')+
   productionTable('அனுப்பப்பட்டது',orders.filter(bill=>bill.status==='Courier / Bus'),bill=>orderButton('printBill',bill,'Preview'))+
-  productionTable('டெலிவரி முடிந்தது',orders.filter(bill=>bill.status==='Delivered'),bill=>orderButton('printBill',bill,'Preview'));
+  productionTable('டெலிவரி முடிந்தது',orders.filter(bill=>bill.status==='Delivered'),bill=>orderButton('printBill',bill,'Preview'),'status-green');
 }
 function completeCutting(id){
  const bill=bills.find(bill=>bill.id===id&&isCustomOrder(bill)&&bill.status==='Pending Bills');
@@ -941,8 +1186,8 @@ renderBillingStaff();
 function phoneDigits(v){return String(v||'').replace(/\D/g,'').replace(/^(?:0091|91|0)(?=\d{10}$)/,'');}
 let lastAutoPhone='', searchRequest=0, selectedCustomerName='';
 function customerDirectory(){const byPhone=new Map();for(const b of bills){const p=phoneDigits(b.mobile),name=String(b.customer||'').trim();if(p.length!==10||!name||name==='Walk-in Customer')continue;byPhone.set(p,b)}return [...byPhone.values()]}
-function clearCustomerAddress(){for(const k of ['receiver','receiverphone','receiverphone2','address','city','district','pincode','landmark','village','email'])$(k).value='';$('state').value='Tamil Nadu';$('customerhistory').textContent='';}
-function selectCustomer(b){const phone=phoneDigits(b.mobile);if(lastAutoPhone!==phone){for(const k of ['receiver','receiverphone','receiverphone2','address','city','district','state','pincode','landmark','village','email'])$(k).value=b[k]||(k==='state'?'Tamil Nadu':'')}lastAutoPhone=phone;selectedCustomerName=b.customer;$('customer').value=b.customer;$('customer').dataset.autofilled='yes';$('mobile').value=phone;$('customerMatches').hidden=true;$('phonehint').textContent='✓ Existing customer found';$('customerhistory').textContent=customerBills(phone).length+' previous bill(s)';calculate()}
+function clearCustomerAddress(){for(const k of ['receiver','receiverphone','receiverphone2','address','city','district','pincode','landmark','village',...OPTIONAL_CUSTOMER_FIELDS])$(k).value='';$('state').value='Tamil Nadu';$('customerhistory').textContent='';}
+function selectCustomer(b){const phone=phoneDigits(b.mobile);if(lastAutoPhone!==phone){for(const k of ['receiver','receiverphone','receiverphone2','address','city','district','state','pincode','landmark','village',...OPTIONAL_CUSTOMER_FIELDS])$(k).value=b[k]||(k==='state'?'Tamil Nadu':'')}lastAutoPhone=phone;selectedCustomerName=b.customer;$('customer').value=b.customer;$('customer').dataset.autofilled='yes';$('mobile').value=phone;$('customerMatches').hidden=true;$('phonehint').textContent='✓ Existing customer found';$('customerhistory').textContent=customerBills(phone).length+' previous bill(s)';calculate()}
 function matchCustomers(kind){if(editId||currentType==='direct')return;const box=$('customerMatches'),raw=$(kind).value.trim(),query=kind==='mobile'?phoneDigits(raw):raw.toLocaleLowerCase();box.replaceChildren();box.hidden=true;if(!query)return;const list=customerDirectory().filter(b=>kind==='mobile'?phoneDigits(b.mobile).includes(query):String(b.customer).toLocaleLowerCase().includes(query));const exact=list.filter(b=>kind==='mobile'?phoneDigits(b.mobile)===query:String(b.customer).trim().toLocaleLowerCase()===query);if(exact.length===1){selectCustomer(exact[0]);return}if(!list.length){$('phonehint').textContent='No matching customer — enter new details if needed.';return}for(const b of list.slice(0,15)){const btn=document.createElement('button');btn.type='button';btn.className='secondary';btn.textContent=b.customer+' — '+phoneDigits(b.mobile);btn.onclick=()=>selectCustomer(b);box.appendChild(btn)}box.hidden=false;$('phonehint').textContent='Select matching customer'}
 let customerSearchTimer;
 function searchCustomers(kind){if(editId||currentType==='direct')return;const request=++searchRequest;matchCustomers(kind);clearTimeout(customerSearchTimer);const value=$(kind).value;customerSearchTimer=setTimeout(()=>{if(currentUser)refreshFromServer().then(()=>{if(request===searchRequest&&$(kind).value===value&&!editId&&$('editor').classList.contains('active'))matchCustomers(kind)})},300)}
@@ -968,18 +1213,48 @@ function shopDetails(){
 }
 function loadShop(){let d=shopDetails();for(let k of ['shopname','shopphone','shopaddress','shoppin','shopgst'])if(d[k])$(k).value=d[k]}
 async function saveShop(){let d={};for(let k of ['shopname','shopphone','shopaddress','shoppin','shopgst'])d[k]=$(k).value;try{sharedShop=(await api('/api/settings/shop',{method:'PUT',body:{shop:d}})).shop;alert('Shop details saved for all staff')}catch(e){alert('Shop details not saved: '+e.message)}}
+function uniqueDetails(values){
+ return [...new Set(values.map(value=>String(value||'').trim()).filter(Boolean))];
+}
+function courierDestination(bill){
+ const team=teamCourierDetails(bill);
+ const hasCourierAddress=Boolean(bill.address||bill.city||bill.pincode||bill.district||bill.landmark);
+ const address=hasCourierAddress?bill:team;
+ return {
+  name:bill.receiver||team.receiver,
+  phones:uniqueDetails([bill.receiverphone||team.receiverphone,bill.receiverphone2||team.receiverphone2]),
+  address:uniqueDetails([address.address,address.landmark,address.city,address.district,address.state,address.pincode])
+ };
+}
+function invoiceCustomerMarkup(bill){
+ if(!isOrderBill(bill)&&!hasCourierDetails(bill))return uniqueDetails([bill.customer,bill.mobile]).map(esc).join('<br>');
+ const contact=bill.teamContact||{};
+ const destination=courierDestination(bill);
+ const name=bill.customer==='Walk-in Customer'?(bill.receiver||bill.customer):bill.customer;
+ const team=teamCourierDetails(bill);
+ const billingAddress=uniqueDetails([team.address,team.landmark,team.city,team.district,team.state,team.pincode]);
+ const suffix=aadhaarSuffix(contact.aadhaar);
+ return uniqueDetails([
+  name,
+  destination.name&&destination.name!==name?'Receiver: '+destination.name:'',
+  ...uniqueDetails([bill.mobile,contact.phone2,...destination.phones]),
+  billingAddress.join(', '),
+  destination.address.join(', ')===billingAddress.join(', ')?'':destination.address.join(', '),
+  contact.gstin?'GSTIN: '+contact.gstin:'',
+  contact.pan?'PAN: '+contact.pan:'',
+  suffix?'Aadhaar: XXXX XXXX '+suffix:''
+ ]).map(esc).join('<br>');
+}
 function printCourier(id){
  const bill=bills.find(x=>x.id===id);
- if(!bill||!isOrderBill(bill))return;
- const d=shopDetails(),team=teamCourierDetails(bill);
- const hasCourierAddress=Boolean(bill.address||bill.city||bill.pincode);
- const destination=hasCourierAddress?bill:team;
- const address=[destination.address,destination.landmark,destination.city,destination.district,destination.state,destination.pincode];
- const phones=[...new Set((hasCourierAddress?[bill.receiverphone||bill.mobile,bill.receiverphone2]:[team.receiverphone,team.receiverphone2]).filter(Boolean))];
- $('invoiceprint').innerHTML='<h1>COURIER / PARCEL LABEL</h1><div style="border:2px solid #111;padding:18px;margin:15px 0">'+
+ if(!bill||(!isOrderBill(bill)&&!hasCourierDetails(bill)))return;
+ const d=shopDetails();
+ const {name,address,phones}=courierDestination(bill);
+ const service=courierServiceName(bill);
+ $('invoiceprint').innerHTML='<h1>COURIER / PARCEL LABEL</h1>'+(service?'<p><b>Courier / Transport: </b>'+esc(service)+'</p>':'')+'<div style="border:2px solid #111;padding:18px;margin:15px 0">'+
   '<h2>FROM</h2><b>'+esc(d.shopname)+'</b><p>'+esc(d.shopaddress)+'</p><p>PIN: '+esc(d.shoppin)+
   ' | Phone: '+esc(d.shopphone)+'</p><p>GSTIN: '+esc(d.shopgst)+'</p></div>'+
-  '<div style="border:2px solid #111;padding:18px"><h2>TO</h2><b>'+esc(bill.receiver||team.receiver)+'</b><p>'+
+  '<div style="border:2px solid #111;padding:18px"><h2>TO</h2><b>'+esc(name)+'</b><p>'+
   address.filter(Boolean).map(esc).join(', ')+'</p><p>Phone: '+phones.map(esc).join(' / ')+'</p><h2>Invoice: '+esc(bill.no)+'</h2></div>';
  setTimeout(openPrintDialog,150);
 }
@@ -1010,6 +1285,59 @@ async function startInvoicePrint(){
 </script><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script>
 // Attachments are stored on the shared server so every PC and phone sees them.
 // The old browser-only store (IndexedDB) is only read, never changed, when importing old bills.
+const CUSTOMER_PHOTO_PREFIX='__customer_photo__';
+let savedCustomerPhotos=[],customerPhoto=null,customerPhotoChanged=false,customerPhotoUrl='',customerPhotoPreviewVersion=0;
+function isCustomerPhoto(item){
+ return item.kind==='image'&&item.name.startsWith(CUSTOMER_PHOTO_PREFIX);
+}
+async function renderCustomerPhoto(){
+ const version=++customerPhotoPreviewVersion;
+ if(customerPhotoUrl)URL.revokeObjectURL(customerPhotoUrl);
+ customerPhotoUrl='';
+ const image=$('customerphotopreview'),status=$('customerphotostatus');
+ image.hidden=true;
+ image.removeAttribute('src');
+ $('removecustomerphoto').hidden=!customerPhoto;
+ status.textContent='';
+ if(!customerPhoto)return;
+ status.textContent='Loading photo…';
+ try{
+  const blob=await attachmentBlob(customerPhoto);
+  if(version!==customerPhotoPreviewVersion)return;
+  customerPhotoUrl=URL.createObjectURL(blob);
+  image.src=customerPhotoUrl;
+  image.hidden=false;
+  status.textContent='';
+ }catch{
+  if(version===customerPhotoPreviewVersion)status.textContent='Photo preview is unavailable.';
+ }
+}
+function chooseCustomerPhoto(input){
+ const blob=input.files?.[0];
+ input.value='';
+ if(!blob||savingBill)return;
+ if(attachmentLoading||attachmentLoadFailed)return alert('Wait for saved attachments to load or reopen the bill.');
+ if(!supportedDesign(blob))return alert('Choose a JPG, PNG or WebP photo.');
+ if(!blob.size||blob.size>MAX_ATTACHMENT)return alert('Choose a photo up to 4 MB.');
+ customerPhoto={id:crypto.randomUUID(),name:CUSTOMER_PHOTO_PREFIX+blob.name,kind:'image',blob};
+ customerPhotoChanged=true;
+ renderCustomerPhoto();
+}
+function removeCustomerPhoto(){
+ if(savingBill||attachmentLoading||attachmentLoadFailed)return;
+ customerPhoto=null;
+ customerPhotoChanged=true;
+ renderCustomerPhoto();
+}
+async function commitCustomerPhoto(billId){
+ if(!customerPhotoChanged)return;
+ if(customerPhoto)await uploadAttachment(customerPhoto,billId);
+ for(const photo of savedCustomerPhotos){
+  if(photo.id!==customerPhoto?.id)await api('/api/attachments/'+encodeURIComponent(photo.id),{method:'DELETE'});
+ }
+ savedCustomerPhotos=customerPhoto?[customerPhoto]:[];
+ customerPhotoChanged=false;
+}
 let attachDraft=[],recorder=null,attachLoadToken=0,attachmentLoading=false,attachmentLoadFailed=false,recordStarting=false;
 let invoiceDesignLoad=Promise.resolve(), invoiceDesignUrls=[];
 const attachmentBlobCache=new Map(),MAX_ATTACHMENT=4*1024*1024;
@@ -1040,8 +1368,8 @@ async function uploadAttachment(item,billId){
  await api('/api/attachments?'+params,{method:'POST',body:item.blob,headers:{'Content-Type':item.blob.type||'application/octet-stream'},timeout:90000});
  attachmentBlobCache.set(item.id,item.blob);
 }
-function resetAttachmentDraft(){attachLoadToken++;attachmentLoading=false;attachmentLoadFailed=false;attachDraft=[];stopVoiceRecording();let list=document.getElementById('attachmentlist');if(list)list.innerHTML='';let preview=document.getElementById('attachmentpreview');if(preview)preview.innerHTML='';let section=document.getElementById('attachmentsection');if(section)section.open=false;let status=document.getElementById('recordstatus');if(status)status.textContent=''}
-async function loadBillAttachments(billId){let token=++attachLoadToken;attachmentLoading=true;try{let files=await serverAttachments(billId);if(token!==attachLoadToken)return;attachDraft=files;renderAttachments()}catch(e){if(token===attachLoadToken){attachmentLoadFailed=true;alert('Cannot open saved attachments: '+e.message)}}finally{if(token===attachLoadToken)attachmentLoading=false}}
+function resetAttachmentDraft(){attachLoadToken++;attachmentLoading=false;attachmentLoadFailed=false;attachDraft=[];savedCustomerPhotos=[];customerPhoto=null;customerPhotoChanged=false;$('customerphotopanel').open=false;renderCustomerPhoto();stopVoiceRecording();let list=document.getElementById('attachmentlist');if(list)list.innerHTML='';let preview=document.getElementById('attachmentpreview');if(preview)preview.innerHTML='';let section=document.getElementById('attachmentsection');if(section)section.open=false;let status=document.getElementById('recordstatus');if(status)status.textContent=''}
+async function loadBillAttachments(billId){let token=++attachLoadToken;attachmentLoading=true;try{let files=await serverAttachments(billId);if(token!==attachLoadToken)return;savedCustomerPhotos=files.filter(isCustomerPhoto);customerPhoto=savedCustomerPhotos[0]||null;attachDraft=files.filter(item=>!isCustomerPhoto(item));if(customerPhoto){$('extraoptions').open=true;$('customerphotopanel').open=true;}renderCustomerPhoto();renderAttachments()}catch(e){if(token===attachLoadToken){attachmentLoadFailed=true;alert('Cannot open saved attachments: '+e.message)}}finally{if(token===attachLoadToken)attachmentLoading=false}}
 function supportedDesign(file){return /^(image\/(jpeg|png|webp))$/.test(file.type)||(!file.type&&/\.(jpe?g|png|webp)$/i.test(file.name))}
 async function addAttachments(input,kind){if(attachmentLoading){input.value='';return alert('Wait for saved attachments to load.')}let files=Array.from(input.files||[]);for(let f of files){if(f.size>MAX_ATTACHMENT){alert(f.name+' is larger than 4 MB and was not added.');continue}if(kind==='image'&&!supportedDesign(f))continue;if(kind==='excel'&&!/\.(xlsx|xls|csv)$/i.test(f.name))continue;attachDraft.push({id:crypto.randomUUID(),billId:editId||null,name:f.name,kind,blob:f,created:new Date().toISOString()})}input.value='';renderAttachments();document.getElementById('attachmentsection').open=true}
 let recordTimerId=null;
@@ -1134,7 +1462,7 @@ function loadInvoiceDesigns(bill){
  invoiceDesignLoad=(async()=>{
   const files=$('editor').classList.contains('active')?attachDraft:await serverAttachments(bill.id);
   const designs=[];
-  for(const item of files.filter(item=>item.kind==='image')){
+  for(const item of files.filter(item=>item.kind==='image'&&!isCustomerPhoto(item))){
    try{await attachmentBlob(item);designs.push(item)}catch(error){console.warn('Design image unavailable',error)}
   }
   if(!printSection.isConnected)return;
@@ -1169,7 +1497,7 @@ async function downloadAttachment(i){let a=attachDraft[i];if(!a)return;let blob;
 async function previewAttachment(i){let a=attachDraft[i],box=document.getElementById('attachmentpreview');if(!a)return;box.innerHTML='Loading…';try{await attachmentBlob(a)}catch(e){box.textContent='Cannot load attachment: '+e.message;return}box.innerHTML='';if(a.kind==='image'||a.kind==='audio'){let url=URL.createObjectURL(a.blob),el=document.createElement(a.kind==='image'?'img':'audio');el.src=url;if(a.kind==='audio')el.controls=true;else{el.style.maxWidth='100%';el.style.maxHeight='400px'}box.appendChild(el);return}if(/\.csv$/i.test(a.name)){let text=await a.blob.text();renderCsvPreview(text,box);return}if(typeof XLSX!=='undefined'){try{let bytes=await a.blob.arrayBuffer(),wb=XLSX.read(bytes,{type:'array'});let select=document.createElement('select');for(let name of wb.SheetNames){let opt=document.createElement('option');opt.textContent=name;select.appendChild(opt)}let holder=document.createElement('div');box.append(select,holder);let show=()=>{holder.innerHTML=XLSX.utils.sheet_to_html(wb.Sheets[select.value],{editable:false})};select.onchange=show;show();return}catch(e){box.textContent='Preview failed: '+e.message;return}}box.textContent='Excel preview library is unavailable offline. Download the original Excel file to view it.'}
 function renderCsvPreview(text,box){let rows=text.replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean).slice(0,150).map(line=>line.split(','));let table=document.createElement('table');for(let row of rows){let tr=document.createElement('tr');for(let value of row){let td=document.createElement('td');td.textContent=value;tr.appendChild(td)}table.appendChild(tr)}box.appendChild(table)}
 async function commitAttachments(billId){
- const saved=await serverAttachments(billId);
+ const saved=(await serverAttachments(billId)).filter(item=>!isCustomerPhoto(item));
  const keep=new Set(attachDraft.map(item=>item.id));
  const savedIds=new Set(saved.map(item=>item.id));
  for(const item of saved)if(!keep.has(item.id))await api('/api/attachments/'+encodeURIComponent(item.id),{method:'DELETE'});
