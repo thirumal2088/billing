@@ -159,10 +159,20 @@ async function createSession(staffId: number) {
 }
 
 // ---------- bills ----------
-const prefixFor = (type: string) => (type === "order" ? "RS" : "DS");
+const prefixFor = (type: string) => (type === "quotation" ? "Q" : type === "order" ? "RS" : "DS");
 
 function normalizeFulfillment(bill: any) {
-  if (bill.type === "direct" || bill.orderCategory === "shop") {
+  if (bill.type === "quotation") {
+    delete bill.rackNo;
+    delete bill.lastRackNo;
+    delete bill.cutCompleted;
+    bill.status = "Quotation";
+    bill.orderCategory = bill.orderCategory === "single" ? "single" : "team";
+    bill.deliveredby = "";
+    bill.stages = [];
+    bill.payments = [];
+    bill.redeemed = 0;
+  } else if (bill.type === "direct" || bill.orderCategory === "shop") {
     delete bill.rackNo;
     delete bill.lastRackNo;
     bill.status = "Shop Sale";
@@ -185,7 +195,7 @@ function cleanBill(input: any): any {
   delete bill.version;
   if (typeof bill.id !== "string" || !UUID_RE.test(bill.id)) throw new HttpError(400, "Invalid bill ID.");
   bill.id = bill.id.toLowerCase();
-  if (!["order", "direct"].includes(bill.type)) throw new HttpError(400, "Invalid bill type.");
+  if (!["order", "direct", "quotation"].includes(bill.type)) throw new HttpError(400, "Invalid bill type.");
   if (!Array.isArray(bill.items)) bill.items = [];
   if (!Array.isArray(bill.payments)) bill.payments = [];
   if (!Array.isArray(bill.stages)) bill.stages = [];
@@ -194,6 +204,7 @@ function cleanBill(input: any): any {
     if (!p || typeof p !== "object" || !Number.isFinite(Number(p.amount))) throw new HttpError(400, "Invalid payment entry.");
     p.amount = Number(p.amount);
   }
+  if (!/^Q-\d+$/.test(String(bill.quotationNo ?? "")) || bill.type !== "order") delete bill.quotationNo;
   normalizeFulfillment(bill);
   if (JSON.stringify(bill).length > MAX_BILL_BYTES) throw new HttpError(413, "This bill is too large to save.");
   return bill;
@@ -201,8 +212,11 @@ function cleanBill(input: any): any {
 
 async function nextInvoiceNumber(c: Client, type: string): Promise<string> {
   const prefix = prefixFor(type);
+  const numbers = type === "quotation"
+    ? "(SELECT no FROM bills UNION ALL SELECT body->>'quotationNo' AS no FROM bills) AS quotation_numbers"
+    : "bills";
   const { rows } = await c.query(
-    `SELECT COALESCE(MAX((substring(no from $1))::int), 0) AS n FROM bills WHERE no ~ $2`,
+    `SELECT COALESCE(MAX((substring(no from $1))::int), 0) AS n FROM ${numbers} WHERE no ~ $2`,
     [`^${prefix}-(\\d+)$`, `^${prefix}-\\d+$`],
   );
   return `${prefix}-${String(Number(rows[0].n) + 1).padStart(4, "0")}`;
@@ -250,22 +264,37 @@ async function saveBills(staff: Staff, changes: any[]) {
       if (existing) {
         if (Number(version) !== existing.version)
           throw new HttpError(409, `Another staff member just updated ${existing.no}. The latest copy has been loaded — please make your change again.`);
-        bill.no = existing.no;
-        bill.type = existing.type;
-        if (existing.body.orderCategory === "shop") bill.orderCategory = "shop";
+        if (existing.type === "quotation" && bill.type === "order") {
+          bill.no = await nextInvoiceNumber(c, "order");
+          bill.quotationNo = existing.no;
+          bill.orderCategory = bill.orderCategory === "single" ? "single" : "team";
+          delete bill.cutCompleted;
+          bill.stages = [];
+        } else {
+          if (bill.type !== existing.type) throw new HttpError(409, "This document type has changed. Reopen it to continue.");
+          bill.no = existing.no;
+          if (existing.body.quotationNo) bill.quotationNo = existing.body.quotationNo;
+          else delete bill.quotationNo;
+          if (existing.body.orderCategory === "shop") bill.orderCategory = "shop";
+        }
         normalizeFulfillment(bill);
         const oldPayments = Array.isArray(existing.body.payments) ? existing.body.payments : [];
         const kept = oldPayments.every((p: any, i: number) => stable(p) === stable(bill.payments[i]));
         if (!kept) throw new HttpError(400, "Existing payment entries cannot be removed or changed.");
       } else {
+        delete bill.quotationNo;
         bill.no = await nextInvoiceNumber(c, bill.type);
       }
       if (await rackTaken(c, bill)) throw new HttpError(409, `Rack ${rackSlot(bill.rackNo)} is already occupied by another order. Choose another rack.`);
       const result = existing
         ? await c.query(
-            `UPDATE bills SET body = $2::jsonb, version = version + 1, change_seq = nextval('change_seq'), updated_by = $3, updated_at = NOW()
+            `UPDATE bills
+             SET body = $2::jsonb, no = $4, type = $5, version = version + 1,
+                 sequence = CASE WHEN type = 'quotation' AND $5 = 'order'
+                                 THEN nextval(pg_get_serial_sequence('bills', 'sequence')) ELSE sequence END,
+                 change_seq = nextval('change_seq'), updated_by = $3, updated_at = NOW()
              WHERE id = $1 RETURNING body, version, sequence`,
-            [bill.id, JSON.stringify(bill), staff.id],
+            [bill.id, JSON.stringify(bill), staff.id, bill.no, bill.type],
           )
         : await c.query(
             `INSERT INTO bills (id, no, type, body, created_by, updated_by) VALUES ($1, $2, $3, $4::jsonb, $5, $5)
@@ -323,11 +352,12 @@ async function importBills(staff: Staff, body: any) {
         report.existingIds.push(bill.id);
         continue;
       }
-      const no = typeof bill.no === "string" ? bill.no.trim().slice(0, 40) : "";
+      const givenNo = typeof bill.no === "string" ? bill.no.trim().slice(0, 40) : "";
+      const no = bill.type === "quotation" && !/^Q-\d+$/.test(givenNo) ? "" : givenNo;
       if (no) {
-        const { rows: byNo } = await c.query(`SELECT body FROM bills WHERE no = $1`, [no]);
+        const { rows: byNo } = await c.query(`SELECT body FROM bills WHERE no = $1 OR (body->>'quotationNo') = $1`, [no]);
         if (byNo.length) {
-          if (fingerprint(byNo[0].body) === fingerprint(bill)) {
+          if (byNo[0].body.type === bill.type && fingerprint(byNo[0].body) === fingerprint(bill)) {
             report.duplicates++;
             continue;
           }
