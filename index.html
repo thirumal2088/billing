@@ -156,6 +156,16 @@ button.save-bill{display:block;width:min(100%,320px);margin:0 auto 14px;backgrou
 #teamcontactpanel>button{margin:0 16px 14px}
 .invoice-delivery-date{display:inline-block;margin:4px 0;font-size:1.05em;font-weight:700}
 .compact-bills{display:grid;gap:3px;max-width:900px}
+.compact-bill:has(.quick-stages){grid-template-columns:auto minmax(0,1fr) auto auto auto}
+.quick-stages{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.quick-stages button{min-height:30px;margin:0;padding:2px 6px;background:#fff;color:#34465b;border:1px solid #a6b7c9;border-radius:5px;font:600 11px/1.3 system-ui;white-space:nowrap}
+.quick-stages button[aria-pressed="true"]{background:#d6f5df;border-color:#54a36d;color:#164e2b}
+.quick-stages button:disabled{opacity:1;cursor:default}
+@media(max-width:850px){
+ .compact-bill:has(.quick-stages){grid-template-columns:auto minmax(0,1fr) auto auto}
+ .quick-stages{grid-row:2;grid-column:2/-1}
+ .compact-bill:has(.quick-stages) .compact-bill-amounts,.compact-bill:has(.quick-stages) .compact-bill-menu{grid-row:1}
+}
 .compact-bill{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:5px;padding:4px 6px;border:1px solid #dce5ef;border-radius:8px;background:#f7faff}
 .compact-bill:nth-child(even){background:#eef4fa}
 button.compact-bill-summary{display:grid;gap:2px;min-width:0;min-height:40px;padding:2px 0;background:transparent;color:inherit;text-align:left}
@@ -648,7 +658,7 @@ function orderSummaryValues(orders){
  return [
   ['Total Order Bills','status-yellow',orders],
   ['Pending Bills','status-yellow',pending],
-  ['Cutting Pending','status-yellow',pending.filter(bill=>isCustomOrder(bill)&&!bill.cutCompleted)],
+  ['Cutting Pending','status-yellow',pending.filter(bill=>isCustomOrder(bill)&&!quickStageDone(bill,'Cutting'))],
   ['Ready in Rack','status-orange',orders.filter(bill=>bill.status==='Ready in Rack')],
   ['Delivered','status-green',orders.filter(bill=>bill.status==='Delivered')]
  ].map(([label,tone,group])=>({label,tone,count:group.length,total:group.reduce((sum,bill)=>sum+(Number(bill.total)||0),0)}));
@@ -1059,6 +1069,7 @@ function compactBillRow(bill,actions,serial,allowCollection=false){
  return '<article class="compact-bill'+(tone?' order-status-row '+tone:'')+'">'+(shop?'':billEditButton(bill))+
   '<button type="button" class="compact-bill-summary" onclick="'+open+'" aria-haspopup="dialog"'+(shop?' style="grid-column:span 2"':'')+'>'+
   billCardIdentifiers(bill)+'<strong title="'+esc(subtitle)+'">'+esc(subtitle)+'</strong></button>'+
+  quickStagesMarkup(bill)+
   '<div class="compact-bill-amounts"><div><span class="bill-tax">'+(taxable?'GST':'NO GST')+
   '</span><strong aria-label="Total '+money(bill.total)+'">'+money(bill.total)+'</strong></div>'+
   '<div class="bill-payment-line"><span>Paid '+money(paid(bill))+'</span>'+
@@ -1117,12 +1128,69 @@ function renderProduction(){
    button('deliverProduction',bill,'டெலிவரி');
  };
  $('productionqueues').innerHTML=
-  productionTable('வெட்ட வேண்டியது',pending.filter(bill=>!bill.cutCompleted),bill=>button('completeCutting',bill,'வெட்டியாச்சு'),'status-yellow')+
-  productionTable('பேக்கிங் செய்ய வேண்டியது',pending.filter(bill=>bill.cutCompleted),bill=>button('completePacking',bill,'பேக்கிங் முடிந்தது'),'status-yellow')+
+  productionTable('வெட்ட வேண்டியது',pending.filter(bill=>!quickStageDone(bill,'Cutting')),bill=>button('completeCutting',bill,'வெட்டியாச்சு'),'status-yellow')+
+  productionTable('பேக்கிங் செய்ய வேண்டியது',pending.filter(bill=>quickStageDone(bill,'Cutting')),bill=>button('completePacking',bill,'பேக்கிங் முடிந்தது'),'status-yellow')+
   productionTable('பேக்கிங் முடிந்தது',packed,dispatch)+
   productionTable('ரேக்கில் உள்ளது',racked,bill=>'ரேக் '+esc(bill.rackNo||'')+' '+button('deliverProduction',bill,'டெலிவரி'),'status-orange')+
   productionTable('அனுப்பப்பட்டது',orders.filter(bill=>bill.status==='Courier / Bus'),bill=>orderButton('printBill',bill,'Preview'))+
   productionTable('டெலிவரி முடிந்தது',orders.filter(bill=>bill.status==='Delivered'),bill=>orderButton('printBill',bill,'Preview'),'status-green');
+}
+const quickStages=['Cutting','Printing','Stitching','Packing'];
+let savingQuickStage=false;
+function matchesQuickStage(stage,name){
+ return String(stage.name||'').trim().toLowerCase()===name.toLowerCase();
+}
+function quickStageDone(bill,name){
+ const packed=['Packing Completed','Ready in Rack','Courier / Bus','Delivered'].includes(bill.status);
+ if(name==='Cutting'&&(bill.cutCompleted||packed))return true;
+ if(name==='Packing'&&packed)return true;
+ return (bill.stages||[]).some(stage=>matchesQuickStage(stage,name)&&stage.done);
+}
+function quickStagesMarkup(bill){
+ if(!isCustomOrder(bill))return '';
+ const locked=!['Pending Bills','Packing Completed'].includes(bill.status);
+ return '<div class="quick-stages" role="group" aria-label="Production for '+esc(bill.no)+'">'+quickStages.map(name=>{
+  const checked=quickStageDone(bill,name);
+  const action=esc('toggleQuickStage('+JSON.stringify(bill.id)+','+JSON.stringify(name)+',this)');
+  return '<button type="button" aria-pressed="'+checked+'" onclick="'+action+'"'+(locked?' disabled':'')+'>'+
+   (checked?'✓ ':'')+name+'</button>';
+ }).join('')+'</div>';
+}
+async function toggleQuickStage(id,name,button){
+ if(savingQuickStage)return;
+ const bill=bills.find(bill=>bill.id===id&&isCustomOrder(bill));
+ if(!bill||!quickStages.includes(name)||!['Pending Bills','Packing Completed'].includes(bill.status))return;
+ const done=!quickStageDone(bill,name);
+ if(name==='Cutting'&&!done&&quickStageDone(bill,'Packing'))return alert('Untick Packing before unticking Cutting.');
+ if(name==='Packing'&&done&&!quickStageDone(bill,'Cutting'))return alert('Tick Cutting before completing Packing.');
+ savingQuickStage=true;
+ button.disabled=true;
+ try{
+  if(name==='Packing'){
+   bill.cutCompleted=true;
+   bill.status=done?'Packing Completed':'Pending Bills';
+  }
+  if(name==='Cutting')bill.cutCompleted=done;
+  const stages=bill.stages??=[];
+  const matches=stages.filter(stage=>matchesQuickStage(stage,name));
+  if(!matches.length){
+   const stage={name,note:''};
+   stages.push(stage);
+   matches.push(stage);
+  }
+  for(const stage of matches){
+   stage.done=done;
+   stage.completedAt=done?new Date().toISOString():null;
+  }
+  await persist();
+ }finally{
+  savingQuickStage=false;
+  renderActive(true);
+  if(!button.isConnected){
+   const group=[...document.querySelectorAll('.page.active .quick-stages')].find(group=>group.getAttribute('aria-label')==='Production for '+bill.no);
+   [...(group?.querySelectorAll('button')||[])].find(item=>item.textContent.trim().endsWith(name))?.focus();
+  }
+ }
 }
 function completeCutting(id){
  const bill=bills.find(bill=>bill.id===id&&isCustomOrder(bill)&&bill.status==='Pending Bills');
@@ -1132,8 +1200,9 @@ function completeCutting(id){
  renderProduction();
 }
 function completePacking(id){
- const bill=bills.find(bill=>bill.id===id&&isCustomOrder(bill)&&bill.status==='Pending Bills'&&bill.cutCompleted);
+ const bill=bills.find(bill=>bill.id===id&&isCustomOrder(bill)&&bill.status==='Pending Bills'&&quickStageDone(bill,'Cutting'));
  if(!bill)return;
+ bill.cutCompleted=true;
  bill.status='Packing Completed';
  persist();
  renderProduction();
