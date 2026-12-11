@@ -223,6 +223,17 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
 .payment-entry button{padding:8px}
 #paymentfields{min-width:0;margin:0}
 #paymenthistory{font-size:13px;max-height:130px;overflow:auto}
+.previous-balance{margin:12px 0;padding:12px;border:2px solid #d69634;border-radius:10px;background:#fff8e9}
+.previous-balance h3{margin:0;color:#814800}
+.previous-balance-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,140px) minmax(110px,150px) auto;gap:8px;align-items:end;border-top:1px solid #ead6b3;padding:8px 0}
+.previous-balance-row label{font-size:12px;margin:0}.previous-balance-row input,.previous-balance-row select{width:100%;min-width:0}
+.previous-balance-row button{padding:8px;font-size:12px}
+#previousbalancesummary{font-weight:750;margin:8px 0 0}
+.previous-invoice-note{margin:12px 0;padding:8px;border:1px solid #b5c2d1;font-size:12px}
+.previous-invoice-note h3{margin:0 0 5px;font-size:13px}
+.previous-invoice-note table{width:100%;border-collapse:collapse}
+.previous-invoice-note th,.previous-invoice-note td{padding:4px;border-bottom:1px solid #dce3eb;text-align:left}
+@media(max-width:600px){.previous-balance-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.previous-balance-info{grid-column:1/-1}.previous-balance-row button{grid-column:1/-1}}
 #billingstaffentry .staff-removal{display:flex;gap:6px;align-items:center;margin-top:8px}
 #billingstaffentry .staff-removal select{min-width:0}
 #billingstaffentry .staff-removal button{white-space:nowrap}
@@ -263,7 +274,7 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
 <div><label for="teampin">PIN Code (optional)</label><input id="teampin" inputmode="numeric" maxlength="6" oninput="lookupPostalPin(this, 'teamdistrict', 'teamstate')"><small id="teampinstatus" role="status"></small></div>
 </div>
 <button type="button" class="secondary" onclick="useTeamAddressForCourier()">Use Billing Address for Courier</button>
-</details><div class="order-gst order-only"><label for="billgst">GST (Inclusive)</label><select id="billgst" onchange="calculate()"><option value="0">Non-GST</option><option value="5" selected>5%</option><option value="12">12%</option><option value="18">18%</option></select></div><div class="actions order-only"><button class="secondary" onclick="viewCustomerBills()">Previous Bills</button></div><div id="customerhistory" class="muted order-only"></div><h3>Items</h3><div class="scroll"><table class="bill-items"><thead><tr><th scope="col">S.No</th><th>Description</th><th>Qty</th><th>Rate ₹</th><th>Total ₹</th><th aria-label="Remove item"></th></tr></thead><tbody id="itemrows"></tbody></table></div><div class="actions"><button class="secondary" onclick="addItem()">+ Add Item</button></div><input type="hidden" id="billdate"><div><details id="extraoptions"><summary style="cursor:pointer;font-weight:bold;padding:10px 0">Optional Details (Customer / Courier / Status)</summary><div class="grid order-only invoice-only"><div><label>Order / Delivery Status</label><select id="status"><option value="Pending Bills">Pending Bills</option><option value="Packing Completed">Packing Completed</option><option value="Ready in Rack">Ready in Rack</option><option value="Courier / Bus">Courier / Bus</option><option value="Delivered">Delivered</option></select></div><div><label>Delivered By</label><select id="deliveredby"></select></div></div><div class="grid"><div><label for="email">Customer Email (Optional)</label><input id="email" type="email" autocomplete="email"></div><div><label for="customerbirthdate">Date of Birth (Optional)</label><input id="customerbirthdate" type="date" autocomplete="bday"></div><div><label for="customerweddingdate">Wedding Date (Optional)</label><input id="customerweddingdate" type="date"></div></div><details id="customerphotopanel">
+</details><div class="order-gst order-only"><label for="billgst">GST (Inclusive)</label><select id="billgst" onchange="calculate()"><option value="0">Non-GST</option><option value="5" selected>5%</option><option value="12">12%</option><option value="18">18%</option></select></div><div class="actions order-only"><button class="secondary" onclick="viewCustomerBills()">Previous Bills</button></div><div id="customerhistory" class="muted order-only"></div><div id="previousbalancehint" class="previous-balance" hidden><strong id="previousbalancehinttext"></strong> <button type="button" class="secondary" onclick="$('previousbalancepanel').scrollIntoView({behavior:'smooth',block:'center'})">Pay Previous Bills ↓</button></div><h3>Items</h3><div class="scroll"><table class="bill-items"><thead><tr><th scope="col">S.No</th><th>Description</th><th>Qty</th><th>Rate ₹</th><th>Total ₹</th><th aria-label="Remove item"></th></tr></thead><tbody id="itemrows"></tbody></table></div><div class="actions"><button class="secondary" onclick="addItem()">+ Add Item</button></div><input type="hidden" id="billdate"><div><details id="extraoptions"><summary style="cursor:pointer;font-weight:bold;padding:10px 0">Optional Details (Customer / Courier / Status)</summary><div class="grid order-only invoice-only"><div><label>Order / Delivery Status</label><select id="status"><option value="Pending Bills">Pending Bills</option><option value="Packing Completed">Packing Completed</option><option value="Ready in Rack">Ready in Rack</option><option value="Courier / Bus">Courier / Bus</option><option value="Delivered">Delivered</option></select></div><div><label>Delivered By</label><select id="deliveredby"></select></div></div><div class="grid"><div><label for="email">Customer Email (Optional)</label><input id="email" type="email" autocomplete="email"></div><div><label for="customerbirthdate">Date of Birth (Optional)</label><input id="customerbirthdate" type="date" autocomplete="bday"></div><div><label for="customerweddingdate">Wedding Date (Optional)</label><input id="customerweddingdate" type="date"></div></div><details id="customerphotopanel">
  <summary>Customer Photo (Optional)</summary>
  <div class="actions">
   <button type="button" class="secondary" onclick="$('customerphotofile').click()">Upload Photo</button>
@@ -286,7 +297,7 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
 <div class="diary-row" aria-hidden="true"><b>#</b><b>Size</b><b>Qty</b><b>Instructions</b></div>
 <div id="diaryrows"></div></details>
 <details id="attachmentsection" style="margin:12px 0;border:1px solid #cbd9eb;border-radius:10px;padding:12px"><summary style="cursor:pointer;font-weight:bold">🎙️ Voice Note / 🖼️ Design Image / 📊 Excel Attachments (Optional)</summary><p class="muted">Optional. Attachments are stored in this browser. Open an existing bill to view, download, replace or delete.</p><div class="actions"><button type="button" class="secondary" onclick="document.getElementById('excelupload').click()">+ Excel / CSV</button></div><input class="hidden" id="designupload" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple onchange="addAttachments(this,'image')"><input class="hidden" id="excelupload" type="file" accept=".xlsx,.xls,.csv" multiple onchange="addAttachments(this,'excel')"><div id="attachmentlist"></div><div id="attachmentpreview" style="overflow:auto;max-height:420px"></div></details><div class="grid"><div><label>Discount Amount ₹</label><input type="number" min="0" id="discount" value="0" oninput="calculate()"></div><div><label>Remarks</label><textarea id="remarks" rows="2"></textarea></div></div></div><div class="invoice-only"><h3 id="editorpaymenttitle">Payments Received Now</h3><div id="editorpayments"></div>
-<button type="button" class="secondary" onclick="addPaymentEntry('editorpayments')">+ Add Payment Method</button></div>
+<button type="button" class="secondary" onclick="addPaymentEntry('editorpayments')">+ Add Payment Method</button></div><section id="previousbalancepanel" class="previous-balance invoice-only" hidden><h3>Previous Bill Balance / பழைய பில் நிலுவை</h3><p class="muted">Pay old bills separately here. The amounts are not added to this invoice’s GST or sales value.</p><div id="previousbalancerows"></div><p id="previousbalancesummary" aria-live="polite"></p></section>
 <div id="rewardpanel" class="panel invoice-only"><h3>🌈 Custom Order Reward Coins</h3><p class="muted">₹100 = 1 Coin; 1 Coin = ₹1. Earn after full payment. Direct Sale has no coins or redemption.</p><div id="coininfo"></div><label>Redeem Coins (₹1 each)</label><input id="redeem" type="number" min="0" value="0" oninput="calculate()"></div><p id="billtotal" class="bill-totals"></p><button type="button" id="savebill" class="save-bill" onclick="saveBill()">Save Bill</button><div class="actions order-only"><button id="previewdraftbutton" class="secondary draft-share" onclick="previewDraft()">👁 Preview Bill</button><button class="secondary draft-share" onclick="whatsappDraft()">💬 WhatsApp</button><button class="secondary" onclick="newBill(currentType)">Clear</button></div></div></section>
 <section id="quotations" class="page"><div class="panel">
 <h2>Quotations</h2>
@@ -478,7 +489,7 @@ function newBill(type){
  $('editor').classList.remove('conversion-editor');
  $('editorpaymenttitle').textContent='Payments Received Now';
  $('previewdraftbutton').textContent=type==='quotation'?'👁 Preview Quotation':'👁 Preview Bill';
- fillCourierService();$('takenbylabel').textContent=type==='direct'?'Staff Name / Billed By *':'1. Staff Name / Order Taken By *';fillTeamContact();$('teamcontactpanel').open=false;$('mobilelabel').textContent='Mobile Number (optional)';$('customerlabel').textContent=type==='direct'?'Customer Name (optional)':'2. Customer Name';$('billingstaffentry').open=false;$('billingstaffname').value='';$('billingstafffeedback').textContent='';$('customerMatches').hidden=true;editVersion=null;resetAttachmentDraft();renderDiary();$('pocketdiary').open=false;$('village').value='';currentType=type;$('editor').classList.toggle('shop-sale-editor',type==='direct');editId=null;renderBillingStaff();updateBillButton();$('editortitle').textContent=(type==='quotation'?'Quotation':type==='order'?'Customer Order':'Shop Sale')+' — '+nextNo(type)+' (confirmed on save)';['customer','mobile','deliverydate',...OPTIONAL_CUSTOMER_FIELDS,'remarks','receiver','receiverphone','receiverphone2','address','city','district','pincode','landmark'].forEach(id=>$(id).value='');$('state').value='Tamil Nadu';$('ordertype').value='team';$('teamname').value='';setBillGst();$('ordertypepanel').style.display=type==='direct'?'none':'';toggleTeamName();$('redeem').value=0;$('discount').value=0;$('customerhistory').textContent='';$('customer').dataset.autofilled='no';lastAutoPhone='';$('phonehint').textContent='Enter existing mobile number to fill customer name automatically.';$('takenby').value=type==='direct'?(activeBillingStaffNames().get((currentUser?.name||'').toLowerCase())||''):'';$('deliveredby').value='';$('billdate').value=new Date().toLocaleDateString('en-CA');$('status').value='Pending Bills';resetPaymentEntries('editorpayments','Cash');$('itemrows').innerHTML='';addItem();$('status').parentElement.style.display=type==='direct'?'none':'';$('deliveryfield').style.display=type==='direct'?'none':'';$('extraoptions').open=false;$('couriertoggle').checked=false;$('courierfields').style.display='none';$('rewardpanel').style.display=type==='direct'?'none':'';show('editor');calculate()}
+ fillCourierService();$('takenbylabel').textContent=type==='direct'?'Staff Name / Billed By *':'1. Staff Name / Order Taken By *';fillTeamContact();$('teamcontactpanel').open=false;$('mobilelabel').textContent='Mobile Number (optional)';$('customerlabel').textContent=type==='direct'?'Customer Name (optional)':'2. Customer Name';$('billingstaffentry').open=false;$('billingstaffname').value='';$('billingstafffeedback').textContent='';$('customerMatches').hidden=true;editVersion=null;resetAttachmentDraft();renderDiary();$('pocketdiary').open=false;$('village').value='';currentType=type;resetPreviousBalance();$('editor').classList.toggle('shop-sale-editor',type==='direct');editId=null;renderBillingStaff();updateBillButton();$('editortitle').textContent=(type==='quotation'?'Quotation':type==='order'?'Customer Order':'Shop Sale')+' — '+nextNo(type)+' (confirmed on save)';['customer','mobile','deliverydate',...OPTIONAL_CUSTOMER_FIELDS,'remarks','receiver','receiverphone','receiverphone2','address','city','district','pincode','landmark'].forEach(id=>$(id).value='');$('state').value='Tamil Nadu';$('ordertype').value='team';$('teamname').value='';setBillGst();$('ordertypepanel').style.display=type==='direct'?'none':'';toggleTeamName();$('redeem').value=0;$('discount').value=0;$('customerhistory').textContent='';$('customer').dataset.autofilled='no';lastAutoPhone='';$('phonehint').textContent='Enter existing mobile number to fill customer name automatically.';$('takenby').value=type==='direct'?(activeBillingStaffNames().get((currentUser?.name||'').toLowerCase())||''):'';$('deliveredby').value='';$('billdate').value=new Date().toLocaleDateString('en-CA');$('status').value='Pending Bills';resetPaymentEntries('editorpayments','Cash');$('itemrows').innerHTML='';addItem();$('status').parentElement.style.display=type==='direct'?'none':'';$('deliveryfield').style.display=type==='direct'?'none':'';$('extraoptions').open=false;$('couriertoggle').checked=false;$('courierfields').style.display='none';$('rewardpanel').style.display=type==='direct'?'none':'';show('editor');calculate()}
 function renumberItemRows(){
  Array.from($('itemrows').rows).forEach((row,index)=>{
   row.cells[0].textContent=String(index+1);
@@ -503,7 +514,7 @@ function getItems(){return [...$('itemrows').children].map(tr=>({desc:tr.querySe
  });
  const a=amounts(items);
  const existing=bills.find(b=>b.id===editId);
- const received=(existing?paid(existing):0)+paymentEntryTotal('editorpayments');let redemption=validRedeem(a.total);a.total=Math.max(0,a.total-redemption-(Math.max(0,+$('discount').value||0)));if(currentType==='order')$('coininfo').textContent='Available: '+availableCoins($('mobile').value,editId)+' Coins | Earn after full payment: '+Math.floor(a.total/100);$('billtotal').textContent='Taxable Value '+money(a.subtotal)+' | Included GST '+money(a.tax)+' | Total '+money(a.total)+(currentType==='quotation'?'':' | Balance '+money(Math.max(0,a.total-received)))}
+ const received=(existing?paid(existing):0)+paymentEntryTotal('editorpayments');let redemption=validRedeem(a.total);a.total=Math.max(0,a.total-redemption-(Math.max(0,+$('discount').value||0)));if(currentType==='order')$('coininfo').textContent='Available: '+availableCoins($('mobile').value,editId)+' Coins | Earn after full payment: '+Math.floor(a.total/100);$('billtotal').textContent='Taxable Value '+money(a.subtotal)+' | Included GST '+money(a.tax)+' | Total '+money(a.total)+(currentType==='quotation'?'':' | Balance '+money(Math.max(0,a.total-received)));renderPreviousBalances()}
 const OPTIONAL_CUSTOMER_FIELDS=['email','customerbirthdate','customerweddingdate'];
 function readOptionalCustomerDetails(){
  return Object.fromEntries(OPTIONAL_CUSTOMER_FIELDS.map(id=>[id,$(id).value.trim()]));
@@ -567,12 +578,18 @@ async function prepareBillAttachments(token){
  return true;
 }
 async function savePreparedBill(){let b=formBill();if(b.courierservice==='other'&&!courierServiceName(b)){$('extraoptions').open=true;$('othercourierservice').focus();return alert('Enter the courier / transport name');}if(!b.items.length||b.items.every(i=>!i.desc.trim()))return alert('Enter at least one item');if(isQuotation(b)&&(!b.customer||b.customer==='Walk-in Customer'||!/^\d{10}$/.test(phoneDigits(b.mobile))))return alert('Enter the customer name and a 10-digit mobile number');if(isShopSale(b)&&!b.takenby)return alert('Select the staff member who billed this sale');if(isShopSale(b)&&$('mobile').value.trim()&&!/^\d{10}$/.test(b.mobile))return alert('Enter a 10-digit mobile number or leave it blank');if(b.teamContact?.aadhaar&&!/^\d{4}$/.test(b.teamContact.aadhaar))return alert('Enter the last four Aadhaar digits or leave it blank');if(b.teamContact?.pan&&!/^[A-Z]{5}\d{4}[A-Z]$/.test(b.teamContact.pan))return alert('Enter a valid PAN format or leave it blank');if([b.teamContact?.pin,b.pincode].some(pin=>pin&&!/^[1-9]\d{5}$/.test(pin)))return alert('Enter a six-digit PIN or leave it blank');if(isOrderBill(b)&&b.redeemed>availableCoins(b.mobile,b.id))return alert('Not enough reward coins');if(!applyEditorPayments(b))return;
+ let previous;try{previous=previousBalancePlan(b)}catch(error){alert(error.message);return}
+ if(previous.note)b.previousBalanceNote=previous.note;
  let i=bills.findIndex(x=>x.id===b.id);
  if(i>=0&&isOrderBill(b)&&bills[i].status!=='Delivered')b.rackNo=bills[i].rackNo;
  if(isOrderBill(b)&&b.status==='Ready in Rack'&&!b.rackNo&&!reserveRack(b))return;
  if(i>=0&&bills[i].cutCompleted)b.cutCompleted=true;
+ if(i>=0&&!isQuotation(bills[i])&&bills[i].previousBalanceNote)b.previousBalanceNote=bills[i].previousBalanceNote;
+ for(const change of previous.changes)change.old.payments=[...(change.old.payments||[]),change.payment];
  if(i>=0)bills[i]=b;else bills.push(b);
+ // The server writes all changed bills in one transaction, version checked.
  if(!await persist(i>=0?{[b.id]:editVersion}:{}))return;
+ resetPreviousBalance();
  try{
   await commitCustomerPhoto(b.id);
   if(!isShopSale(b))await commitAttachments(b.id);
@@ -831,6 +848,62 @@ async function recordBillPayment(){
   $('paymentfields').disabled=false;
  }
 }
+// Customer credit is kept on the original invoice, not added to the new sale.
+function resetPreviousBalance(){
+ const rows=$('previousbalancerows');rows.replaceChildren();delete rows.dataset.key;delete rows.dataset.phone;
+ $('previousbalancepanel').hidden=true;$('previousbalancehint').hidden=true;
+}
+function canAllocatePreviousBalance(){
+ return currentType!=='quotation'&&(!editId||isQuotation(bills.find(b=>b.id===editId)||{}));
+}
+function previousOpenBills(phone,excludeId){
+ return customerBills(phone).filter(b=>b.id!==excludeId&&Math.round(balance(b)*100)>0);
+}
+function renderPreviousBalances(){
+ const panel=$('previousbalancepanel'),rows=$('previousbalancerows'),phone=phoneDigits($('mobile').value);
+ const eligible=canAllocatePreviousBalance();
+ const open=eligible?previousOpenBills(phone,editId):[];
+ if(!open.length){resetPreviousBalance();return}
+ const key=JSON.stringify(open.map(b=>[b.id,b.no,Math.round(balance(b)*100)]));
+ if(rows.dataset.phone!==phone||rows.dataset.key!==key){
+  const prior=new Map(rows.dataset.phone===phone?[...rows.querySelectorAll('.previous-balance-row')].map(row=>[row.dataset.id,{amount:row.querySelector('input').value,mode:row.querySelector('select').value}]):[]);
+  rows.dataset.phone=phone;rows.dataset.key=key;
+  rows.innerHTML=open.map(b=>'<div class="previous-balance-row" data-id="'+esc(b.id)+'"><div class="previous-balance-info"><strong>'+esc(b.no)+'</strong> · '+esc(b.date||'')+'<br>Balance <b>'+money(balance(b))+'</b></div><label>Pay this old bill ₹<input type="number" min="0" max="'+(Math.round(balance(b)*100)/100)+'" step="0.01" inputmode="decimal" placeholder="0.00"></label><label>Payment Method<select><option value="">Select</option><option>Cash</option><option>GPay</option><option>UPI / BharatPe</option><option>Bank</option><option>Parcel Payment</option><option>Other</option></select></label><button type="button" class="secondary">Pay Full</button></div>').join('');
+  for(const row of rows.children){
+   const input=row.querySelector('input'),select=row.querySelector('select'),old=prior.get(row.dataset.id);
+   if(old){input.value=old.amount;select.value=old.mode}
+   input.addEventListener('input',updatePreviousBalanceSummary);
+   row.querySelector('button').onclick=()=>{input.value=input.max;updatePreviousBalanceSummary();select.focus()};
+  }
+ }
+ panel.hidden=false;$('previousbalancehint').hidden=false;$('previousbalancehinttext').textContent='Previous balance: '+open.map(b=>b.no+' — '+money(balance(b))).join(' | ');updatePreviousBalanceSummary();
+}
+function updatePreviousBalanceSummary(){
+ const rows=$('previousbalancerows');let due=0,receiving=0;
+ for(const row of rows.children){const input=row.querySelector('input');due+=Math.round(Number(input.max)*100);receiving+=Math.round((Number(input.value)||0)*100)}
+ $('previousbalancesummary').textContent='Old balance '+money(due/100)+' · Paying old bills '+money(receiving/100)+' · Remaining '+money(Math.max(0,due-receiving)/100)+' · Total receiving now (new + old) '+money(paymentEntryTotal('editorpayments')+receiving/100);
+}
+function previousBalancePlan(bill){
+ if(isQuotation(bill)||!canAllocatePreviousBalance())return {note:null,changes:[]};
+ const phone=phoneDigits(bill.mobile),open=previousOpenBills(phone,bill.id),rows=$('previousbalancerows'),changes=[],notes=[];
+ const byId=new Map([...rows.children].map(row=>[row.dataset.id,row]));
+ for(const old of open){
+  const before=Math.round(balance(old)*100),row=byId.get(old.id),input=row?.querySelector('input'),mode=row?.querySelector('select').value||'';
+  const value=input?.value||'',cents=value===''?0:Math.round(Number(value)*100);
+  if(input?.validity.badInput||!Number.isSafeInteger(cents)||cents<0||cents>before||Math.abs(Number(value)*100-cents)>0.000001||cents&&!mode)throw Error('Check amount and payment method for '+old.no);
+  if(cents)changes.push({old,payment:{amount:cents/100,mode,date:new Date().toISOString(),receivedWithBillId:bill.id}});
+  notes.push({no:old.no,before:before/100,received:cents/100,remaining:(before-cents)/100});
+ }
+ // Refuse an allocation if a selected bill has just been paid/edited elsewhere.
+ for(const row of rows.children)if(Number(row.querySelector('input').value)>0&&(!open.some(old=>old.id===row.dataset.id)||rows.dataset.phone!==phone))throw Error('Previous bill balance changed. Refresh and check payment again.');
+ return {note:notes.length?{phone,rows:notes,currentBalanceAtIssue:balance(bill)}:null,changes};
+}
+function previousBalanceInvoiceMarkup(bill){
+ const note=bill.previousBalanceNote;
+ if(isQuotation(bill)||!note||note.phone!==phoneDigits(bill.mobile)||!Array.isArray(note.rows)||!note.rows.length)return '';
+ const rows=note.rows,total=rows.reduce((sum,row)=>sum+Number(row.remaining||0),0),received=rows.reduce((sum,row)=>sum+Number(row.received||0),0);
+ return '<section class="previous-invoice-note"><h3>Previous Bill Balance / பழைய பில் நிலுவை</h3><table><thead><tr><th>Bill No.</th><th>Previous Due</th><th>Paid Now</th><th>Remaining</th></tr></thead><tbody>'+rows.map(row=>'<tr><td>'+esc(row.no)+'</td><td>'+money(row.before)+'</td><td>'+money(row.received)+'</td><td>'+money(row.remaining)+'</td></tr>').join('')+'</tbody></table><p>Old bills paid: <b>'+money(received)+'</b> · Old balance remaining: <b>'+money(total)+'</b><br>Combined balance at invoice issue (current + previous): <b>'+money(Number(note.currentBalanceAtIssue??balance(bill))+total)+'</b></p><small>Previous bill amounts are separate from this invoice’s sales and tax total. Previous balance and allocation recorded at invoice issue.</small></section>';
+}
 function applyEditorPayments(bill){
  if(isQuotation(bill))return true;
  try{
@@ -845,7 +918,7 @@ function applyEditorPayments(bill){
   return false;
  }
 }
-function previewDraft(){const bill=formBill();if(applyEditorPayments(bill))printInvoice(bill)}
+function previewDraft(){const bill=formBill();if(!applyEditorPayments(bill))return;try{bill.previousBalanceNote=previousBalancePlan(bill).note||bills.find(b=>b.id===editId)?.previousBalanceNote;printInvoice(bill)}catch(error){alert(error.message)}}
 function printBill(id){let b=bills.find(x=>x.id===id);if(b)printInvoice(b)}function qrUri(amount){let p=new URLSearchParams({pa:UPI,pn:'RAINBOW SPORTS',cu:'INR'});if(Number(amount)>0)p.set('am',Number(amount).toFixed(2));return 'upi://pay?'+p.toString()}
 function qrInto(el,amount,size=130){el.innerHTML='';if(typeof QRCode==='undefined'){el.textContent='QR generator needs internet access';return}new QRCode(el,{text:qrUri(amount),width:size,height:size,correctLevel:QRCode.CorrectLevel.M})}function makeQR(){qrInto($('dynamicqr'),$('qramount').value,140)}
 function deliveryDateValue(bill){
@@ -865,7 +938,7 @@ function printInvoice(b){activePreviewBill=b;
  const heading=quote?'QUOTATION / <span lang="ta">விலை மதிப்பீடு</span>':'TAX INVOICE / <span lang="ta">வரி விலைப்பட்டியல்</span>';
  const numberLabel=quote?'Quotation No.':'<span lang="ta">பில் எண்</span> / Invoice No.';
  const dateLabel=quote?'Quotation Date':'Invoice Date / <span lang="ta">பில் தேதி</span>';
-const shop=shopDetails();let a=amounts(b.items),rows=b.items.map((i,j)=>'<tr><td>'+(j+1)+'</td><td>'+esc(i.desc)+'</td><td>'+i.qty+'</td><td>'+money(i.rate)+'</td><td>'+money(i.qty*i.rate)+'</td></tr>').join('');let due=balance(b);$('invoiceprint').innerHTML='<div class="invoicehead"><div><img class="invoice-brand" src="assets/justhue-invoice-logo.webp" alt="JUSTHUE® — Wear Your Colour"></div><div style="text-align:center"><h1>'+esc(shop.shopname)+'</h1><small>RAINBOW GARMENTS PRODUCTION BY JUSTHUE®</small><p class="invsmall">T-Shirt Printing | Jersey & Sportswear | Corporate Tees | School / College / Teams</p></div><div class="invsmall"><b>GSTIN: '+esc(shop.shopgst)+'</b><br>☎ '+esc(shop.shopphone)+'<br>WhatsApp: 9042295343</div></div><h2 style="text-align:center">'+heading+'</h2><div class="invoicegrid"><div><b>Bill To / <span lang="ta">வாடிக்கையாளர்</span>:</b><p>'+invoiceCustomerMarkup(b)+'</p>'+(orderDetails?'<b>Order Type / <span lang="ta">ஆர்டர் வகை</span>:</b> '+esc(billingTypeLabel(b))+(b.teamName?' — '+esc(b.teamName):'')+'<br>':'')+'<b>Remarks / <span lang="ta">குறிப்பு</span>:</b> '+esc(b.remarks)+'</div><div><span class="invoice-id-label">'+numberLabel+'</span><strong class="invoice-number invoice-id-value">'+esc(b.no)+'</strong><b>'+dateLabel+':</b> '+esc(b.date)+(b.quotationNo?'<br><b>Quotation Ref.:</b> '+esc(b.quotationNo):'')+(quote?invoiceDeliveryDate(b):isShopSale(b)?'<br><b>Shop Sale</b>'+(b.takenby?'<br><b>Billed By / <span lang="ta">பில் போட்டவர்</span>:</b> '+esc(b.takenby):''):''+invoiceDeliveryDate(b)+'<br><b>Status / <span lang="ta">நிலை</span>:</b> '+esc(b.status))+'</div></div><table class="invtable"><thead><tr><th>S.No</th><th>Description / <span lang="ta">பொருள்</span></th><th>Qty / <span lang="ta">எண்ணிக்கை</span></th><th>Rate (₹) / <span lang="ta">விலை (₹)</span></th><th>Amount (₹) / <span lang="ta">தொகை (₹)</span></th></tr></thead><tbody>'+rows+'</tbody></table><div class="totals"><div><span>Taxable Value / <span lang="ta">வரி விதிக்கத்தக்க தொகை</span></span><span>'+money(a.subtotal)+'</span></div><div><span>CGST</span><span>'+money(a.tax/2)+'</span></div><div><span>SGST</span><span>'+money(a.tax/2)+'</span></div><div><span>Discount / <span lang="ta">தள்ளுபடி</span></span><span>-'+money(b.discount||0)+'</span></div><div><span>Reward Redeemed / <span lang="ta">பயன்படுத்திய புள்ளிகள்</span></span><span>-'+money(b.redeemed||0)+'</span></div><div><span>Total Amount / <span lang="ta">மொத்தம்</span></span><span>'+money(b.total)+'</span></div>'+(quote?'':'<div><span>Paid / <span lang="ta">செலுத்தியது</span></span><span>'+money(paid(b))+'</span></div><div><span>Balance / <span lang="ta">மீதி</span></span><span>'+money(due)+'</span></div>')+'</div><div class="invfooter">'+(quote?'':'<div class="invsmall"><b>BharatPe Fixed QR</b><br><img src="assets/bharatpe-fixed-qr.png" alt="Fixed payment QR"></div>')+'<div class="invsmall">📍 '+esc(shop.shopaddress).replace(/\r?\n/g,'<br>')+'<br>PIN: '+esc(shop.shoppin)+'</div></div><section class="invoice-design" hidden></section><p class="invoice-greeting" lang="ta">இந்த நாள் இனிய நாளாக அமைய வாழ்த்துக்கள்.<br>வாழ்க வையகம்!<br>வாழ்க வளமுடன்!</p>';openInvoicePreview();loadInvoiceDesigns(b)}
+const shop=shopDetails();let a=amounts(b.items),rows=b.items.map((i,j)=>'<tr><td>'+(j+1)+'</td><td>'+esc(i.desc)+'</td><td>'+i.qty+'</td><td>'+money(i.rate)+'</td><td>'+money(i.qty*i.rate)+'</td></tr>').join('');let due=balance(b);$('invoiceprint').innerHTML='<div class="invoicehead"><div><img class="invoice-brand" src="assets/justhue-invoice-logo.webp" alt="JUSTHUE® — Wear Your Colour"></div><div style="text-align:center"><h1>'+esc(shop.shopname)+'</h1><small>RAINBOW GARMENTS PRODUCTION BY JUSTHUE®</small><p class="invsmall">T-Shirt Printing | Jersey & Sportswear | Corporate Tees | School / College / Teams</p></div><div class="invsmall"><b>GSTIN: '+esc(shop.shopgst)+'</b><br>☎ '+esc(shop.shopphone)+'<br>WhatsApp: 9042295343</div></div><h2 style="text-align:center">'+heading+'</h2><div class="invoicegrid"><div><b>Bill To / <span lang="ta">வாடிக்கையாளர்</span>:</b><p>'+invoiceCustomerMarkup(b)+'</p>'+(orderDetails?'<b>Order Type / <span lang="ta">ஆர்டர் வகை</span>:</b> '+esc(billingTypeLabel(b))+(b.teamName?' — '+esc(b.teamName):'')+'<br>':'')+'<b>Remarks / <span lang="ta">குறிப்பு</span>:</b> '+esc(b.remarks)+'</div><div><span class="invoice-id-label">'+numberLabel+'</span><strong class="invoice-number invoice-id-value">'+esc(b.no)+'</strong><b>'+dateLabel+':</b> '+esc(b.date)+(b.quotationNo?'<br><b>Quotation Ref.:</b> '+esc(b.quotationNo):'')+(quote?invoiceDeliveryDate(b):isShopSale(b)?'<br><b>Shop Sale</b>'+(b.takenby?'<br><b>Billed By / <span lang="ta">பில் போட்டவர்</span>:</b> '+esc(b.takenby):''):''+invoiceDeliveryDate(b)+'<br><b>Status / <span lang="ta">நிலை</span>:</b> '+esc(b.status))+'</div></div><table class="invtable"><thead><tr><th>S.No</th><th>Description / <span lang="ta">பொருள்</span></th><th>Qty / <span lang="ta">எண்ணிக்கை</span></th><th>Rate (₹) / <span lang="ta">விலை (₹)</span></th><th>Amount (₹) / <span lang="ta">தொகை (₹)</span></th></tr></thead><tbody>'+rows+'</tbody></table><div class="totals"><div><span>Taxable Value / <span lang="ta">வரி விதிக்கத்தக்க தொகை</span></span><span>'+money(a.subtotal)+'</span></div><div><span>CGST</span><span>'+money(a.tax/2)+'</span></div><div><span>SGST</span><span>'+money(a.tax/2)+'</span></div><div><span>Discount / <span lang="ta">தள்ளுபடி</span></span><span>-'+money(b.discount||0)+'</span></div><div><span>Reward Redeemed / <span lang="ta">பயன்படுத்திய புள்ளிகள்</span></span><span>-'+money(b.redeemed||0)+'</span></div><div><span>Total Amount / <span lang="ta">மொத்தம்</span></span><span>'+money(b.total)+'</span></div>'+(quote?'':'<div><span>Paid / <span lang="ta">செலுத்தியது</span></span><span>'+money(paid(b))+'</span></div><div><span>Balance / <span lang="ta">மீதி</span></span><span>'+money(due)+'</span></div>')+'</div>'+previousBalanceInvoiceMarkup(b)+'<div class="invfooter">'+(quote?'':'<div class="invsmall"><b>BharatPe Fixed QR</b><br><img src="assets/bharatpe-fixed-qr.png" alt="Fixed payment QR"></div>')+'<div class="invsmall">📍 '+esc(shop.shopaddress).replace(/\r?\n/g,'<br>')+'<br>PIN: '+esc(shop.shoppin)+'</div></div><section class="invoice-design" hidden></section><p class="invoice-greeting" lang="ta">இந்த நாள் இனிய நாளாக அமைய வாழ்த்துக்கள்.<br>வாழ்க வையகம்!<br>வாழ்க வளமுடன்!</p>';openInvoicePreview();loadInvoiceDesigns(b)}
 
 let activePreviewBill=null;
 function customerDetailRows(bill){
@@ -1707,6 +1780,7 @@ function renderActive(force){
  if(!force&&typing){pendingRender=true;return}
  pendingRender=false;
  if(page==='dashboard')renderDashboard();
+ else if(page==='editor')renderPreviousBalances();
  else if(page==='history')renderHistory();
  else if(page==='shopsales')renderShopSales();
  else if(page==='quotations')renderQuotations();
