@@ -216,7 +216,7 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
 }
 .quotation-editor .invoice-only,.conversion-editor .draft-share{display:none}
 .quotation-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #ddd}
-</style></head><body><div id="loginscreen" class="loginscreen"><form class="panel loginpanel" id="loginform" onsubmit="event.preventDefault();submitLogin()"><h1>🌈 RAINBOW SPORTS</h1><p class="muted">JUSTHUE® • Billing & Order Management</p><h2 id="logintitle">Staff Login</h2><div id="setupfields" class="hidden"><p class="muted">First-time setup: create the owner (admin) login. You need the setup key saved in the Netlify project settings.</p><label>Setup Key</label><input id="setupkey" type="password" autocomplete="off"><label>Your Name</label><input id="setupname" maxlength="80"></div><label>Mobile Number</label><input id="loginmobile" inputmode="tel" autocomplete="username" maxlength="14" required><label>Password</label><input id="loginpassword" type="password" autocomplete="current-password" required><p id="loginerror" class="loginerror" role="alert"></p><button id="loginbutton" type="submit">Sign in</button></form></div><header><h1>🌈 RAINBOW SPORTS — BOMMIDI</h1><small>JUSTHUE® • Billing & Order Management</small><div id="userbar" class="hidden"><span id="syncstate" class="syncpill">● Connecting…</span><span id="username"></span><button type="button" class="secondary" onclick="signOut()">Sign out</button></div></header><main><div class="tabs"><button onclick="show('dashboard')" id="tabdashboard">Dashboard</button><button onclick="show('quotations')" id="tabquotations">Quotation</button><button onclick="newBill('order')" id="taborder">Order</button><button onclick="show('shopsales')" id="tabshopsales">Shop Sale</button><button onclick="show('history')" id="tabhistory">Bill History</button><button onclick="show('production')" id="tabproduction">உற்பத்தி</button><button onclick="show('credit')" id="tabcredit">Credit List</button><button onclick="show('reports')" id="tabreports">Monthly Exports</button><button onclick="show('settings')" id="tabsettings">Settings / Backup</button></div>
+</style></head><body><div id="loginscreen" class="loginscreen"><form class="panel loginpanel" id="loginform" onsubmit="event.preventDefault();submitLogin()"><h1>🌈 RAINBOW SPORTS</h1><p class="muted">JUSTHUE® • Billing & Order Management</p><h2 id="logintitle">Staff Login</h2><div id="setupfields" class="hidden"><p class="muted">First-time setup: create the owner (admin) login. You need the setup key saved in the Netlify project settings.</p><label>Setup Key</label><input id="setupkey" type="password" autocomplete="off"><label>Your Name</label><input id="setupname" maxlength="80"></div><label>Mobile Number</label><input id="loginmobile" name="username" inputmode="tel" autocomplete="username" maxlength="14" required><label>Password</label><input id="loginpassword" name="password" type="password" autocomplete="current-password" required><p id="loginerror" class="loginerror" role="alert"></p><button id="loginbutton" type="submit">Sign in</button></form></div><header><h1>🌈 RAINBOW SPORTS — BOMMIDI</h1><small>JUSTHUE® • Billing & Order Management</small><div id="userbar" class="hidden"><span id="syncstate" class="syncpill">● Connecting…</span><span id="username"></span><button type="button" class="secondary" onclick="signOut()">Sign out</button></div></header><main><div class="tabs"><button onclick="show('dashboard')" id="tabdashboard">Dashboard</button><button onclick="show('quotations')" id="tabquotations">Quotation</button><button onclick="newBill('order')" id="taborder">Order</button><button onclick="show('shopsales')" id="tabshopsales">Shop Sale</button><button onclick="show('history')" id="tabhistory">Bill History</button><button onclick="show('production')" id="tabproduction">உற்பத்தி</button><button onclick="show('credit')" id="tabcredit">Credit List</button><button onclick="show('reports')" id="tabreports">Monthly Exports</button><button onclick="show('settings')" id="tabsettings">Settings / Backup</button></div>
 <section id="dashboard" class="page"><div class="panel"><h2>Dashboard</h2><div class="grid hidden" id="stats"></div><div class="grid hidden" id="orderstatusstats"></div></div><div class="panel"><h3>Pending Bills <span id="pendingcount" class="pill status-pill status-yellow"></span></h3><p class="muted">Dashboard-ல் அதிகபட்சம் 10 Pending Customer Orders. Skip என்பது இந்த பட்டியலில் மட்டும் தற்காலிகமாக மறைக்கும்; பில்லின் Status மாறாது.</p><div class="grid"><div><label>Quick Search — Phone / Invoice No / Bill No / Customer Name</label><input id="dashsearch" oninput="renderDashboard()" placeholder="Search any bill..." autocomplete="off"></div></div><div id="rackquickresults" aria-live="polite"></div><div id="dashresults"></div><div id="pendingrows"></div><div class="actions"><button class="secondary" onclick="resetSkipped()">Show Skipped Bills</button><button class="secondary" onclick="show('history')">View All Bill History</button></div></div><div class="panel"><h3>Recent Bills</h3><div id="recent"></div></div></section>
 <section id="editor" class="page"><div class="panel"><h2 id="editortitle">New Bill</h2><div class="grid"><div><label for="takenby" id="takenbylabel">1. Staff Name / Order Taken By *</label><select id="takenby"></select>
 <details id="billingstaffentry">
@@ -1717,8 +1717,30 @@ function stopPolling(){if(pollTimer)clearInterval(pollTimer);pollTimer=null}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&currentUser)refreshFromServer()});
 
 // ----- login -----
+// Keep credential inputs out of the billing DOM. Hidden password inputs can
+// still be mistaken for an unrelated login by browser password managers.
+const credentialNodes=new Map();
+for(const id of ['loginscreen','pwcurrent','pwnext','newstaffpassword']){
+ const node=$(id),anchor=document.createComment('credential:'+id);
+ node.before(anchor);if(id!=='loginscreen')node.remove();credentialNodes.set(id,{node,anchor});
+}
+function credentialNode(id){return credentialNodes.get(id).node}
+function mountCredential(id,mount){
+ const {node,anchor}=credentialNodes.get(id);
+ if(mount){if(!node.isConnected)anchor.after(node)}
+ else{
+  if(id==='loginscreen')node.querySelectorAll('input[type="password"]').forEach(input=>input.value='');
+  else node.value='';
+  node.remove();
+ }
+}
+function mountAccountCredentials(mount){
+ for(const id of ['pwcurrent','pwnext','newstaffpassword'])mountCredential(id,mount&&(id!=='newstaffpassword'||currentUser?.role==='admin'));
+}
 function showLogin(message='',setup=needsSetup){
  currentUser=null;
+ mountAccountCredentials(false);
+ mountCredential('loginscreen',true);
  for(const id of ['stats','orderstatusstats']){$(id).innerHTML='';$(id).classList.add('hidden')}
  document.querySelectorAll('.bill-list-totals').forEach(el=>el.remove());
  $('loginscreen').classList.remove('hidden');$('userbar').classList.add('hidden');
@@ -1737,7 +1759,7 @@ async function submitLogin(){
   else await api('/api/auth/login',{method:'POST',body:{mobile,password}});
   $('loginpassword').value='';$('setupkey').value='';
   await boot();
- }catch(error){$('loginerror').textContent=error.message}
+ }catch(error){credentialNode('loginscreen').querySelector('#loginerror').textContent=error.message}
  finally{button.disabled=false}
 }
 async function signOut(){
@@ -1752,7 +1774,7 @@ async function boot(){
   needsSetup=status.needsSetup;
   if(!status.user)return showLogin('',needsSetup);
   currentUser=status.user;
-  $('loginscreen').classList.add('hidden');$('userbar').classList.remove('hidden');
+  mountCredential('loginscreen',false);$('userbar').classList.remove('hidden');
   $('username').textContent='👤 '+currentUser.name+(currentUser.role==='admin'?' (Admin)':'');
   setSyncState('saving');
   bills=[];syncMeta.clear();syncSeq=0;
@@ -1764,7 +1786,7 @@ async function boot(){
 
 // ----- account & staff -----
 const showPage=show;
-show=function(page){if(page!=='editor')stopVoiceRecording();showPage(page);if(page==='settings')renderAccount();if(currentUser&&page!=='editor')refreshFromServer()};
+show=function(page){if(page!=='editor')stopVoiceRecording();mountAccountCredentials(page==='settings'&&!!currentUser);showPage(page);if(page==='settings')renderAccount();if(currentUser&&page!=='editor')refreshFromServer()};
 function renderAccount(){
  if(!currentUser)return;
  $('accountinfo').textContent='Signed in as '+currentUser.name+' · '+currentUser.mobile+' · '+(currentUser.role==='admin'?'Admin':'Staff');
@@ -1772,7 +1794,7 @@ function renderAccount(){
  if(currentUser.role==='admin')loadStaff();
 }
 async function changePassword(){
- try{await api('/api/auth/password',{method:'POST',body:{current:$('pwcurrent').value,next:$('pwnext').value}});$('pwcurrent').value='';$('pwnext').value='';alert('Password changed. Other devices using this login are signed out.')}
+ try{await api('/api/auth/password',{method:'POST',body:{current:$('pwcurrent').value,next:$('pwnext').value}});credentialNode('pwcurrent').value='';credentialNode('pwnext').value='';alert('Password changed. Other devices using this login are signed out.')}
  catch(error){alert(error.message)}
 }
 async function loadStaff(){
@@ -1796,7 +1818,7 @@ async function resetStaffPassword(id){
 async function addStaff(){
  try{
   await api('/api/staff',{method:'POST',body:{name:$('newstaffname').value,mobile:$('newstaffmobile').value,password:$('newstaffpassword').value,role:$('newstaffrole').value}});
-  for(const id of ['newstaffname','newstaffmobile','newstaffpassword'])$(id).value='';
+  for(const id of ['newstaffname','newstaffmobile'])$(id).value='';credentialNode('newstaffpassword').value='';
   loadStaff();alert('Staff login added.');
  }catch(error){alert(error.message)}
 }
