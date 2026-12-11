@@ -624,6 +624,39 @@ async function route(req: Request): Promise<Response> {
   }
 
   // --- shared shop settings ---
+  // Non-secret WhatsApp provider configuration only. Credentials stay in
+  // server environment variables once a provider-specific adapter is added.
+  if (path === "/api/settings/whatsapp" && method === "GET") {
+    await requireAdmin(req);
+    const { rows } = await q(`SELECT value FROM settings WHERE key = 'whatsapp_invoice'`);
+    return json({ config: rows[0]?.value ?? null, connected: false });
+  }
+  if (path === "/api/settings/whatsapp" && method === "PUT") {
+    await requireAdmin(req);
+    const body = await readJson(req);
+    const input = body?.config ?? {};
+    const config: Record<string, string> = {};
+    for (const field of ["provider", "endpoint", "senderId", "templateName", "templateId", "language"]) {
+      config[field] = String(input[field] ?? "").trim().slice(0, 400);
+    }
+    if (config.endpoint) {
+      let endpoint: URL;
+      try { endpoint = new URL(config.endpoint); }
+      catch { throw new HttpError(400, "Enter a valid HTTPS provider endpoint."); }
+      if (endpoint.protocol !== "https:" || endpoint.username || endpoint.password || endpoint.search || endpoint.hash)
+        throw new HttpError(400, "Use a clean HTTPS endpoint without credentials or query parameters.");
+    }
+    if (config.templateName && !/^[a-z0-9_]{1,100}$/.test(config.templateName))
+      throw new HttpError(400, "Template name must contain lowercase letters, numbers or underscores.");
+    if (!/^[a-z]{2,3}(?:_[A-Z]{2})?$/.test(config.language))
+      throw new HttpError(400, "Enter a valid template language code, e.g. en or en_US.");
+    await q(
+      `INSERT INTO settings (key, value, updated_at) VALUES ('whatsapp_invoice', $1::jsonb, NOW()) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW()`,
+      [JSON.stringify(config)],
+    );
+    return json({ ok: true, config, connected: false });
+  }
+
   if (path === "/api/settings/shop" && method === "GET") {
     await requireStaff(req);
     const { rows } = await q(`SELECT value FROM settings WHERE key = 'shop'`);
