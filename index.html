@@ -217,7 +217,7 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
 .quotation-editor .invoice-only,.conversion-editor .draft-share{display:none}
 .quotation-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #ddd}
 </style></head><body><div id="loginscreen" class="loginscreen"><form class="panel loginpanel" id="loginform" onsubmit="event.preventDefault();submitLogin()"><h1>🌈 RAINBOW SPORTS</h1><p class="muted">JUSTHUE® • Billing & Order Management</p><h2 id="logintitle">Staff Login</h2><div id="setupfields" class="hidden"><p class="muted">First-time setup: create the owner (admin) login. You need the setup key saved in the Netlify project settings.</p><label>Setup Key</label><input id="setupkey" type="password" autocomplete="off"><label>Your Name</label><input id="setupname" maxlength="80"></div><label>Mobile Number</label><input id="loginmobile" inputmode="tel" autocomplete="username" maxlength="14" required><label>Password</label><input id="loginpassword" type="password" autocomplete="current-password" required><p id="loginerror" class="loginerror" role="alert"></p><button id="loginbutton" type="submit">Sign in</button></form></div><header><h1>🌈 RAINBOW SPORTS — BOMMIDI</h1><small>JUSTHUE® • Billing & Order Management</small><div id="userbar" class="hidden"><span id="syncstate" class="syncpill">● Connecting…</span><span id="username"></span><button type="button" class="secondary" onclick="signOut()">Sign out</button></div></header><main><div class="tabs"><button onclick="show('dashboard')" id="tabdashboard">Dashboard</button><button onclick="show('quotations')" id="tabquotations">Quotation</button><button onclick="newBill('order')" id="taborder">Order</button><button onclick="show('shopsales')" id="tabshopsales">Shop Sale</button><button onclick="show('history')" id="tabhistory">Bill History</button><button onclick="show('production')" id="tabproduction">உற்பத்தி</button><button onclick="show('credit')" id="tabcredit">Credit List</button><button onclick="show('reports')" id="tabreports">Monthly Exports</button><button onclick="show('settings')" id="tabsettings">Settings / Backup</button></div>
-<section id="dashboard" class="page"><div class="panel"><h2>Dashboard</h2><div class="grid" id="stats"></div><div class="grid" id="orderstatusstats"></div></div><div class="panel"><h3>Pending Bills <span id="pendingcount" class="pill status-pill status-yellow"></span></h3><p class="muted">Dashboard-ல் அதிகபட்சம் 10 Pending Customer Orders. Skip என்பது இந்த பட்டியலில் மட்டும் தற்காலிகமாக மறைக்கும்; பில்லின் Status மாறாது.</p><div class="grid"><div><label>Quick Search — Phone / Invoice No / Bill No / Customer Name</label><input id="dashsearch" oninput="renderDashboard()" placeholder="Search any bill..." autocomplete="off"></div></div><div id="rackquickresults" aria-live="polite"></div><div id="dashresults"></div><div id="pendingrows"></div><div class="actions"><button class="secondary" onclick="resetSkipped()">Show Skipped Bills</button><button class="secondary" onclick="show('history')">View All Bill History</button></div></div><div class="panel"><h3>Recent Bills</h3><div id="recent"></div></div></section>
+<section id="dashboard" class="page"><div class="panel"><h2>Dashboard</h2><div class="grid hidden" id="stats"></div><div class="grid hidden" id="orderstatusstats"></div></div><div class="panel"><h3>Pending Bills <span id="pendingcount" class="pill status-pill status-yellow"></span></h3><p class="muted">Dashboard-ல் அதிகபட்சம் 10 Pending Customer Orders. Skip என்பது இந்த பட்டியலில் மட்டும் தற்காலிகமாக மறைக்கும்; பில்லின் Status மாறாது.</p><div class="grid"><div><label>Quick Search — Phone / Invoice No / Bill No / Customer Name</label><input id="dashsearch" oninput="renderDashboard()" placeholder="Search any bill..." autocomplete="off"></div></div><div id="rackquickresults" aria-live="polite"></div><div id="dashresults"></div><div id="pendingrows"></div><div class="actions"><button class="secondary" onclick="resetSkipped()">Show Skipped Bills</button><button class="secondary" onclick="show('history')">View All Bill History</button></div></div><div class="panel"><h3>Recent Bills</h3><div id="recent"></div></div></section>
 <section id="editor" class="page"><div class="panel"><h2 id="editortitle">New Bill</h2><div class="grid"><div><label for="takenby" id="takenbylabel">1. Staff Name / Order Taken By *</label><select id="takenby"></select>
 <details id="billingstaffentry">
  <summary>+ Add Staff Name</summary>
@@ -663,11 +663,14 @@ function orderSummaryValues(orders){
   ['Delivered','status-green',orders.filter(bill=>bill.status==='Delivered')]
  ].map(([label,tone,group])=>({label,tone,count:group.length,total:group.reduce((sum,bill)=>sum+(Number(bill.total)||0),0)}));
 }
+function canViewBillingTotals(){return currentUser?.role==='admin'}
 function renderDashboard(){let orders=bills.filter(isOrderBill),direct=bills.filter(isShopSale);
- $('orderstatusstats').innerHTML=orderSummaryValues(orders).map(({label,tone,count,total})=>
+ const showTotals=canViewBillingTotals();
+ for(const id of ['stats','orderstatusstats'])$(id).classList.toggle('hidden',!showTotals);
+ $('orderstatusstats').innerHTML=showTotals?orderSummaryValues(orders).map(({label,tone,count,total})=>
   '<div class="stat order-status-card '+tone+'">'+esc(label)+'<b>'+money(total)+'</b><small>'+count+(count===1?' bill':' bills')+'</small></div>'
- ).join('');
- $('stats').innerHTML=[['Order Sales',orders.reduce((s,b)=>s+b.total,0)],['Shop Sales',direct.reduce((s,b)=>s+b.total,0)],['Order Collection',orders.reduce((s,b)=>s+paid(b),0)],['Order Balance',orders.reduce((s,b)=>s+balance(b),0)]].map(([k,v])=>k==='Shop Sales'?'<button type="button" class="stat secondary" onclick="show(&quot;shopsales&quot;)">Shop Sales<b>'+money(v)+'</b></button>':'<div class="stat">'+k+'<b>'+money(v)+'</b></div>').join('');let pending=orders.filter(b=>b.status==='Pending Bills').reverse();$('pendingcount').textContent=pending.length+' pending';let q=$('dashsearch').value.trim().toLowerCase();rackQuickResults(q);const matches=q?orders.filter(b=>searchBill(b,q)).reverse():[];
+ ).join(''):'';
+ $('stats').innerHTML=showTotals?[['Order Sales',orders.reduce((s,b)=>s+b.total,0)],['Shop Sales',direct.reduce((s,b)=>s+b.total,0)],['Order Collection',orders.reduce((s,b)=>s+paid(b),0)],['Order Balance',orders.reduce((s,b)=>s+balance(b),0)]].map(([k,v])=>k==='Shop Sales'?'<button type="button" class="stat secondary" onclick="show(&quot;shopsales&quot;)">Shop Sales<b>'+money(v)+'</b></button>':'<div class="stat">'+k+'<b>'+money(v)+'</b></div>').join(''):'';let pending=orders.filter(b=>b.status==='Pending Bills').reverse();$('pendingcount').textContent=pending.length+' pending';let q=$('dashsearch').value.trim().toLowerCase();rackQuickResults(q);const matches=q?orders.filter(b=>searchBill(b,q)).reverse():[];
  $('dashresults').innerHTML=q?'<h3>Search Results</h3>'+billListTotals(matches)+'<div class="compact-bills">'+matches.map(b=>dashboardBillRow(b,false)).join('')+'</div>':'';
  const visible=pending.filter(b=>!skippedPending.has(b.id)).slice(0,10);
  $('pendingrows').innerHTML=visible.length?billListTotals(visible,'status-yellow')+'<div class="compact-bills">'+visible.map(b=>dashboardBillRow(b,true)).join('')+'</div>':'<p class="muted">No pending bills to show.</p>';$('recent').innerHTML=orders.length?billList(orders.slice(-6).reverse()):'<p>No bills yet.</p>'}
@@ -1036,6 +1039,7 @@ function billQuantity(bill){
  return (bill.items||[]).reduce((total,item)=>total+(Number(item.qty)||0),0);
 }
 function billListTotals(list,tone=''){
+ if(!canViewBillingTotals())return '';
  const total=calc=>money(list.reduce((sum,bill)=>sum+calc(bill),0));
  return '<div class="bill-list-totals'+(tone?' status-list-totals '+tone:'')+'"><strong>'+list.length+(list.length===1?' bill':' bills')+'</strong><span>Total '+total(bill=>Number(bill.total)||0)+
   '</span><span>Paid '+total(paid)+'</span><span>Balance '+total(balance)+'</span></div>';
@@ -1715,6 +1719,8 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 // ----- login -----
 function showLogin(message='',setup=needsSetup){
  currentUser=null;
+ for(const id of ['stats','orderstatusstats']){$(id).innerHTML='';$(id).classList.add('hidden')}
+ document.querySelectorAll('.bill-list-totals').forEach(el=>el.remove());
  $('loginscreen').classList.remove('hidden');$('userbar').classList.add('hidden');
  $('setupfields').classList.toggle('hidden',!setup);
  $('logintitle').textContent=setup?'Create Owner Login':'Staff Login';
