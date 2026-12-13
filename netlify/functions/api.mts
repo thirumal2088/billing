@@ -558,11 +558,12 @@ async function route(req: Request): Promise<Response> {
   }
   if(path==="/api/whatsapp/send" && method==="POST"){
     await requireStaff(req);
-    const {id,version,language,jpeg}=await readJson(req);
+    const {id,version,language,jpeg,sample,mobile}=await readJson(req);
+    if(sample===true){await requireAdmin(req);if(language!=="ta")throw new HttpError(400,"Tamil sample only.");}
     const {WABBS_API_TOKEN:token,WA_PUBLIC_ORIGIN:origin}=process.env;
     if(!token)throw new HttpError(503,"Set WABBS_API_TOKEN on Netlify.");
     if(!["ta","en"].includes(language))throw new HttpError(400,"Unknown language");
-    const {rows}=await q("SELECT body,version FROM bills WHERE id=$1",[id]);
+    const {rows}=sample===true?{rows:[{body:{mobile,total:100,no:"TEST",type:"sample"},version}]}:await q("SELECT body,version FROM bills WHERE id=$1",[id]);
     const b=rows[0]?.body;
     if(!b||b.type==="quotation"||String(rows[0].version)!==String(version))throw new HttpError(409,"Reopen the saved invoice.");
     const phone=String(b.mobile||"").replace(/\D/g,"").replace(/^(?:0091|91|0)(?=\d{10}$)/,"");
@@ -571,13 +572,26 @@ async function route(req: Request): Promise<Response> {
     let values=[b.customer||"Customer",b.no,Number(b.total).toFixed(2)];
     if(ta){
       if(!origin||!/^https:\/\/[a-z0-9.-]+$/i.test(origin)||new URL(origin).origin!==url.origin)throw new HttpError(503,"Set WA_PUBLIC_ORIGIN to this HTTPS site without trailing slash.");
-      if(typeof jpeg!=="string"||!jpeg.startsWith("/9j/")||jpeg.length>4200000)throw new HttpError(400,"Invalid or oversized invoice image.");
       const doc=await PDFDocument.create();
+      if(sample===true){
+        const page=doc.addPage([540,450]);
+        const line=(text:string,y:number,size=14,x=35)=>page.drawText(text,{x,y,size});
+        line("RAINBOW SPORTS   /   BOMMIDI",397,18);
+        line("TEST INVOICE",330,30);
+        line("TEST-"+randomBytes(4).toString("hex").toUpperCase()+"   |   "+new Date().toLocaleDateString("en-IN",{timeZone:"Asia/Kolkata"}),295);
+        line("Sample T-shirt     x 1",226);line("INR 100.00",226,14,395);
+        page.drawLine({start:{x:35,y:209},end:{x:505,y:209},thickness:1});
+        line("Sample total",180,16);line("INR 100.00",180,16,395);
+        line("NO PAYMENT REQUIRED",98,20);
+        line("WhatsApp delivery test only. No sale or tax invoice was issued.",63,12);
+      }else{
+      if(typeof jpeg!=="string"||!jpeg.startsWith("/9j/")||jpeg.length>4200000)throw new HttpError(400,"Invalid or oversized invoice image.");
       const image=await doc.embedJpg(Buffer.from(jpeg,"base64"));
       const height=560*image.height/image.width;
       if(height>5000)throw new HttpError(400,"Invoice too long.");
       const page=doc.addPage([596,Math.max(842,height+36)]);
       page.drawImage(image,{x:18,y:page.getHeight()-height-18,width:560,height});
+      }
       const key=randomBytes(32).toString("hex");
       await q("DELETE FROM wa_invoice_links WHERE expires<=now()");
       await q("INSERT INTO wa_invoice_links VALUES($1,$2,now()+interval '7 days')",[sha256(key),Buffer.from(await doc.save())]);
