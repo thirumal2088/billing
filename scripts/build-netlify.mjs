@@ -99,3 +99,5 @@ for (const [slug, page] of Object.entries(policyPages)) {
   mkdirSync(directory, { recursive: true });
   writeFileSync(new URL('index.html', directory), page, 'utf8');
 }
+
+cpSync(new URL('../node_modules/html2canvas/dist/html2canvas.min.js',import.meta.url),new URL('assets/html2canvas.min.js',output));

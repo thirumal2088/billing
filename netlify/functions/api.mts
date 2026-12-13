@@ -1,3 +1,4 @@
+import { PDFDocument } from "pdf-lib";
 // Rainbow Sports Billing — secure shared API (Netlify Functions + Netlify Database + Netlify Blobs)
 import type { Config } from "@netlify/functions";
 import { getDatabase } from "@netlify/database";
@@ -546,6 +547,48 @@ async function route(req: Request): Promise<Response> {
     if (body.role === "admin" || body.role === "staff") await q(`UPDATE staff SET role = $2 WHERE id = $1`, [id, body.role]);
     if (body.name !== undefined) await q(`UPDATE staff SET name = $2 WHERE id = $1`, [id, checkName(body.name)]);
     return json({ ok: true });
+  }
+
+
+  const pdfMatch=path.match(/^\/api\/invoice-pdf\/([a-f0-9]{64})\.pdf$/);
+  if(method==="GET" && pdfMatch){
+    const {rows}=await q("SELECT pdf FROM wa_invoice_links WHERE hash=$1 AND expires>now()",[sha256(pdfMatch[1])]);
+    if(!rows.length)throw new HttpError(404,"Invoice link expired or unavailable.");
+    return new Response(new Uint8Array(rows[0].pdf),{headers:{"Content-Type":"application/pdf","Content-Disposition":"inline; filename=invoice.pdf","Cache-Control":"private, no-store","Referrer-Policy":"no-referrer","X-Robots-Tag":"noindex","X-Content-Type-Options":"nosniff"}});
+  }
+  if(path==="/api/whatsapp/send" && method==="POST"){
+    await requireStaff(req);
+    const {id,version,language,jpeg}=await readJson(req);
+    const {WABBS_API_TOKEN:token,WA_PUBLIC_ORIGIN:origin}=process.env;
+    if(!token)throw new HttpError(503,"Set WABBS_API_TOKEN on Netlify.");
+    if(!["ta","en"].includes(language))throw new HttpError(400,"Unknown language");
+    const {rows}=await q("SELECT body,version FROM bills WHERE id=$1",[id]);
+    const b=rows[0]?.body;
+    if(!b||b.type==="quotation"||String(rows[0].version)!==String(version))throw new HttpError(409,"Reopen the saved invoice.");
+    const phone=String(b.mobile||"").replace(/\D/g,"").replace(/^(?:0091|91|0)(?=\d{10}$)/,"");
+    if(!/^[6-9]\d{9}$/.test(phone))throw new HttpError(400,"Check customer mobile number.");
+    const ta=language==="ta";
+    let values=[b.customer||"Customer",b.no,Number(b.total).toFixed(2)];
+    if(ta){
+      if(!origin||!/^https:\/\/[a-z0-9.-]+$/i.test(origin)||new URL(origin).origin!==url.origin)throw new HttpError(503,"Set WA_PUBLIC_ORIGIN to this HTTPS site without trailing slash.");
+      if(typeof jpeg!=="string"||!jpeg.startsWith("/9j/")||jpeg.length>4200000)throw new HttpError(400,"Invalid or oversized invoice image.");
+      const doc=await PDFDocument.create();
+      const image=await doc.embedJpg(Buffer.from(jpeg,"base64"));
+      const height=560*image.height/image.width;
+      if(height>5000)throw new HttpError(400,"Invoice too long.");
+      const page=doc.addPage([596,Math.max(842,height+36)]);
+      page.drawImage(image,{x:18,y:page.getHeight()-height-18,width:560,height});
+      const key=randomBytes(32).toString("hex");
+      await q("DELETE FROM wa_invoice_links WHERE expires<=now()");
+      await q("INSERT INTO wa_invoice_links VALUES($1,$2,now()+interval '7 days')",[sha256(key),Buffer.from(await doc.save())]);
+      values=[origin+"/api/invoice-pdf/"+key+".pdf"];
+    }
+    const variables=Object.fromEntries(values.map((x,i)=>["variables_"+(i+1),String(x).replace(/\s+/g," ").trim()]));
+    const payload={to:"91"+phone,type:"template",template:{name:ta?"rainbow_sports_bill_tamil":"invoice",language,...variables}};
+    const response=await fetch("https://wabbs.in/api/wa-send",{method:"POST",redirect:"error",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify(payload),signal:AbortSignal.timeout(12000)});
+    const result:any=await response.json();
+    if(!response.ok||result.success!==true||!result.message_id)throw new HttpError(502,"WABBS did not confirm acceptance. Code "+(Number(result.error?.code)||"unknown"));
+    return json({accepted:true,messageId:result.message_id});
   }
 
   // --- bills ---
