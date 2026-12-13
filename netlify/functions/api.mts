@@ -160,7 +160,7 @@ async function createSession(staffId: number) {
 }
 
 // ---------- bills ----------
-const prefixFor = (type: string) => (type === "quotation" ? "Q" : type === "order" ? "RS" : "DS");
+const prefixFor = (type: string) => (type === "quotation" ? "Q" : "RS");
 
 function normalizeFulfillment(bill: any) {
   if (bill.type === "quotation") {

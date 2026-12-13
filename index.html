@@ -383,7 +383,7 @@ const UPI='BHARATPE2C0Y0N0U1U34312@unitype',KEY='rainbow_billing_v3';let bills=[
  }
  return syncBills(versions);
 }function show(page){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(page).classList.add('active');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));let t=$('tab'+(page==='editor'?(currentType==='direct'?'shopsales':currentType==='quotation'?'quotations':'order'):page));if(t)t.classList.add('active');if(page==='rack')renderRack();if(page==='dashboard')renderDashboard();if(page==='history')renderHistory();if(page==='shopsales')renderShopSales();if(page==='quotations')renderQuotations();if(page==='credit')renderCredit();if(page==='production'){renderProduction();renderStages()}if(page==='settings'){makeQR();loadShop()}if(page==='reports'){$('exportmonth').value=new Date().toISOString().slice(0,7);renderCustomerPurchaseHistory()}}
-function nextNo(type){const prefix={order:'RS',direct:'DS',quotation:'Q'}[type];
+function nextNo(type){const prefix={order:'RS',direct:'RS',quotation:'Q'}[type];
  const nums=bills.flatMap(bill=>[bill.no,bill.quotationNo]).filter(no=>no?.startsWith(prefix+'-')).map(no=>Number(no.split('-').pop())||0);return prefix+'-'+String(Math.max(0,...nums)+1).padStart(4,'0')}
 function isQuotation(bill){return bill.type==='quotation'}
 function isShopSale(bill){return !isQuotation(bill)&&(bill.type==='direct'||bill.orderCategory==='shop')}
