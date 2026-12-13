@@ -152,10 +152,19 @@ button.save-bill{display:block;width:min(100%,320px);margin:0 auto 14px;backgrou
 .status-yellow{--status-ink:#654600;--status-fill:#ffe599;--status-accent:#a87100}
 .status-orange{--status-ink:#792800;--status-fill:#ffd3ad;--status-accent:#c34704}
 .status-green{--status-ink:#07502c;--status-fill:#bbefcb;--status-accent:#198448}
-#orderstatusstats{margin-top:14px}
-.order-status-card,.status-heading,.status-list-totals,.status-pill{background:var(--status-fill);color:var(--status-ink);border:1px solid var(--status-accent);font-weight:800}
-.order-status-card{border-left-width:5px}
-.order-status-card small{display:block;margin-top:4px;font-weight:750}
+.due-day{margin:16px 0 0}
+.due-day h3{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:10px 12px;font-size:15px;background:#edf3fa;color:#23466a;border-radius:7px}
+.due-day.today h3{background:#fff0cd;color:#794300}
+.due-day.tomorrow h3{background:#dcf5eb;color:#075942}
+.due-day.late h3{background:#ffe8e6;color:#9a3024}
+.due-day h3 span{font-size:13px;white-space:nowrap}
+.due-row{display:flex;align-items:center;gap:12px;padding:10px 6px;border-bottom:1px solid #dbe4ed;flex-wrap:wrap}
+.due-info{flex:1 1 270px;overflow-wrap:anywhere;display:grid;gap:4px}
+.due-info small{font-size:13px;color:#415a73}
+.due-row .quick-bill-actions{flex-basis:auto}
+.due-day p{font-size:13px;color:#586b80;margin:9px}
+@media(max-width:600px){.due-row .production-mini-actions{width:100%}.due-row .quick-bill-actions{flex:1}.due-day h3{font-size:14px}}
+.status-heading,.status-list-totals,.status-pill{background:var(--status-fill);color:var(--status-ink);border:1px solid var(--status-accent);font-weight:800}
 .status-heading,.status-list-totals{padding:8px 12px;border-radius:8px}
 .compact-bill.order-status-row,.rack-result.order-status-row,.order-card.order-status-row{background:var(--status-fill,#f7faff);border-left:4px solid var(--status-accent,#dce5ef);color:var(--status-ink,#132c4c)}
 .order-status-row .compact-bill-summary,.order-status-row .bill-tax,.order-status-row .rack-hero,.order-status-row .rack-tag{color:var(--status-ink,#132c4c)}
@@ -263,7 +272,7 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
 .quotation-editor .invoice-only,.conversion-editor .draft-share{display:none}
 .quotation-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #ddd}
 </style><script src="/assets/html2canvas.min.js" defer></script></head><body><div id="loginscreen" class="loginscreen"><form class="panel loginpanel" id="loginform" onsubmit="event.preventDefault();submitLogin()"><h1>🌈 RAINBOW SPORTS</h1><p class="muted">JUSTHUE® • Billing & Order Management</p><h2 id="logintitle">Staff Login</h2><div id="setupfields" class="hidden"><p class="muted">First-time setup: create the owner (admin) login. You need the setup key saved in the Netlify project settings.</p><label>Setup Key</label><input id="setupkey" type="password" autocomplete="off"><label>Your Name</label><input id="setupname" maxlength="80"></div><label>Mobile Number</label><input id="loginmobile" name="username" inputmode="tel" autocomplete="username" maxlength="14" required><label>Password</label><input id="loginpassword" name="password" type="password" autocomplete="current-password" required><p id="loginerror" class="loginerror" role="alert"></p><button id="loginbutton" type="submit">Sign in</button></form></div><header><h1>🌈 RAINBOW SPORTS — BOMMIDI</h1><small>JUSTHUE® • Billing & Order Management</small><div id="userbar" class="hidden"><span id="syncstate" class="syncpill">● Connecting…</span><span id="username"></span><button type="button" class="secondary" onclick="signOut()">Sign out</button></div></header><main><div class="tabs"><button onclick="show('dashboard')" id="tabdashboard">Dashboard</button><button onclick="show('quotations')" id="tabquotations">Quotation</button><button onclick="newBill('order')" id="taborder">Order</button><button onclick="show('shopsales')" id="tabshopsales">Shop Sale</button><button onclick="show('history')" id="tabhistory">All Bills</button><button id="tabrack" onclick="show('rack')">Rack</button><button onclick="show('production')" id="tabproduction">உற்பத்தி</button><button onclick="show('credit')" id="tabcredit">Credit List</button><button onclick="show('reports')" id="tabreports">Monthly Exports</button><button onclick="show('settings')" id="tabsettings">Settings / Backup</button></div>
-<section id="dashboard" class="page"><div class="panel"><h2>Dashboard</h2><div class="actions"><button onclick="show('rack')">Rack</button><button class="secondary" onclick="show('history')">All Bills</button></div><div class="grid hidden" id="stats"></div><div class="grid hidden" id="orderstatusstats"></div></div>
+<section id="dashboard" class="page"><div class="panel"><h2>Dashboard</h2><div class="actions"><button onclick="show('rack')">Rack</button><button class="secondary" onclick="show('history')">All Bills</button></div><div class="grid hidden" id="stats"></div></div>
 <div class="panel"><h3>Cutting Pending <span id="pendingcount" class="pill status-pill status-yellow"></span></h3><input id="dashsearch" oninput="renderDashboard()" placeholder="Search cutting orders" autocomplete="off"><div id="pendingrows"></div></div></section>
 <section id="rack" class="page"><div class="panel"><h2>Rack</h2>
 <input type="search" id="rackquery" oninput="renderRack()" placeholder="Phone / customer / bill / rack number">
@@ -729,23 +738,10 @@ function orderStatusTone(bill){
  if(bill.status==='Pending Bills')return 'status-yellow';
  return '';
 }
-function orderSummaryValues(orders){
- const pending=orders.filter(bill=>bill.status==='Pending Bills');
- return [
-  ['Total Order Bills','status-yellow',orders],
-  ['Pending Bills','status-yellow',pending],
-  ['Cutting Pending','status-yellow',orders.filter(needsCutting)],
-  ['Ready in Rack','status-orange',orders.filter(bill=>bill.status==='Ready in Rack')],
-  ['Delivered','status-green',orders.filter(bill=>bill.status==='Delivered')]
- ].map(([label,tone,group])=>({label,tone,count:group.length,total:group.reduce((sum,bill)=>sum+(Number(bill.total)||0),0)}));
-}
 function canViewBillingTotals(){return currentUser?.role==='admin'}
 function renderDashboard(){let orders=bills.filter(isOrderBill),direct=bills.filter(isShopSale);
  const showTotals=canViewBillingTotals();
- for(const id of ['stats','orderstatusstats'])$(id).classList.toggle('hidden',!showTotals);
- $('orderstatusstats').innerHTML=showTotals?orderSummaryValues(orders).map(({label,tone,count,total})=>
-  '<div '+(label==='Ready in Rack'?'role="button" tabindex="0" onclick="openOccupied()" onkeydown="if(event.key===&quot;Enter&quot;)openOccupied()" style="cursor:pointer" ':'')+'class="stat order-status-card '+tone+'">'+esc(label)+'<b>'+money(total)+'</b><small>'+count+(count===1?' bill':' bills')+'</small></div>'
- ).join(''):'';
+ $('stats').classList.toggle('hidden',!showTotals);
  $('stats').innerHTML=showTotals?[['Order Sales',orders.reduce((s,b)=>s+b.total,0)],['Shop Sales',direct.reduce((s,b)=>s+b.total,0)],['Order Collection',orders.reduce((s,b)=>s+paid(b),0)],['Order Balance',orders.reduce((s,b)=>s+balance(b),0)]].map(([k,v])=>k==='Shop Sales'?'<button type="button" class="stat secondary" onclick="show(&quot;shopsales&quot;)">Shop Sales<b>'+money(v)+'</b></button>':'<div class="stat">'+k+'<b>'+money(v)+'</b></div>').join(''):'';
  const q=$('dashsearch').value.trim().toLowerCase();
  const rows=orders.filter(b=>needsCutting(b)&&searchBill(b,q));
@@ -754,7 +750,32 @@ function renderDashboard(){let orders=bills.filter(isOrderBill),direct=bills.fil
 }
 function needsCutting(b){return isOrderBill(b)&&productionStage(b)==='Cutting'}
 var rackView=0;
-function openOccupied(){rackView=1;$('rackquery').value='';show('rack')}
+function deliverySchedule(orders,now=new Date()){
+ const iso=d=>d.toISOString().slice(0,10);
+ const local=new Date(now.getTime()+330*60000);
+ const today=iso(local),tomorrow=iso(new Date(local.getTime()+86400000));
+ const display=d=>d.split('-').reverse().join('/');
+ const days=new Map([[today,[]],[tomorrow,[]]]),late=[],undated=[];
+ for(const b of orders){
+  const d=String(deliveryDateValue(b)).trim().slice(0,10);
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!Number.isFinite(Date.parse(d))||iso(new Date(d))!==d){undated.push(b);continue}
+  if(d<today){late.push(b);continue}
+  if(!days.has(d))days.set(d,[]);
+  days.get(d).push(b);
+ }
+ function section(label,rows,tone=''){
+  return '<section class="due-day '+tone+'"><h3>'+label+'<span>'+rows.length+(rows.length===1?' order':' orders')+'</span></h3>'+ (rows.map(b=>{
+   const stage=productionStage(b);
+   const info=[tone==='late'?display(deliveryDateValue(b).slice(0,10)):'',billQuantity(b)+' pcs',stage==='Rack'?'Ready in Rack':stage,b.rackNo?'Rack '+b.rackNo:''].filter(Boolean).join(' · ');
+   return '<article class="due-row"><div class="due-info">'+billCardIdentifiers(b)+'<strong>'+esc(b.customer||'Customer')+'</strong><small>'+esc(info)+'</small></div><div class="production-mini-actions">'+orderButton('printBill',b,'Preview','secondary')+quickBillActions(b)+'</div></article>';
+  }).join('')||'<p>No deliveries scheduled.</p>')+'</section>';
+ }
+ let html=section('Today · '+display(today),days.get(today),'today')+section('Tomorrow · '+display(tomorrow),days.get(tomorrow),'tomorrow');
+ if(late.length)html+=section('Overdue',late.sort((a,b)=>String(deliveryDateValue(a)).localeCompare(String(deliveryDateValue(b)))),'late');
+ for(const day of [...days.keys()].sort())if(day>tomorrow)html+=section(display(day),days.get(day));
+ if(undated.length)html+=section('No delivery date',undated);
+ return html;
+}
 function rackGroup(b){
  if(!isOrderBill(b)||b.status==='Courier / Bus')return -1;
  if(b.status==='Delivered')return 2;
@@ -769,13 +790,16 @@ function placeParcel(id,input){
 }
 function renderRack(){
  const q=$('rackquery').value.trim().toLowerCase();
- const groups=[[],[],[]];
+ const groups=[[],[],[],[]];
  for(const b of bills){
   const group=rackGroup(b);
-  if(group>=0&&(!q||searchBill(b,q)))groups[group].push(b);
+  if(!isOrderBill(b)||(q&&!searchBill(b,q)))continue;
+  if(group>=0)groups[group].push(b);
+  if(b.status!=='Delivered')groups[3].push(b);
  }
- $('racktabs').innerHTML=['Rack Waiting','In Rack','Delivered'].map((name,i)=>
+ $('racktabs').innerHTML=['Rack Waiting','In Rack','Delivered','Delivery Schedule'].map((name,i)=>
   '<button aria-pressed="'+(rackView===i)+'" class="'+(rackView===i?'':'secondary')+'" onclick="rackView='+i+';renderRack()">'+name+' ('+groups[i].length+')</button>').join('');
+ if(rackView===3){$('racklist').innerHTML=deliverySchedule(groups[3]);return}
  $('racklist').innerHTML=groups[rackView].reverse().map(b=>{
   const action=rackView===2?'':rackView===1?'<strong class="rack-number">Rack '+esc(b.rackNo)+'</strong> '+orderButton('deliverProduction',b,'Delivered'):
    needsCutting(b)?'<small>Cutting pending</small>':'<div class="rack-save-row"><input inputmode="numeric" aria-label="Rack number" placeholder="1-50 / auto"><button onclick="'+esc('placeParcel('+JSON.stringify(b.id)+',this.previousElementSibling.value)')+'">Assign Rack</button></div>';
@@ -1919,7 +1943,7 @@ function showLogin(message='',setup=needsSetup){
  currentUser=null;
  mountAccountCredentials(false);
  mountCredential('loginscreen',true);
- for(const id of ['stats','orderstatusstats']){$(id).innerHTML='';$(id).classList.add('hidden')}
+ $('stats').innerHTML='';$('stats').classList.add('hidden');
  document.querySelectorAll('.bill-list-totals').forEach(el=>el.remove());
  $('loginscreen').classList.remove('hidden');$('userbar').classList.add('hidden');
  $('setupfields').classList.toggle('hidden',!setup);
