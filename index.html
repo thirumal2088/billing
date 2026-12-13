@@ -271,8 +271,37 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
 }
 .quotation-editor .invoice-only,.conversion-editor .draft-share{display:none}
 .quotation-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #ddd}
-</style><script src="/assets/html2canvas.min.js" defer></script></head><body><div id="loginscreen" class="loginscreen"><form class="panel loginpanel" id="loginform" onsubmit="event.preventDefault();submitLogin()"><h1>🌈 RAINBOW SPORTS</h1><p class="muted">JUSTHUE® • Billing & Order Management</p><h2 id="logintitle">Staff Login</h2><div id="setupfields" class="hidden"><p class="muted">First-time setup: create the owner (admin) login. You need the setup key saved in the Netlify project settings.</p><label>Setup Key</label><input id="setupkey" type="password" autocomplete="off"><label>Your Name</label><input id="setupname" maxlength="80"></div><label>Mobile Number</label><input id="loginmobile" name="username" inputmode="tel" autocomplete="username" maxlength="14" required><label>Password</label><input id="loginpassword" name="password" type="password" autocomplete="current-password" required><p id="loginerror" class="loginerror" role="alert"></p><button id="loginbutton" type="submit">Sign in</button></form></div><header><h1>🌈 RAINBOW SPORTS — BOMMIDI</h1><small>JUSTHUE® • Billing & Order Management</small><div id="userbar" class="hidden"><span id="syncstate" class="syncpill">● Connecting…</span><span id="username"></span><button type="button" class="secondary" onclick="signOut()">Sign out</button></div></header><main><div class="tabs"><button onclick="show('dashboard')" id="tabdashboard">Dashboard</button><button onclick="show('quotations')" id="tabquotations">Quotation</button><button onclick="newBill('order')" id="taborder">Order</button><button onclick="show('shopsales')" id="tabshopsales">Shop Sale</button><button onclick="show('history')" id="tabhistory">All Bills</button><button id="tabrack" onclick="show('rack')">Rack</button><button onclick="show('production')" id="tabproduction">உற்பத்தி</button><button onclick="show('credit')" id="tabcredit">Credit List</button><button onclick="show('reports')" id="tabreports">Monthly Exports</button><button onclick="show('settings')" id="tabsettings">Settings / Backup</button></div>
-<section id="dashboard" class="page"><div class="panel"><h2>Dashboard</h2><div class="actions"><button onclick="show('rack')">Rack</button><button class="secondary" onclick="show('history')">All Bills</button></div><div class="grid hidden" id="stats"></div></div>
+</style><script src="/assets/html2canvas.min.js" defer></script><style>
+#dashboard .dash-panel{padding:12px 16px}
+.dash-heading,.chart-top,.chart-key,.chart-data{display:flex;align-items:center;gap:10px}
+.dash-heading,.chart-top{justify-content:space-between;flex-wrap:wrap}
+.dash-heading h2,.dash-heading .actions,.dash-heading button{margin:0}
+.dash-heading button{padding:7px 13px}
+#stats{display:block;font-variant-numeric:tabular-nums}
+#stats summary{font-size:12px;font-weight:650;color:#46627f;cursor:pointer;padding:5px 0}
+.chart-grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(295px,1fr);gap:18px}
+.chart-top{font-size:14px;font-weight:750;gap:5px}
+.chart-top select{width:auto;font-size:12px;padding:4px 6px;margin:0;background:white;color:#193b60}
+.chart-key{font-weight:500;font-size:12px;gap:8px}
+.chart-key span:before,.chart-data dt:before{content:'';display:inline-block;width:8px;height:8px;border-radius:3px;background:var(--ink);margin-right:4px}
+.plot{display:grid;grid-template-columns:auto repeat(12,minmax(0,1fr));height:110px;margin-top:9px;position:relative}
+.axis{height:86px;display:flex;flex-direction:column;justify-content:space-between;font-size:10px;color:#536a81;padding-right:6px;text-align:right}
+.axis span{line-height:0}
+.plot .month-bar{position:relative;display:block;padding:0;margin:0;background:transparent;color:#47607a;font-size:11px;border:0;min-width:0;width:100%;border-radius:0;min-height:0;box-shadow:none}
+.plot .month-bar:hover,.plot .month-bar[aria-pressed=true]{background:#edf5ff;color:#0c52ab}
+.bar-pair{height:86px;display:flex;gap:2px;justify-content:center;align-items:flex-end;background:linear-gradient(#dce5ee 1px,transparent 1px) 0 0/100% 25%;border-bottom:1px solid #ccd7e4;margin-bottom:4px}
+.bar-pair i{width:26%;max-width:12px;border-radius:2px 2px 0 0}
+.chart-data{justify-content:space-around;min-height:112px}
+.ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+.ring b{display:grid;place-items:center;border-radius:50%;width:68px;height:68px;background:white;font-size:15px}
+.chart-data dl{margin:0;flex:1;max-width:270px;font-size:12px}
+.chart-data dl div{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid #e6edf5;flex-wrap:wrap}
+.chart-data dd{margin:0;font-weight:750;font-size:13px}
+.chart-foot{font-size:12px;color:#48627d;display:flex;gap:5px 14px;align-items:center;flex-wrap:wrap}
+.chart-foot button{padding:0;color:#125da6;background:none;text-decoration:underline;margin:0;font-size:12px}
+@media(max-width:800px){.chart-grid{grid-template-columns:1fr;gap:4px}.chart-data{min-height:78px}.ring{width:74px;height:74px}.ring b{width:52px;height:52px;font-size:12px}.chart-data dl div{padding:3px 0}.chart-key,.plot .month-bar{font-size:10px}#dashboard .dash-panel{padding:10px}.dash-heading h2{font-size:18px}.chart-foot{font-size:11px}.chart-top{font-size:13px}.dash-heading button{font-size:12px;padding:7px 9px}}
+</style></head><body><div id="loginscreen" class="loginscreen"><form class="panel loginpanel" id="loginform" onsubmit="event.preventDefault();submitLogin()"><h1>🌈 RAINBOW SPORTS</h1><p class="muted">JUSTHUE® • Billing & Order Management</p><h2 id="logintitle">Staff Login</h2><div id="setupfields" class="hidden"><p class="muted">First-time setup: create the owner (admin) login. You need the setup key saved in the Netlify project settings.</p><label>Setup Key</label><input id="setupkey" type="password" autocomplete="off"><label>Your Name</label><input id="setupname" maxlength="80"></div><label>Mobile Number</label><input id="loginmobile" name="username" inputmode="tel" autocomplete="username" maxlength="14" required><label>Password</label><input id="loginpassword" name="password" type="password" autocomplete="current-password" required><p id="loginerror" class="loginerror" role="alert"></p><button id="loginbutton" type="submit">Sign in</button></form></div><header><h1>🌈 RAINBOW SPORTS — BOMMIDI</h1><small>JUSTHUE® • Billing & Order Management</small><div id="userbar" class="hidden"><span id="syncstate" class="syncpill">● Connecting…</span><span id="username"></span><button type="button" class="secondary" onclick="signOut()">Sign out</button></div></header><main><div class="tabs"><button onclick="show('dashboard')" id="tabdashboard">Dashboard</button><button onclick="show('quotations')" id="tabquotations">Quotation</button><button onclick="newBill('order')" id="taborder">Order</button><button onclick="show('shopsales')" id="tabshopsales">Shop Sale</button><button onclick="show('history')" id="tabhistory">All Bills</button><button id="tabrack" onclick="show('rack')">Rack</button><button onclick="show('production')" id="tabproduction">உற்பத்தி</button><button onclick="show('credit')" id="tabcredit">Credit List</button><button onclick="show('reports')" id="tabreports">Monthly Exports</button><button onclick="show('settings')" id="tabsettings">Settings / Backup</button></div>
+<section id="dashboard" class="page"><div class="panel dash-panel"><div class="dash-heading"><h2>Dashboard</h2><div class="actions"><button onclick="show('rack')">Rack</button><button class="secondary" onclick="show('history')">All Bills</button></div></div><div class="hidden" id="stats"></div></div>
 <div class="panel"><h3>Cutting Pending <span id="pendingcount" class="pill status-pill status-yellow"></span></h3><input id="dashsearch" oninput="renderDashboard()" placeholder="Search cutting orders" autocomplete="off"><div id="pendingrows"></div></div></section>
 <section id="rack" class="page"><div class="panel"><h2>Rack</h2>
 <input type="search" id="rackquery" oninput="renderRack()" placeholder="Phone / customer / bill / rack number">
@@ -739,10 +768,55 @@ function orderStatusTone(bill){
  return '';
 }
 function canViewBillingTotals(){return currentUser?.role==='admin'}
-function renderDashboard(){let orders=bills.filter(isOrderBill),direct=bills.filter(isShopSale);
+var chartYear='',chartMonth='',chartOpen=true;
+function salesData(list,year){
+ const empty=()=>({orders:0,shop:0,received:0,due:0,count:0});
+ const months=Array.from({length:12},empty),all=empty(),annual=empty(),years=new Set([year]);
+ for(const b of list){
+  if(!isOrderBill(b)&&!isShopSale(b))continue;
+  const date=/^(\d{4})-(0[1-9]|1[0-2])-/.exec(b.date||'');
+  if(date)years.add(date[1]);
+  const total=Math.round((Number(b.total)||0)*100),received=Math.round(paid(b)*100);
+  const type=isShopSale(b)?'shop':'orders';
+  for(const group of date&&date[1]===year?[all,annual,months[Number(date[2])-1]]:[all]){
+   group[type]+=total;group.received+=received;group.due+=Math.max(0,total-received);group.count++;
+  }
+ }
+ return {months,annual,all,years:[...years].sort().reverse()};
+}
+function chartScale(max){
+ if(max<=0)return 100;
+ const step=Math.pow(10,Math.floor(Math.log10(max/4)));
+ return 4*step*[1,1.5,2,2.5,3,4,5,6,8,10].find(n=>n*step*4>=max);
+}
+function salesChart(){
+ if(!canViewBillingTotals())return;
+ const now=new Date(Date.now()+19800000).toISOString();
+ if(!chartYear)chartYear=now.slice(0,4);
+ if(chartMonth==='')chartMonth=Number(now.slice(5,7))-1;
+ const names='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+ const {months,annual,all,years}=salesData(bills,chartYear);
+ const data=chartMonth===-2?all:chartMonth===-1?annual:months[chartMonth];
+ const total=data.orders+data.shop,part=data.received+data.due,pct=part?100*data.received/part:0;
+ const max=chartScale(Math.max(...months.flatMap(m=>[m.received,m.due]))/100);
+ const fmt=n=>money(n/100);
+ const axis=n=>n>=100000?+(n/100000).toFixed(2)+'L':n>=1000?+(n/1000).toFixed(2)+'k':+n.toFixed(2);
+ const opt=(v,label,selected)=>'<option value="'+v+'" '+(v===selected?'selected':'')+'>'+label+'</option>';
+ const bar=(n,color)=>'<i style="background:'+color+';min-height:'+(n>0?1:0)+'px;height:'+Math.min(100,n/max)+'%"></i>';
+ const green='#0a9870',yellow='#e8ab22',blue='#2879da';
+ const line=(label,n,color)=>'<div><dt style="--ink:'+color+'">'+label+'</dt><dd>'+fmt(n)+'</dd></div>';
+ $('stats').innerHTML='<details '+(chartOpen?'open':'')+' ontoggle="chartOpen=this.open"><summary>Monthly Analytics</summary><div class="chart-grid"><div><div class="chart-top">Sales Analytics<span class="chart-key"><span style="--ink:'+blue+'">Received</span><span style="--ink:'+yellow+'">Pending</span></span><select aria-label="Sales year" onchange="chartYear=this.value;salesChart()">'+years.map(y=>opt(y,y,chartYear)).join('')+'</select></div>'+
+ '<div class="plot"><div class="axis">'+[4,3,2,1,0].map(i=>'<span>₹'+axis(i*max/4)+'</span>').join('')+'</div>'+
+ months.map((m,i)=>{const title=names[i]+' '+chartYear+' · Received '+fmt(m.received)+' · Pending '+fmt(m.due);
+ return '<button type="button" class="month-bar" aria-label="'+title+'" title="'+title+'" aria-pressed="'+(i===chartMonth)+'" onclick="chartMonth='+i+';salesChart()"><span class="bar-pair">'+bar(m.received,blue)+bar(m.due,yellow)+'</span>'+names[i]+'</button>'}).join('')+'</div></div>'+
+ '<div><div class="chart-top">Invoice Analytics<select aria-label="Invoice period" onchange="chartMonth=Number(this.value);salesChart()">'+names.map((m,i)=>opt(i,m+' '+chartYear,chartMonth)).join('')+opt(-1,'Full year',chartMonth)+opt(-2,'All time',chartMonth)+'</select></div>'+
+ '<div class="chart-data"><div class="ring" style="background:'+(part?'conic-gradient('+green+' '+pct+'%, '+yellow+' 0)':'#e3ebf3')+'"><b title="Received">'+(part?Math.round(pct)+'%':'—')+'</b></div><dl>'+line('Invoiced',total,blue)+line('Received',data.received,green)+line('Pending',data.due,yellow)+'</dl></div></div></div>'+
+ '<div class="chart-foot"><span>'+data.count+' bills</span><span>Order Sales <b>'+fmt(data.orders)+'</b></span><button type="button" onclick="show(&quot;shopsales&quot;)">Shop Sales '+fmt(data.shop)+'</button><span>By invoice date</span></div></details>';
+}
+function renderDashboard(){let orders=bills.filter(isOrderBill);
  const showTotals=canViewBillingTotals();
  $('stats').classList.toggle('hidden',!showTotals);
- $('stats').innerHTML=showTotals?[['Order Sales',orders.reduce((s,b)=>s+b.total,0)],['Shop Sales',direct.reduce((s,b)=>s+b.total,0)],['Order Collection',orders.reduce((s,b)=>s+paid(b),0)],['Order Balance',orders.reduce((s,b)=>s+balance(b),0)]].map(([k,v])=>k==='Shop Sales'?'<button type="button" class="stat secondary" onclick="show(&quot;shopsales&quot;)">Shop Sales<b>'+money(v)+'</b></button>':'<div class="stat">'+k+'<b>'+money(v)+'</b></div>').join(''):'';
+ if(showTotals)salesChart();else $('stats').innerHTML='';
  const q=$('dashsearch').value.trim().toLowerCase();
  const rows=orders.filter(b=>needsCutting(b)&&searchBill(b,q));
  $('pendingcount').textContent=rows.length+' pending';
