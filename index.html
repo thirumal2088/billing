@@ -171,6 +171,11 @@ button.save-bill{display:block;width:min(100%,320px);margin:0 auto 14px;backgrou
 .production-mini{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px;background:#f7faff;border:1px solid #dce5ef;border-radius:7px;min-width:0}
 .production-mini-info{display:grid;gap:3px;min-width:0;flex:1;overflow-wrap:anywhere}
 .production-mini-info small{color:#50647e}
+@media(min-width:901px){.production-mini-actions{max-width:48%}}
+.quick-bill-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;flex-basis:100%}
+.production-mini-actions .collect-payment{background:#06694c;color:white;min-height:38px;font-weight:700}
+.payment-complete{color:#06694c;font-size:13px;padding:6px}
+@media(max-width:900px){.production-lane .production-mini,.page#rack .production-mini{display:grid;grid-template-columns:minmax(0,1fr)}.quick-bill-actions{justify-content:flex-start}.quick-bill-actions button{flex:auto}}
 .production-mini-actions{display:flex;flex-wrap:wrap;align-items:center;gap:5px;justify-content:flex-end}
 .production-mini-actions button{min-height:34px;padding:5px 8px;font-size:12px;margin:0}
 .stage-tick{display:inline-flex;align-items:center;gap:5px;padding:4px 7px;background:#fff;border:1px solid #acbdce;border-radius:6px;font-size:12px;margin:0;min-height:34px;cursor:pointer;white-space:nowrap}
@@ -738,7 +743,7 @@ function renderRack(){
  $('racklist').innerHTML=groups[rackView].reverse().map(b=>{
   const action=rackView===2?'':rackView===1?'<strong class="rack-number">Rack '+esc(b.rackNo)+'</strong> '+orderButton('deliverProduction',b,'Delivered'):
    needsCutting(b)?'<small>Cutting pending</small>':'<div class="rack-save-row"><input inputmode="numeric" aria-label="Rack number" placeholder="1-50 / auto"><button onclick="'+esc('placeParcel('+JSON.stringify(b.id)+',this.previousElementSibling.value)')+'">Assign Rack</button></div>';
-  return '<article class="production-mini"><div class="production-mini-info">'+billCardIdentifiers(b)+'<strong>'+esc(b.customer)+'</strong><small>'+esc([b.mobile,productionStage(b),b.delivery].filter(Boolean).join(' | '))+'</small></div><div class="production-mini-actions">'+action+' '+orderButton('printBill',b,'Preview','secondary')+'</div></article>';
+  return '<article class="production-mini"><div class="production-mini-info">'+billCardIdentifiers(b)+'<strong>'+esc(b.customer)+'</strong><small>'+esc([b.mobile,productionStage(b),b.delivery].filter(Boolean).join(' | '))+'</small></div><div class="production-mini-actions">'+action+' '+orderButton('printBill',b,'Preview','secondary')+quickBillActions(b)+'</div></article>';
  }).join('')||'<p>No matching orders in this tab.</p>';
 }
 const statuses=['Pending Bills','Packing Completed','Ready in Rack','Courier / Bus','Delivered'];function statusSelect(b){return isShopSale(b)?'':'<select aria-label="Move status" onchange="moveStatus(\''+b.id+'\',this.value)">'+statuses.map(s=>'<option '+(b.status===s?'selected':'')+'>'+s+'</option>').join('')+'</select>'}function rackButton(b){
@@ -846,9 +851,9 @@ function updatePaymentEntryTotal(){
 let paymentBillId=null;
 function addPayment(id){
  const bill=bills.find(b=>b.id===id);
- if(!bill||isQuotation(bill)||balance(bill)<0.01||$('recordpayment').disabled)return;
+ if(!bill||isQuotation(bill)||Math.round(balance(bill)*100)<1||$('recordpayment').disabled)return;
  paymentBillId=id;
- $('paymenttitle').textContent='Payment · '+bill.no;
+ $('paymenttitle').textContent='Payment · '+bill.no+' · '+(bill.customer||bill.mobile||'Customer');
  $('paymenttotals').textContent='Total '+money(bill.total)+' · Paid '+money(paid(bill))+' · Balance '+money(balance(bill));
  $('paymenthistory').replaceChildren(...(bill.payments||[]).map(payment=>{
   const row=document.createElement('div');
@@ -1171,6 +1176,11 @@ function orderCard(bill,details,actions){
   '</strong><p>'+esc(villageName(bill)||'ஊர் பதிவாகவில்லை')+' · '+esc(latestProcess(bill))+'</p>'+details+
   '</div><div class="actions">'+actions+'</div></article>';
 }
+function quickBillActions(bill){
+ const cents=Math.round(balance(bill)*100);
+ return '<div class="quick-bill-actions">'+orderButton('editBill',bill,'Edit','secondary')+
+  (cents>0?orderButton('addPayment',bill,'+ Payment · '+money(cents/100),'collect-payment'):'<strong class="payment-complete">Fully paid</strong>')+'</div>';
+}
 function orderButton(handler,bill,label,style=''){
  return '<button type="button"'+(style?' class="'+style+'"':'')+
   ' onclick="'+productionAction(handler,bill)+'">'+label+'</button>';
@@ -1338,7 +1348,7 @@ function productionBoardMarkup(orders,includeDelivered=false,allowSkip=false,sea
    if(quickStages.includes(stage))controls='<label class="stage-tick"><input type="checkbox" onchange="'+action+'"> '+esc(stage)+' Done</label>';
    if(stage==='Rack pending')controls='<div class="rack-save-row"><input inputmode="numeric" aria-label="Rack number" placeholder="1–50 / auto"><button type="button" onclick="'+esc('saveProductionRack('+JSON.stringify(bill.id)+',this.previousElementSibling.value)')+'">Rack ✓</button></div> '+orderButton('dispatchProduction',bill,'Courier / Bus','secondary');
    if(stage==='Rack'||stage==='Courier'||stage==='Rack pending')controls+=(stage==='Rack'?' <strong class="rack-number">Rack '+esc(bill.rackNo||'—')+'</strong> '+orderButton('dispatchProduction',bill,'Courier / Bus','secondary'):'')+' <label class="stage-tick"><input type="checkbox" onchange="'+esc('deliverProduction('+JSON.stringify(bill.id)+',this)')+'"> Delivered</label>';
-   return '<article class="production-mini"><div class="production-mini-info">'+billCardIdentifiers(bill)+'<strong>'+esc(bill.customer||'Customer')+'</strong><small>'+esc([billQuantity(bill)+' pcs',villageName(bill),bill.delivery,stage==='Courier'?courierServiceName(bill):''].filter(Boolean).join(' · '))+'</small>'+quickStagesMarkup(bill)+'</div><div class="production-mini-actions">'+controls+' '+orderButton('printBill',bill,'Preview','secondary')+(stage==='Courier'||stage==='Rack pending'?orderButton('printCourier',bill,'Courier Label','secondary'):'')+(allowSkip?orderButton('skipPending',bill,'Skip','secondary'):'')+'</div></article>';
+   return '<article class="production-mini"><div class="production-mini-info">'+billCardIdentifiers(bill)+'<strong>'+esc(bill.customer||'Customer')+'</strong><small>'+esc([billQuantity(bill)+' pcs',villageName(bill),bill.delivery,stage==='Courier'?courierServiceName(bill):''].filter(Boolean).join(' · '))+'</small>'+quickStagesMarkup(bill)+'</div><div class="production-mini-actions">'+controls+' '+orderButton('printBill',bill,'Preview','secondary')+(stage==='Courier'||stage==='Rack pending'?orderButton('printCourier',bill,'Courier Label','secondary'):'')+(allowSkip?orderButton('skipPending',bill,'Skip','secondary'):'')+quickBillActions(bill)+'</div></article>';
   }).join('')||'<p class="muted lane-empty">No orders</p>')+'</div></section>';
  }).join('')+'</div>';
 }
