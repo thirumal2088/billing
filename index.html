@@ -116,7 +116,20 @@ button.save-bill{display:block;width:min(100%,320px);margin:0 auto 14px;backgrou
 .bill-items .desc{min-width:115px}
 .bill-items .line-amount{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 .bill-items button{padding:6px 10px}
-.bill-totals{padding:10px 12px;background:#eef4fc;border-radius:8px;font-weight:600}
+.bill-items thead th:nth-child(5),#billtotal th,#billtotal td{text-align:right}
+#billtotal th,#billtotal td{background:#fff;color:#354961;font-weight:500;padding:6px 5px;font-size:14px}
+#billtotal th{padding-right:14px;white-space:normal}
+#billtotal td{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:650}
+#billtotal .subtotal>*{background:#edf4fb;color:#15395c;font-weight:700}
+#billtotal .grand>*{background:#064078;color:white;font-size:16px;font-weight:750;padding-block:9px}
+#previousbalancesummary span:last-child{font-variant-numeric:tabular-nums}
+@media(max-width:600px){
+ .scroll:has(>.bill-items){container-type:inline-size}
+ .bill-items #billtotal{display:table-caption;caption-side:bottom;position:sticky;left:0;width:100cqw}
+ #billtotal tr{display:grid;grid-template-columns:1fr auto}
+ #billtotal tr th{text-align:left}
+ #billtotal tr td:last-child{display:none}
+}
 #previewrack h3{margin:0}
 #previewracknumber{display:block;margin-top:4px;font-size:clamp(28px,5vw,44px);font-weight:800;color:#124c33;overflow-wrap:anywhere}
 #previewrackinput{width:min(100%,175px)}
@@ -233,7 +246,7 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
 .previous-balance-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,140px) minmax(110px,150px) auto;gap:8px;align-items:end;border-top:1px solid #ead6b3;padding:8px 0}
 .previous-balance-row label{font-size:12px;margin:0}.previous-balance-row input,.previous-balance-row select{width:100%;min-width:0}
 .previous-balance-row button{padding:8px;font-size:12px}
-#previousbalancesummary{font-weight:750;margin:8px 0 0}
+#previousbalancesummary{margin:8px 0 0 auto}
 .previous-invoice-note{margin:12px 0;padding:8px;border:1px solid #b5c2d1;font-size:12px}
 .previous-invoice-note h3{margin:0 0 5px;font-size:13px}
 .previous-invoice-note table{width:100%;border-collapse:collapse}
@@ -283,7 +296,7 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
 <div><label for="teampin">PIN Code (optional)</label><input id="teampin" inputmode="numeric" maxlength="6" oninput="lookupPostalPin(this, 'teamdistrict', 'teamstate')"><small id="teampinstatus" role="status"></small></div>
 </div>
 <button type="button" class="secondary" onclick="useTeamAddressForCourier()">Use Billing Address for Courier</button>
-</details><div class="order-gst order-only"><label for="billgst">GST (Inclusive)</label><select id="billgst" onchange="calculate()"><option value="0">Non-GST</option><option value="5" selected>5%</option><option value="12">12%</option><option value="18">18%</option></select></div><div class="actions order-only"><button class="secondary" onclick="viewCustomerBills()">Previous Bills</button></div><div id="customerhistory" class="muted order-only"></div><div id="previousbalancehint" class="previous-balance" hidden><strong id="previousbalancehinttext"></strong> <button type="button" class="secondary" onclick="$('previousbalancepanel').scrollIntoView({behavior:'smooth',block:'center'})">Pay Previous Bills ↓</button></div><h3>Items</h3><div class="scroll"><table class="bill-items"><thead><tr><th scope="col">S.No</th><th>Description</th><th>Qty</th><th>Rate ₹</th><th>Total ₹</th><th aria-label="Remove item"></th></tr></thead><tbody id="itemrows"></tbody></table></div><div class="actions"><button class="secondary" onclick="addItem()">+ Add Item</button></div><input type="hidden" id="billdate"><div><details id="extraoptions"><summary style="cursor:pointer;font-weight:bold;padding:10px 0">Optional Details (Customer / Courier / Status)</summary><div class="grid order-only invoice-only"><div><label>Order / Delivery Status</label><select id="status"><option value="Pending Bills">Pending Bills</option><option value="Packing Completed">Packing Completed</option><option value="Ready in Rack">Ready in Rack</option><option value="Courier / Bus">Courier / Bus</option><option value="Delivered">Delivered</option></select></div><div><label>Delivered By</label><select id="deliveredby"></select></div></div><div class="grid"><div><label for="email">Customer Email (Optional)</label><input id="email" type="email" autocomplete="email"></div><div><label for="customerbirthdate">Date of Birth (Optional)</label><input id="customerbirthdate" type="date" autocomplete="bday"></div><div><label for="customerweddingdate">Wedding Date (Optional)</label><input id="customerweddingdate" type="date"></div></div><details id="customerphotopanel">
+</details><div class="order-gst order-only"><label for="billgst">GST (Inclusive)</label><select id="billgst" onchange="calculate()"><option value="0">Non-GST</option><option value="5" selected>5%</option><option value="12">12%</option><option value="18">18%</option></select></div><div class="actions order-only"><button class="secondary" onclick="viewCustomerBills()">Previous Bills</button></div><div id="customerhistory" class="muted order-only"></div><div id="previousbalancehint" class="previous-balance" hidden><strong id="previousbalancehinttext"></strong> <button type="button" class="secondary" onclick="$('previousbalancepanel').scrollIntoView({behavior:'smooth',block:'center'})">Pay Previous Bills ↓</button></div><h3>Items</h3><div class="scroll"><table class="bill-items"><thead><tr><th scope="col">S.No</th><th>Description</th><th>Qty</th><th>Rate ₹</th><th>Total ₹</th><th aria-label="Remove item"></th></tr></thead><tbody id="itemrows"></tbody><tfoot id="billtotal" aria-live="polite"></tfoot></table></div><div class="actions"><button class="secondary" onclick="addItem()">+ Add Item</button></div><input type="hidden" id="billdate"><div><details id="extraoptions"><summary style="cursor:pointer;font-weight:bold;padding:10px 0">Optional Details (Customer / Courier / Status)</summary><div class="grid order-only invoice-only"><div><label>Order / Delivery Status</label><select id="status"><option value="Pending Bills">Pending Bills</option><option value="Packing Completed">Packing Completed</option><option value="Ready in Rack">Ready in Rack</option><option value="Courier / Bus">Courier / Bus</option><option value="Delivered">Delivered</option></select></div><div><label>Delivered By</label><select id="deliveredby"></select></div></div><div class="grid"><div><label for="email">Customer Email (Optional)</label><input id="email" type="email" autocomplete="email"></div><div><label for="customerbirthdate">Date of Birth (Optional)</label><input id="customerbirthdate" type="date" autocomplete="bday"></div><div><label for="customerweddingdate">Wedding Date (Optional)</label><input id="customerweddingdate" type="date"></div></div><details id="customerphotopanel">
  <summary>Customer Photo (Optional)</summary>
  <div class="actions">
   <button type="button" class="secondary" onclick="$('customerphotofile').click()">Upload Photo</button>
@@ -306,8 +319,8 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
 <div class="diary-row" aria-hidden="true"><b>#</b><b>Size</b><b>Qty</b><b>Instructions</b></div>
 <div id="diaryrows"></div></details>
 <details id="attachmentsection" style="margin:12px 0;border:1px solid #cbd9eb;border-radius:10px;padding:12px"><summary style="cursor:pointer;font-weight:bold">🎙️ Voice Note / 🖼️ Design Image / 📊 Excel Attachments (Optional)</summary><p class="muted">Optional. Attachments are stored in this browser. Open an existing bill to view, download, replace or delete.</p><div class="actions"><button type="button" class="secondary" onclick="document.getElementById('excelupload').click()">+ Excel / CSV</button></div><input class="hidden" id="designupload" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple onchange="addAttachments(this,'image')"><input class="hidden" id="excelupload" type="file" accept=".xlsx,.xls,.csv" multiple onchange="addAttachments(this,'excel')"><div id="attachmentlist"></div><div id="attachmentpreview" style="overflow:auto;max-height:420px"></div></details><div class="grid"><div><label>Discount Amount ₹</label><input type="number" min="0" id="discount" value="0" oninput="calculate()"></div><div><label>Remarks</label><textarea id="remarks" rows="2"></textarea></div></div></div><div class="invoice-only"><h3 id="editorpaymenttitle">Payments Received Now</h3><div id="editorpayments"></div>
-<button type="button" class="secondary" onclick="addPaymentEntry('editorpayments')">+ Add Payment Method</button></div><section id="previousbalancepanel" class="previous-balance invoice-only" hidden><h3>Previous Bill Balance / பழைய பில் நிலுவை</h3><p class="muted">Pay old bills separately here. The amounts are not added to this invoice’s GST or sales value.</p><div id="previousbalancerows"></div><p id="previousbalancesummary" aria-live="polite"></p></section>
-<div id="rewardpanel" class="panel invoice-only"><h3>🌈 Custom Order Reward Coins</h3><p class="muted">₹100 = 1 Coin; 1 Coin = ₹1. Earn after full payment. Direct Sale has no coins or redemption.</p><div id="coininfo"></div><label>Redeem Coins (₹1 each)</label><input id="redeem" type="number" min="0" value="0" oninput="calculate()"></div><p id="billtotal" class="bill-totals"></p><button type="button" id="savebill" class="save-bill" onclick="saveBill()">Save Bill</button><div class="actions order-only"><button id="previewdraftbutton" class="secondary draft-share" onclick="previewDraft()">👁 Preview Bill</button><button class="secondary draft-share" onclick="whatsappDraft()">💬 WhatsApp</button><button class="secondary" onclick="newBill(currentType)">Clear</button></div></div></section>
+<button type="button" class="secondary" onclick="addPaymentEntry('editorpayments')">+ Add Payment Method</button></div><section id="previousbalancepanel" class="previous-balance invoice-only" hidden><h3>Previous Bill Balance / பழைய பில் நிலுவை</h3><p class="muted">Pay old bills separately here. The amounts are not added to this invoice’s GST or sales value.</p><div id="previousbalancerows"></div><div id="previousbalancesummary" class="totals" aria-live="polite"></div></section>
+<div id="rewardpanel" class="panel invoice-only"><h3>🌈 Custom Order Reward Coins</h3><p class="muted">₹100 = 1 Coin; 1 Coin = ₹1. Earn after full payment. Direct Sale has no coins or redemption.</p><div id="coininfo"></div><label>Redeem Coins (₹1 each)</label><input id="redeem" type="number" min="0" value="0" oninput="calculate()"></div><button type="button" id="savebill" class="save-bill" onclick="saveBill()">Save Bill</button><div class="actions order-only"><button id="previewdraftbutton" class="secondary draft-share" onclick="previewDraft()">👁 Preview Bill</button><button class="secondary draft-share" onclick="whatsappDraft()">💬 WhatsApp</button><button class="secondary" onclick="newBill(currentType)">Clear</button></div></div></section>
 <section id="quotations" class="page"><div class="panel">
 <h2>Quotations</h2>
 <button type="button" onclick="newBill('quotation')">+ New Quotation</button>
@@ -517,13 +530,36 @@ function setBillGst(items=[]){
  input.value=rate;
 }
 function addItem(item={}){let tr=document.createElement('tr');tr.dataset.gst=item.gst??0;tr.innerHTML='<td></td><td><input class="desc" placeholder="Item" value="'+esc(item.desc||'')+'"></td><td><input class="qty" type="number" min="0" value="'+(item.qty??1)+'"></td><td><input class="rate" type="number" min="0" value="'+(item.rate??0)+'"></td><td class="line-amount"></td><td><button class="danger" type="button">×</button></td>';tr.querySelector('button').onclick=()=>{tr.remove();renumberItemRows();calculate()};tr.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',calculate));$('itemrows').appendChild(tr);renumberItemRows();calculate()}
-function getItems(){return [...$('itemrows').children].map(tr=>({desc:tr.querySelector('.desc').value,qty:+tr.querySelector('.qty').value||0,rate:+tr.querySelector('.rate').value||0,gst:$('billgst').value==='mixed'?Number(tr.dataset.gst)||0:Number($('billgst').value)}))}function amounts(items){let subtotal=0,tax=0;items.forEach(i=>{let base=i.qty*i.rate;subtotal+=base;tax+=base-(base/(1+(Number(i.gst)||0)/100))});return {subtotal:subtotal-tax,tax,total:subtotal}}var currentDueCents=0;function calculate(){const items=getItems();
+function getItems(){return [...$('itemrows').children].map(tr=>({desc:tr.querySelector('.desc').value,qty:+tr.querySelector('.qty').value||0,rate:+tr.querySelector('.rate').value||0,gst:$('billgst').value==='mixed'?Number(tr.dataset.gst)||0:Number($('billgst').value)}))}function amounts(items){let subtotal=0,tax=0;items.forEach(i=>{let base=i.qty*i.rate;subtotal+=base;tax+=base-(base/(1+(Number(i.gst)||0)/100))});return {subtotal:subtotal-tax,tax,total:subtotal}}var currentDueCents=0,editorAmounts=null;
+function renderBillTotals(oldDue=0,oldPaid=0){
+ const a=editorAmounts;
+ if(!a)return;
+ const quote=currentType==='quotation';
+ const row=(label,cents,tone='')=>'<tr class="'+tone+'"><th scope="row" colspan="4">'+label+'</th><td>'+money(cents/100)+'</td><td></td></tr>';
+ let html='';
+ if(a.tax){
+  const cgst=Math.round(a.tax/2);
+  html+=row('Taxable Value',a.gross-a.tax)+row('CGST',cgst)+row('SGST',a.tax-cgst);
+ }
+ if(a.discount)html+=row('Discount',-a.discount);
+ if(a.coins)html+=row('Reward Redeemed',-a.coins);
+ html+=row('Total',a.total,quote?'grand':'subtotal');
+ if(!quote){
+  html+=row('Paid',a.paid)+row('Balance',currentDueCents,oldDue?'':'grand');
+  if(oldDue){
+   const remaining=Math.max(0,oldDue-oldPaid);
+   html+=row('Previous Balance Remaining',remaining)+row('Total Balance',currentDueCents+remaining,'grand');
+  }
+ }
+ $('billtotal').innerHTML=html;
+}
+function calculate(){const items=getItems();
  items.forEach((item,index)=>{
   $('itemrows').rows[index].querySelector('.line-amount').textContent=money(item.qty*item.rate);
  });
  const a=amounts(items);
  const existing=bills.find(b=>b.id===editId);
- const received=(existing?paid(existing):0)+paymentEntryTotal('editorpayments');let redemption=validRedeem(a.total);a.total=Math.max(0,a.total-redemption-(Math.max(0,+$('discount').value||0)));if(currentType==='order')$('coininfo').textContent='Available: '+availableCoins($('mobile').value,editId)+' Coins | Earn after full payment: '+Math.floor(a.total/100);$('billtotal').textContent='Taxable Value '+money(a.subtotal)+' | Included GST '+money(a.tax)+' | Total '+money(a.total)+(currentType==='quotation'?'':' | Balance '+money(Math.max(0,a.total-received)));currentDueCents=Math.max(0,Math.round(a.total*100)-Math.round(received*100));renderPreviousBalances()}
+ const received=(existing?paid(existing):0)+paymentEntryTotal('editorpayments');let redemption=validRedeem(a.total);a.total=Math.max(0,a.total-redemption-(Math.max(0,+$('discount').value||0)));if(currentType==='order')$('coininfo').textContent='Available: '+availableCoins($('mobile').value,editId)+' Coins | Earn after full payment: '+Math.floor(a.total/100);editorAmounts={tax:Math.round(a.tax*100),gross:Math.round((a.subtotal+a.tax)*100),discount:Math.round(Math.max(0,+$('discount').value||0)*100),coins:Math.round(redemption*100),total:Math.round(a.total*100),paid:Math.round(received*100)};currentDueCents=Math.max(0,Math.round(a.total*100)-Math.round(received*100));renderPreviousBalances()}
 const OPTIONAL_CUSTOMER_FIELDS=['email','customerbirthdate','customerweddingdate'];
 function readOptionalCustomerDetails(){
  return Object.fromEntries(OPTIONAL_CUSTOMER_FIELDS.map(id=>[id,$(id).value.trim()]));
@@ -907,7 +943,7 @@ function renderPreviousBalances(){
  const panel=$('previousbalancepanel'),rows=$('previousbalancerows'),phone=phoneDigits($('mobile').value);
  const eligible=canAllocatePreviousBalance();
  const open=eligible?previousOpenBills(phone,editId):[];
- if(!open.length){resetPreviousBalance();return}
+ if(!open.length){resetPreviousBalance();renderBillTotals();return}
  const key=JSON.stringify(open.map(b=>[b.id,b.no,b.date,Math.round(balance(b)*100)]));
  if(rows.dataset.phone!==phone||rows.dataset.key!==key){
   const prior=new Map(rows.dataset.phone===phone?[...rows.querySelectorAll('.previous-balance-row')].map(row=>[row.dataset.id,{amount:row.querySelector('input').value,mode:row.querySelector('select').value}]):[]);
@@ -926,7 +962,9 @@ function updatePreviousBalanceSummary(){
  const rows=$('previousbalancerows');let due=0,receiving=0;
  for(const row of rows.children){const input=row.querySelector('input');due+=Math.round(Number(input.max)*100);receiving+=Math.round((Number(input.value)||0)*100)}
  const remaining=Math.max(0,due-receiving);
- $('previousbalancesummary').innerHTML='Previous due '+money(due/100)+' &middot; Paying now '+money(receiving/100)+' &middot; Old balance '+money(remaining/100)+'<br>Current bill balance '+money(currentDueCents/100)+'<br><strong style="font-size:1.2em;color:#075985">Total balance (old + current) '+money((remaining+currentDueCents)/100)+'</strong><br>Receiving now (new + old) '+money(paymentEntryTotal('editorpayments')+receiving/100);
+ renderBillTotals(due,receiving);
+ const line=(label,cents)=>'<div><span>'+label+'</span><span>'+money(cents/100)+'</span></div>';
+ $('previousbalancesummary').innerHTML=line('Previous due',due)+line('Paying old bills',receiving)+line('Previous balance remaining',remaining)+line('Receiving now (new + old)',Math.round(paymentEntryTotal('editorpayments')*100)+receiving)+line('Total balance',remaining+currentDueCents);
 }
 function previousBalancePlan(bill){
  if(isQuotation(bill)||!canAllocatePreviousBalance())return {note:null,changes:[]};
