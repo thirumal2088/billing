@@ -300,7 +300,7 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
 .chart-foot{font-size:12px;color:#48627d;display:flex;gap:5px 14px;align-items:center;flex-wrap:wrap}
 .chart-foot button{padding:0;color:#125da6;background:none;text-decoration:underline;margin:0;font-size:12px}
 @media(max-width:800px){.chart-grid{grid-template-columns:1fr;gap:4px}.chart-data{min-height:78px}.ring{width:74px;height:74px}.ring b{width:52px;height:52px;font-size:12px}.chart-data dl div{padding:3px 0}.chart-key,.plot .month-bar{font-size:10px}#dashboard .dash-panel{padding:10px}.dash-heading h2{font-size:18px}.chart-foot{font-size:11px}.chart-top{font-size:13px}.dash-heading button{font-size:12px;padding:7px 9px}}
-</style></head><body><div id="loginscreen" class="loginscreen"><form class="panel loginpanel" id="loginform" onsubmit="event.preventDefault();submitLogin()"><h1>🌈 RAINBOW SPORTS</h1><p class="muted">JUSTHUE® • Billing & Order Management</p><h2 id="logintitle">Staff Login</h2><div id="setupfields" class="hidden"><p class="muted">First-time setup: create the owner (admin) login. You need the setup key saved in the Netlify project settings.</p><label>Setup Key</label><input id="setupkey" type="password" autocomplete="off"><label>Your Name</label><input id="setupname" maxlength="80"></div><label>Mobile Number</label><input id="loginmobile" name="username" inputmode="tel" autocomplete="username" maxlength="14" required><label>Password</label><input id="loginpassword" name="password" type="password" autocomplete="current-password" required><p id="loginerror" class="loginerror" role="alert"></p><button id="loginbutton" type="submit">Sign in</button></form></div><header><h1>🌈 RAINBOW SPORTS — BOMMIDI</h1><small>JUSTHUE® • Billing & Order Management</small><div id="userbar" class="hidden"><span id="syncstate" class="syncpill">● Connecting…</span><span id="username"></span><button type="button" class="secondary" onclick="signOut()">Sign out</button></div></header><main><div class="tabs"><button onclick="show('dashboard')" id="tabdashboard">Dashboard</button><button onclick="show('quotations')" id="tabquotations">Quotation</button><button onclick="newBill('order')" id="taborder">Order</button><button onclick="show('shopsales')" id="tabshopsales">Shop Sale</button><button onclick="show('history')" id="tabhistory">All Bills</button><button id="tabrack" onclick="show('rack')">Rack</button><button onclick="show('production')" id="tabproduction">உற்பத்தி</button><button onclick="show('credit')" id="tabcredit">Credit List</button><button onclick="show('reports')" id="tabreports">Monthly Exports</button><button onclick="show('settings')" id="tabsettings">Settings / Backup</button></div>
+</style></head><body><div id="loginscreen" class="loginscreen"><form class="panel loginpanel" id="loginform" onsubmit="event.preventDefault();submitLogin()"><h1>?? RAINBOW SPORTS</h1><p class="muted">JUSTHUEr  Billing & Order Management</p><h2 id="logintitle">Staff Login</h2><div id="setupfields" class="hidden"><p class="muted">First-time setup: create the owner (admin) login. You need the setup key saved in the Netlify project settings.</p><label>Setup Key</label><input id="setupkey" type="password" autocomplete="off"><label>Your Name</label><input id="setupname" maxlength="80"></div><label>Mobile Number</label><input id="loginmobile" name="username" inputmode="tel" autocomplete="username" maxlength="14" required><label>Password</label><input id="loginpassword" name="password" type="password" autocomplete="current-password" required><p id="loginerror" class="loginerror" role="alert"></p><button id="loginbutton" type="submit">Sign in</button></form></div><header><h1>?? RAINBOW SPORTS - BOMMIDI</h1><small>JUSTHUEr  Billing & Order Management</small><div id="userbar" class="hidden"><span id="syncstate" class="syncpill">? Connecting.</span><span id="username"></span><button type="button" class="secondary" onclick="signOut()">Sign out</button></div></header><main><div class="tabs"><button onclick="show('dashboard')" id="tabdashboard">Dashboard</button><button onclick="show('quotations')" id="tabquotations">Quotation</button><button onclick="newBill('order')" id="taborder">Order</button><button onclick="show('shopsales')" id="tabshopsales">Shop Sale</button><button onclick="show('history')" id="tabhistory">All Bills</button><button id="tabrack" onclick="show('rack')">Rack</button><button onclick="show('production')" id="tabproduction">????????</button><button onclick="show('credit')" id="tabcredit">Credit List</button><button onclick="show('reports')" id="tabreports">Monthly Exports</button><button onclick="show('settings')" id="tabsettings">Settings / Backup</button></div>
 <section id="dashboard" class="page"><div class="panel dash-panel"><div class="dash-heading"><h2>Dashboard</h2><div class="actions"><button onclick="show('rack')">Rack</button><button class="secondary" onclick="show('history')">All Bills</button></div></div><div class="hidden" id="stats"></div></div>
 <div class="panel"><h3>Cutting Pending <span id="pendingcount" class="pill status-pill status-yellow"></span></h3><input id="dashsearch" oninput="renderDashboard()" placeholder="Search cutting orders" autocomplete="off"><div id="pendingrows"></div></div></section>
 <section id="rack" class="page"><div class="panel"><h2>Rack</h2>
@@ -319,7 +319,7 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
   </div>
   <p id="billingstafffeedback" role="status"></p>
  </form>
-</details></div><div><label for="customer" id="customerlabel">2. Customer Name</label><input id="customer" placeholder="Type name to search customers" autocomplete="off"><div id="customerMatches" class="customer-matches order-only" hidden></div></div><div><label for="mobile" id="mobilelabel">Mobile Number (optional)</label><input id="mobile" type="tel" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="Enter customer phone number"><small id="phonehint" class="muted order-only" aria-live="polite">Enter existing mobile number to fill customer name automatically.</small></div></div><div class="order-only"><label for="village">ஊர் / Village</label><input id="village" autocomplete="address-level2"></div><div id="ordertypepanel" class="grid order-only" style="margin-top:10px"><div><label>Order Type *</label><select id="ordertype" onchange="toggleTeamName()"><option value="team">Team Order</option><option value="single">Single Order</option></select></div><div id="teamnamebox"><label>Team Name (Optional)</label><input id="teamname" placeholder="Cricket Club / School / Team"></div></div><div id="deliveryfield" class="order-only"><label for="deliverydate">Expected Delivery Date (Optional)</label><input type="date" id="deliverydate"></div><details id="teamcontactpanel" class="order-only">
+</details></div><div><label for="customer" id="customerlabel">2. Customer Name</label><input id="customer" placeholder="Type name to search customers" autocomplete="off"><div id="customerMatches" class="customer-matches order-only" hidden></div></div><div><label for="mobile" id="mobilelabel">Mobile Number (optional)</label><input id="mobile" type="tel" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="Enter customer phone number"><small id="phonehint" class="muted order-only" aria-live="polite">Enter existing mobile number to fill customer name automatically.</small></div></div><div class="order-only"><label for="village">??? / Village</label><input id="village" autocomplete="address-level2"></div><div id="ordertypepanel" class="grid order-only" style="margin-top:10px"><div><label>Order Type *</label><select id="ordertype" onchange="toggleTeamName()"><option value="team">Team Order</option><option value="single">Single Order</option></select></div><div id="teamnamebox"><label>Team Name (Optional)</label><input id="teamname" placeholder="Cricket Club / School / Team"></div></div><div id="deliveryfield" class="order-only"><label for="deliverydate">Expected Delivery Date (Optional)</label><input type="date" id="deliverydate"></div><details id="teamcontactpanel" class="order-only">
 <summary id="teamcontactsummary">Team Contact &amp; Address</summary>
 <div class="grid">
 <div><label for="teamphone2">Second Mobile Number (optional)</label><input id="teamphone2" type="tel" inputmode="numeric" maxlength="15" autocomplete="off"></div>
@@ -328,13 +328,13 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
 <div><label for="teamgstin">Customer GSTIN (optional)</label><input id="teamgstin" maxlength="15" autocapitalize="characters"></div>
 <div><label for="teamlandmark">Landmark</label><input id="teamlandmark" maxlength="120"></div>
 <div><label for="teamstreet">Door No. / Street</label><input id="teamstreet" maxlength="160"></div>
-<div><label for="teamtown">Town / ஊர்</label><input id="teamtown" maxlength="80"></div>
+<div><label for="teamtown">Town / ???</label><input id="teamtown" maxlength="80"></div>
 <div><label for="teamdistrict">District</label><input id="teamdistrict" maxlength="80"></div>
 <div><label for="teamstate">State</label><input id="teamstate" maxlength="80"></div>
 <div><label for="teampin">PIN Code (optional)</label><input id="teampin" inputmode="numeric" maxlength="6" oninput="lookupPostalPin(this, 'teamdistrict', 'teamstate')"><small id="teampinstatus" role="status"></small></div>
 </div>
 <button type="button" class="secondary" onclick="useTeamAddressForCourier()">Use Billing Address for Courier</button>
-</details><div class="order-gst order-only"><label for="billgst">GST (Inclusive)</label><select id="billgst" onchange="calculate()"><option value="0">Non-GST</option><option value="5" selected>5%</option><option value="12">12%</option><option value="18">18%</option></select></div><div class="actions order-only"><button class="secondary" onclick="viewCustomerBills()">Previous Bills</button></div><div id="customerhistory" class="muted order-only"></div><div id="previousbalancehint" class="previous-balance" hidden><strong id="previousbalancehinttext"></strong> <button type="button" class="secondary" onclick="$('previousbalancepanel').scrollIntoView({behavior:'smooth',block:'center'})">Pay Previous Bills ↓</button></div><h3>Items</h3><div class="scroll"><table class="bill-items"><thead><tr><th scope="col">S.No</th><th>Description</th><th>Qty</th><th>Rate ₹</th><th>Total ₹</th><th aria-label="Remove item"></th></tr></thead><tbody id="itemrows"></tbody><tfoot id="billtotal" aria-live="polite"></tfoot></table></div><div class="actions"><button class="secondary" onclick="addItem()">+ Add Item</button></div><input type="hidden" id="billdate"><div><details id="extraoptions"><summary style="cursor:pointer;font-weight:bold;padding:10px 0">Optional Details (Customer / Courier / Status)</summary><div class="grid order-only invoice-only"><div><label>Order / Delivery Status</label><select id="status"><option value="Pending Bills">Pending Bills</option><option value="Packing Completed">Packing Completed</option><option value="Ready in Rack">Ready in Rack</option><option value="Courier / Bus">Courier / Bus</option><option value="Delivered">Delivered</option></select></div><div><label>Delivered By</label><select id="deliveredby"></select></div></div><div class="grid"><div><label for="email">Customer Email (Optional)</label><input id="email" type="email" autocomplete="email"></div><div><label for="customerbirthdate">Date of Birth (Optional)</label><input id="customerbirthdate" type="date" autocomplete="bday"></div><div><label for="customerweddingdate">Wedding Date (Optional)</label><input id="customerweddingdate" type="date"></div></div><details id="customerphotopanel">
+</details><div class="order-gst order-only"><label for="billgst">GST (Inclusive)</label><select id="billgst" onchange="calculate()"><option value="0">Non-GST</option><option value="5" selected>5%</option><option value="12">12%</option><option value="18">18%</option></select></div><div class="actions order-only"><button class="secondary" onclick="viewCustomerBills()">Previous Bills</button></div><div id="customerhistory" class="muted order-only"></div><div id="previousbalancehint" class="previous-balance" hidden><strong id="previousbalancehinttext"></strong> <button type="button" class="secondary" onclick="$('previousbalancepanel').scrollIntoView({behavior:'smooth',block:'center'})">Pay Previous Bills </button></div><h3>Items</h3><div class="scroll"><table class="bill-items"><thead><tr><th scope="col">S.No</th><th>Description</th><th>Qty</th><th>Rate ?</th><th>Total ?</th><th aria-label="Remove item"></th></tr></thead><tbody id="itemrows"></tbody><tfoot id="billtotal" aria-live="polite"></tfoot></table></div><div class="actions"><button class="secondary" onclick="addItem()">+ Add Item</button></div><input type="hidden" id="billdate"><div><details id="extraoptions"><summary style="cursor:pointer;font-weight:bold;padding:10px 0">Optional Details (Customer / Courier / Status)</summary><div class="grid order-only invoice-only"><div><label>Order / Delivery Status</label><select id="status"><option value="Pending Bills">Pending Bills</option><option value="Packing Completed">Packing Completed</option><option value="Ready in Rack">Ready in Rack</option><option value="Courier / Bus">Courier / Bus</option><option value="Delivered">Delivered</option></select></div><div><label>Delivered By</label><select id="deliveredby"></select></div></div><div class="grid"><div><label for="email">Customer Email (Optional)</label><input id="email" type="email" autocomplete="email"></div><div><label for="customerbirthdate">Date of Birth (Optional)</label><input id="customerbirthdate" type="date" autocomplete="bday"></div><div><label for="customerweddingdate">Wedding Date (Optional)</label><input id="customerweddingdate" type="date"></div></div><details id="customerphotopanel">
  <summary>Customer Photo (Optional)</summary>
  <div class="actions">
   <button type="button" class="secondary" onclick="$('customerphotofile').click()">Upload Photo</button>
@@ -345,20 +345,20 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
  <input id="customerphotocamera" type="file" accept="image/*" capture="environment" onchange="chooseCustomerPhoto(this)" hidden>
  <img id="customerphotopreview" alt="Customer photo preview" style="width:144px;height:144px;object-fit:contain" hidden>
  <p id="customerphotostatus" role="status"></p>
-</details><div><label for="courierservice">Courier / Transport (optional)</label><select id="courierservice" onchange="toggleOtherCourierService()"><option value="">Select courier / transport</option><option value="ST Courier">ST Courier</option><option value="Professional Courier">Professional Courier</option><option value="MSS Transport">MSS Transport</option><option value="other">Other Transport</option></select></div><div id="othercourierservicefield" hidden><label for="othercourierservice">Courier / Transport Name</label><input id="othercourierservice" maxlength="80" autocomplete="organization"></div><label style="display:block;margin:12px 0"><input type="checkbox" id="couriertoggle" onchange="document.getElementById('courierfields').style.display=this.checked?'block':'none'"> Courier / Parcel — Add Receiver Details</label><div id="courierfields" style="display:none"><div class="grid"><div><label>Receiver Name</label><input id="receiver" placeholder="Receiver name"></div><div><label>Receiver Phone</label><input id="receiverphone" placeholder="Receiver phone"></div><div><label for="receiverphone2">Second Receiver Phone</label><input id="receiverphone2" type="tel" maxlength="15"></div><div><label>Door / Street / Area</label><input id="address" placeholder="Address"></div><div><label>Village / City</label><input id="city"></div><div><label>District</label><input id="district"></div><div><label>State</label><input id="state" value="Tamil Nadu"></div><div><label>PIN Code</label><input id="pincode" maxlength="6" inputmode="numeric" oninput="lookupPostalPin(this, 'district', 'state')"><small id="pincodestatus" role="status"></small></div><div><label>Landmark</label><input id="landmark"></div></div></div></details></div><div class="order-only"><div class="voice-controls">
+</details><div><label for="courierservice">Courier / Transport (optional)</label><select id="courierservice" onchange="toggleOtherCourierService()"><option value="">Select courier / transport</option><option value="ST Courier">ST Courier</option><option value="Professional Courier">Professional Courier</option><option value="MSS Transport">MSS Transport</option><option value="other">Other Transport</option></select></div><div id="othercourierservicefield" hidden><label for="othercourierservice">Courier / Transport Name</label><input id="othercourierservice" maxlength="80" autocomplete="organization"></div><label style="display:block;margin:12px 0"><input type="checkbox" id="couriertoggle" onchange="document.getElementById('courierfields').style.display=this.checked?'block':'none'"> Courier / Parcel - Add Receiver Details</label><div id="courierfields" style="display:none"><div class="grid"><div><label>Receiver Name</label><input id="receiver" placeholder="Receiver name"></div><div><label>Receiver Phone</label><input id="receiverphone" placeholder="Receiver phone"></div><div><label for="receiverphone2">Second Receiver Phone</label><input id="receiverphone2" type="tel" maxlength="15"></div><div><label>Door / Street / Area</label><input id="address" placeholder="Address"></div><div><label>Village / City</label><input id="city"></div><div><label>District</label><input id="district"></div><div><label>State</label><input id="state" value="Tamil Nadu"></div><div><label>PIN Code</label><input id="pincode" maxlength="6" inputmode="numeric" oninput="lookupPostalPin(this, 'district', 'state')"><small id="pincodestatus" role="status"></small></div><div><label>Landmark</label><input id="landmark"></div></div></div></details></div><div class="order-only"><div class="voice-controls">
 <button type="button" id="recordbtn" class="voice-note-button" onclick="toggleVoiceRecording()">
- <span id="recordlabel">🎙 Voice Note</span>
+ <span id="recordlabel">?? Voice Note</span>
  <span id="recordtimer" aria-hidden="true" hidden>00:00</span>
- <span id="recordstop" hidden>■ Stop</span>
+ <span id="recordstop" hidden>� Stop</span>
 </button>
 <button type="button" class="secondary" onclick="$('designupload').click()">Upload Image</button>
 </div><p id="recordstatus" class="muted" role="status"></p>
-<details id="pocketdiary"><summary>Pocket Diary — Size & Instructions</summary>
+<details id="pocketdiary"><summary>Pocket Diary - Size & Instructions</summary>
 <div class="diary-row" aria-hidden="true"><b>#</b><b>Size</b><b>Qty</b><b>Instructions</b></div>
 <div id="diaryrows"></div></details>
-<details id="attachmentsection" style="margin:12px 0;border:1px solid #cbd9eb;border-radius:10px;padding:12px"><summary style="cursor:pointer;font-weight:bold">🎙️ Voice Note / 🖼️ Design Image / 📊 Excel Attachments (Optional)</summary><p class="muted">Optional. Attachments are stored in this browser. Open an existing bill to view, download, replace or delete.</p><div class="actions"><button type="button" class="secondary" onclick="document.getElementById('excelupload').click()">+ Excel / CSV</button></div><input class="hidden" id="designupload" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple onchange="addAttachments(this,'image')"><input class="hidden" id="excelupload" type="file" accept=".xlsx,.xls,.csv" multiple onchange="addAttachments(this,'excel')"><div id="attachmentlist"></div><div id="attachmentpreview" style="overflow:auto;max-height:420px"></div></details><div class="grid"><div><label>Discount Amount ₹</label><input type="number" min="0" id="discount" value="0" oninput="calculate()"></div><div><label>Remarks</label><textarea id="remarks" rows="2"></textarea></div></div></div><div class="invoice-only"><h3 id="editorpaymenttitle">Payments Received Now</h3><div id="editorpayments"></div>
-<button type="button" class="secondary" onclick="addPaymentEntry('editorpayments')">+ Add Payment Method</button></div><button type="button" id="savebill" class="save-bill" onclick="saveBill()">Save Bill</button><section id="previousbalancepanel" class="previous-balance invoice-only" hidden><h3>Previous Bill Balance / பழைய பில் நிலுவை</h3><p class="muted">Pay old bills separately here. The amounts are not added to this invoice’s GST or sales value.</p><div id="previousbalancerows"></div><div id="previousbalancesummary" class="totals" aria-live="polite"></div></section>
-<div id="rewardpanel" class="panel invoice-only"><h3>🌈 Custom Order Reward Coins</h3><p class="muted">₹100 = 1 Coin; 1 Coin = ₹1. Earn after full payment. Direct Sale has no coins or redemption.</p><div id="coininfo"></div><label>Redeem Coins (₹1 each)</label><input id="redeem" type="number" min="0" value="0" oninput="calculate()"></div><div class="actions order-only"><button id="previewdraftbutton" class="secondary draft-share" onclick="previewDraft()">👁 Preview Bill</button><button class="secondary draft-share" onclick="whatsappDraft()">💬 WhatsApp</button><button class="secondary" onclick="newBill(currentType)">Clear</button></div></div></section>
+<details id="attachmentsection" style="margin:12px 0;border:1px solid #cbd9eb;border-radius:10px;padding:12px"><summary style="cursor:pointer;font-weight:bold">??? Voice Note / ??? Design Image / ?? Excel Attachments (Optional)</summary><p class="muted">Optional. Attachments are stored in this browser. Open an existing bill to view, download, replace or delete.</p><div class="actions"><button type="button" class="secondary" onclick="document.getElementById('excelupload').click()">+ Excel / CSV</button></div><input class="hidden" id="designupload" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple onchange="addAttachments(this,'image')"><input class="hidden" id="excelupload" type="file" accept=".xlsx,.xls,.csv" multiple onchange="addAttachments(this,'excel')"><div id="attachmentlist"></div><div id="attachmentpreview" style="overflow:auto;max-height:420px"></div></details><div class="grid"><div><label>Discount Amount ?</label><input type="number" min="0" id="discount" value="0" oninput="calculate()"></div><div><label>Remarks</label><textarea id="remarks" rows="2"></textarea></div></div></div><div class="invoice-only"><h3 id="editorpaymenttitle">Payments Received Now</h3><div id="editorpayments"></div>
+<button type="button" class="secondary" onclick="addPaymentEntry('editorpayments')">+ Add Payment Method</button></div><button type="button" id="savebill" class="save-bill" onclick="saveBill()">Save Bill</button><section id="previousbalancepanel" class="previous-balance invoice-only" hidden><h3>Previous Bill Balance / ???? ???? ??????</h3><p class="muted">Pay old bills separately here. The amounts are not added to this invoice's GST or sales value.</p><div id="previousbalancerows"></div><div id="previousbalancesummary" class="totals" aria-live="polite"></div></section>
+<div id="rewardpanel" class="panel invoice-only"><h3>?? Custom Order Reward Coins</h3><p class="muted">?100 = 1 Coin; 1 Coin = ?1. Earn after full payment. Direct Sale has no coins or redemption.</p><div id="coininfo"></div><label>Redeem Coins (?1 each)</label><input id="redeem" type="number" min="0" value="0" oninput="calculate()"></div><div class="actions order-only"><button id="previewdraftbutton" class="secondary draft-share" onclick="previewDraft()">?? Preview Bill</button><button class="secondary draft-share" onclick="whatsappDraft()">?? WhatsApp</button><button class="secondary" onclick="newBill(currentType)">Clear</button></div></div></section>
 <section id="quotations" class="page"><div class="panel">
 <h2>Quotations</h2>
 <button type="button" onclick="newBill('quotation')">+ New Quotation</button>
@@ -374,13 +374,13 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
 <div id="shopsalesrows"></div>
 </div></section>
 <section id="history" class="page"><div class="panel"><h2>All Order Bills</h2><div class="grid"><div><label>Customer Order Category</label><select id="filterordercategory" onchange="renderHistory()"><option value="all">All Orders</option><option value="team">Team Orders</option><option value="single">Single Orders</option></select></div><div><label>Order Status</label><select id="filterstatus" onchange="renderHistory()"><option value="all">All Statuses</option><option>Pending Bills</option><option>Packing Completed</option><option>Ready in Rack</option><option>Courier / Bus</option><option>Delivered</option></select></div><div><label>Search</label><input id="filtersearch" oninput="renderHistory()" placeholder="Bill no / customer / mobile"></div></div><div id="historyrows" class="scroll"></div></div></section>
-<section id="production" class="page"><div class="panel"><h2>உற்பத்தி</h2><label for="productionsearch">Search — Bill No / Customer / Phone / Rack</label><input id="productionsearch" type="search" autocomplete="off" placeholder="Search current order location" oninput="renderProduction()"><div id="productionqueues"></div><div id="stageeditor" hidden></div></div></section><section id="credit" class="page"><div class="panel"><h2>Credit List — Orders & Shop Sales</h2><div id="creditrows" class="scroll"></div></div></section>
+<section id="production" class="page"><div class="panel"><h2>????????</h2><label for="productionsearch">Search - Bill No / Customer / Phone / Rack</label><input id="productionsearch" type="search" autocomplete="off" placeholder="Search current order location" oninput="renderProduction()"><div id="productionqueues"></div><div id="stageeditor" hidden></div></div></section><section id="credit" class="page"><div class="panel"><h2>Credit List - Orders & Shop Sales</h2><div id="creditrows" class="scroll"></div></div></section>
 <section id="reports" class="page"><div class="panel">
  <h2>Customer Purchase History</h2>
  <label for="purchasehistorysearch">Search by customer name or mobile number</label>
  <input id="purchasehistorysearch" type="search" oninput="renderCustomerPurchaseHistory()">
  <div id="customerpurchasehistory"></div>
-</div><div class="panel"><h2>Customer Details</h2><button type="button" onclick="exportAllCustomerDetails()">Download Customer Details Excel</button></div><div class="panel"><h2>Monthly GST / Normal Bill Export</h2><div class="grid"><div><label>Month</label><input id="exportmonth" type="month"></div><div><label>Category</label><select id="exportcategory"><option value="gst">GST Bills</option><option value="normal">Normal Bills (No GST)</option><option value="all">All Bills</option></select></div><div><label>Order Category</label><select id="exportordercategory"><option value="all">All Order Types</option><option value="team">Team Orders</option><option value="single">Single Orders</option><option value="shop">Shop Sale</option></select></div><div><label>Billing Type</label><select id="exporttype"><option value="all">Both</option><option value="order">Custom Orders</option><option value="direct">Shop Sales</option></select></div></div><button onclick="exportMonthly()">Export Excel-compatible CSV</button><p class="muted">CSV opens in Excel. For PDF, use browser Print → Save as PDF from the invoice.</p></div></section><section id="settings" class="page"><div class="panel"><h2>Shop / Sender Details</h2><div class="grid"><div><label>Shop Name</label><input id="shopname" value="RAINBOW SPORTS"></div><div><label>Shop Phone</label><input id="shopphone" value="9943295343"></div><div><label>Full Address</label><textarea id="shopaddress">Bommidi, Pappireddipatti Taluk, Dharmapuri District, Tamil Nadu</textarea></div><div><label>Shop PIN Code</label><input id="shoppin" value="635301" inputmode="numeric" maxlength="6"></div><div><label>GSTIN (verify)</label><input id="shopgst" value="33ALFPT8682N1Z9" maxlength="15"></div></div><button onclick="saveShop()">Save Shop Details</button><h3>Billing Staff Names</h3><p id="billingstafflist"></p><h2>Payment QR Settings</h2><p>UPI ID (locked in this version): <b>BHARATPE2C0Y0N0U1U34312@unitype</b></p><p class="muted">Fixed QR is the original BharatPe QR image. Amount QR uses a UPI payment URI and should be tested with a small payment before use. QR scanning does not automatically confirm payment.</p><div class="qrrow"><div class="qrbox"><img id="fixedqr" src="assets/bharatpe-fixed-qr.png" alt="Original BharatPe QR"><div>Fixed QR</div></div><div><label>Custom Amount ₹</label><input id="qramount" type="number" min="0" value="1" oninput="makeQR()"><div id="dynamicqr"></div><div>Amount QR</div></div></div><hr><h3>Backup / Import</h3><div class="actions"><button onclick="backup()">Download JSON Backup</button><button class="secondary" onclick="document.getElementById('restorefile').click()">Import JSON Backup (safe)</button><button class="secondary" onclick="importBrowserBills()">Import bills saved in this browser</button><input type="file" id="restorefile" accept=".json,application/json" class="hidden" onchange="restoreBackup(event)"></div><p class="muted">All PCs and mobile phones now share one secure online database. Import never replaces or deletes anything: bills already in the shared database are skipped, and you see a summary before anything is added. Old bills saved inside this browser are left untouched.</p><div id="importpanel" class="importbox hidden" aria-live="polite"></div></div><div class="panel"><h2>My Account</h2><p id="accountinfo" class="muted"></p><div class="grid"><div><label>Current Password</label><input id="pwcurrent" type="password" autocomplete="current-password"></div><div><label>New Password (min 8 characters)</label><input id="pwnext" type="password" autocomplete="new-password"></div></div><div class="actions"><button onclick="changePassword()">Change Password</button><button class="secondary" onclick="signOut()">Sign out</button></div></div><div class="panel hidden" id="whatsappapipanel"><h2>WhatsApp Cloud API</h2><p>Configure WABBS_API_TOKEN and WA_PUBLIC_ORIGIN in Netlify. Open a saved invoice preview to send a Tamil PDF link or English summary.</p><label>Test mobile number<input type="tel" id="testmobile" maxlength="10" placeholder="10 digits"></label><button type="button" onclick="sendSampleInvoice(this)">Send Tamil test invoice</button><p id="sampleStatus" role="status">Sample only. No sale or payment will be recorded.</p></div><div class="panel hidden" id="staffpanel"><h2>Staff Logins (Admin)</h2><p class="muted">Each staff member signs in with their own mobile number and password. Disabled staff are signed out immediately.</p><div id="stafflist"></div><h3>Add Staff Login</h3><div class="grid"><div><label>Name</label><input id="newstaffname" maxlength="80"></div><div><label>Mobile Number</label><input id="newstaffmobile" inputmode="tel" maxlength="14"></div><div><label>Password (min 8 characters)</label><input id="newstaffpassword" type="password" autocomplete="new-password"></div><div><label>Role</label><select id="newstaffrole"><option value="staff">Staff</option><option value="admin">Admin</option></select></div></div><button onclick="addStaff()">Add Staff Login</button></div></section>
+</div><div class="panel"><h2>Customer Details</h2><button type="button" onclick="exportAllCustomerDetails()">Download Customer Details Excel</button></div><div class="panel"><h2>Monthly GST / Normal Bill Export</h2><div class="grid"><div><label>Month</label><input id="exportmonth" type="month"></div><div><label>Category</label><select id="exportcategory"><option value="gst">GST Bills</option><option value="normal">Normal Bills (No GST)</option><option value="all">All Bills</option></select></div><div><label>Order Category</label><select id="exportordercategory"><option value="all">All Order Types</option><option value="team">Team Orders</option><option value="single">Single Orders</option><option value="shop">Shop Sale</option></select></div><div><label>Billing Type</label><select id="exporttype"><option value="all">Both</option><option value="order">Custom Orders</option><option value="direct">Shop Sales</option></select></div></div><button onclick="exportMonthly()">Export Excel-compatible CSV</button><p class="muted">CSV opens in Excel. For PDF, use browser Print  Save as PDF from the invoice.</p></div></section><section id="settings" class="page"><div class="panel"><h2>Shop / Sender Details</h2><div class="grid"><div><label>Shop Name</label><input id="shopname" value="RAINBOW SPORTS"></div><div><label>Shop Phone</label><input id="shopphone" value="9943295343"></div><div><label>Full Address</label><textarea id="shopaddress">Bommidi, Pappireddipatti Taluk, Dharmapuri District, Tamil Nadu</textarea></div><div><label>Shop PIN Code</label><input id="shoppin" value="635301" inputmode="numeric" maxlength="6"></div><div><label>GSTIN (verify)</label><input id="shopgst" value="33ALFPT8682N1Z9" maxlength="15"></div></div><button onclick="saveShop()">Save Shop Details</button><h3>Billing Staff Names</h3><p id="billingstafflist"></p><h2>Payment QR Settings</h2><p>UPI ID (locked in this version): <b>BHARATPE2C0Y0N0U1U34312@unitype</b></p><p class="muted">Fixed QR is the original BharatPe QR image. Amount QR uses a UPI payment URI and should be tested with a small payment before use. QR scanning does not automatically confirm payment.</p><div class="qrrow"><div class="qrbox"><img id="fixedqr" src="assets/bharatpe-fixed-qr.png" alt="Original BharatPe QR"><div>Fixed QR</div></div><div><label>Custom Amount ?</label><input id="qramount" type="number" min="0" value="1" oninput="makeQR()"><div id="dynamicqr"></div><div>Amount QR</div></div></div><hr><h3>Backup / Import</h3><div class="actions"><button onclick="backup()">Download JSON Backup</button><button class="secondary" onclick="document.getElementById('restorefile').click()">Import JSON Backup (safe)</button><button class="secondary" onclick="importBrowserBills()">Import bills saved in this browser</button><input type="file" id="restorefile" accept=".json,application/json" class="hidden" onchange="restoreBackup(event)"></div><p class="muted">All PCs and mobile phones now share one secure online database. Import never replaces or deletes anything: bills already in the shared database are skipped, and you see a summary before anything is added. Old bills saved inside this browser are left untouched.</p><div id="importpanel" class="importbox hidden" aria-live="polite"></div></div><div class="panel"><h2>My Account</h2><p id="accountinfo" class="muted"></p><div class="grid"><div><label>Current Password</label><input id="pwcurrent" type="password" autocomplete="current-password"></div><div><label>New Password (min 8 characters)</label><input id="pwnext" type="password" autocomplete="new-password"></div></div><div class="actions"><button onclick="changePassword()">Change Password</button><button class="secondary" onclick="signOut()">Sign out</button></div></div><div class="panel hidden" id="whatsappapipanel"><h2>WhatsApp Cloud API</h2><p>Configure WABBS_API_TOKEN and WA_PUBLIC_ORIGIN in Netlify. Open a saved invoice preview to send a Tamil PDF link or English summary.</p><label>Test mobile number<input type="tel" id="testmobile" maxlength="10" placeholder="10 digits"></label><button type="button" onclick="sendSampleInvoice(this)">Send Tamil test invoice</button><p id="sampleStatus" role="status">Sample only. No sale or payment will be recorded.</p></div><div class="panel hidden" id="staffpanel"><h2>Staff Logins (Admin)</h2><p class="muted">Each staff member signs in with their own mobile number and password. Disabled staff are signed out immediately.</p><div id="stafflist"></div><h3>Add Staff Login</h3><div class="grid"><div><label>Name</label><input id="newstaffname" maxlength="80"></div><div><label>Mobile Number</label><input id="newstaffmobile" inputmode="tel" maxlength="14"></div><div><label>Password (min 8 characters)</label><input id="newstaffpassword" type="password" autocomplete="new-password"></div><div><label>Role</label><select id="newstaffrole"><option value="staff">Staff</option><option value="admin">Admin</option></select></div></div><button onclick="addStaff()">Add Staff Login</button></div></section>
 </main>
 <dialog id="billactions" aria-labelledby="billactiontitle">
  <div class="bill-actions-heading">
@@ -392,9 +392,9 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
 </dialog>
 <template id="paymententrytemplate">
  <div class="payment-entry">
-  <label>Amount (₹)<input class="payment-entry-amount" type="number" inputmode="decimal" min="0.01" step="0.01"></label>
+  <label>Amount (?)<input class="payment-entry-amount" type="number" inputmode="decimal" min="0.01" step="0.01"></label>
   <label>Payment method<select class="payment-entry-method"><option value="">Select method</option><option>Cash</option><option>GPay</option><option>UPI / BharatPe</option><option>Bank</option><option>Parcel Payment</option><option>Other</option></select></label>
-  <button type="button" class="secondary" aria-label="Remove payment row">×</button>
+  <button type="button" class="secondary" aria-label="Remove payment row">x</button>
  </div>
 </template>
 <dialog id="paymentdialog" aria-labelledby="paymenttitle">
@@ -423,14 +423,14 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
   <button type="button" class="secondary" onclick="$('customerdetailsdialog').close()">Close</button>
  </div>
 </dialog>
-<div id="printdialog" class="hidden" role="dialog" aria-modal="true" aria-label="Print invoice settings" style="position:fixed;inset:0;background:#10223b99;z-index:9999;display:flex;align-items:center;justify-content:center;padding:15px"><div class="panel" style="width:min(480px,100%);max-height:90vh;overflow:auto;margin:0"><h2 id="printtitle">Invoice Print / PDF</h2><label>Paper Size</label><select id="paperpreset" onchange="updatePrintWidth()"><option value="a4">A4 Portrait — 210 × 297 mm</option><option value="58">Thermal 58 mm</option><option value="80">Thermal 80 mm (3-inch class)</option><option value="100">Thermal 100 mm (4-inch class)</option><option value="custom">Custom width (mm)</option></select><div id="customwidthbox" class="hidden"><label>Paper width in mm</label><input type="number" id="customwidth" min="40" max="210" value="80"></div><p class="muted">Select the matching paper size in your printer's Windows driver / browser print settings. For PDF, choose “Save as PDF” in the print destination.</p><div class="actions"><button onclick="startInvoicePrint()">Print / Save as PDF</button><button class="secondary" onclick="closePrintDialog()">Cancel</button></div></div></div><div id="previewdialog" class="hidden" role="dialog" aria-modal="true" aria-label="Invoice preview" style="position:fixed;inset:0;background:#10223bd9;z-index:9998;overflow:auto;padding:15px"><div style="max-width:850px;margin:auto"><div class="panel" style="position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px"><b style="flex:1">👁 Invoice Preview</b><button type="button" onclick="openPrintDialog()">🖨 Print / PDF</button><button type="button" style="background:#188653" onclick="whatsappCurrent()">💬 WhatsApp</button><button type="button" class="secondary" onclick="sendInvoiceTemplate('ta')">Tamil PDF Link</button><button type="button" onclick="sendInvoiceTemplate('en')">English Invoice</button><button type="button" class="secondary" onclick="openCustomerDetails()">Customer Details</button><button type="button" class="secondary" onclick="closeInvoicePreview()">Close ✕</button></div><section id="previewrack" class="panel hidden" aria-label="Rack">
+<div id="printdialog" class="hidden" role="dialog" aria-modal="true" aria-label="Print invoice settings" style="position:fixed;inset:0;background:#10223b99;z-index:9999;display:flex;align-items:center;justify-content:center;padding:15px"><div class="panel" style="width:min(480px,100%);max-height:90vh;overflow:auto;margin:0"><h2 id="printtitle">Invoice Print / PDF</h2><label>Paper Size</label><select id="paperpreset" onchange="updatePrintWidth()"><option value="a4">A4 Portrait - 210 x 297 mm</option><option value="58">Thermal 58 mm</option><option value="80">Thermal 80 mm (3-inch class)</option><option value="100">Thermal 100 mm (4-inch class)</option><option value="custom">Custom width (mm)</option></select><div id="customwidthbox" class="hidden"><label>Paper width in mm</label><input type="number" id="customwidth" min="40" max="210" value="80"></div><p class="muted">Select the matching paper size in your printer's Windows driver / browser print settings. For PDF, choose "Save as PDF" in the print destination.</p><div class="actions"><button onclick="startInvoicePrint()">Print / Save as PDF</button><button class="secondary" onclick="closePrintDialog()">Cancel</button></div></div></div><div id="previewdialog" class="hidden" role="dialog" aria-modal="true" aria-label="Invoice preview" style="position:fixed;inset:0;background:#10223bd9;z-index:9998;overflow:auto;padding:15px"><div style="max-width:850px;margin:auto"><div class="panel" style="position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px"><b style="flex:1">?? Invoice Preview</b><button type="button" onclick="openPrintDialog()">?? Print / PDF</button><button type="button" style="background:#188653" onclick="whatsappCurrent()">?? WhatsApp</button><button type="button" class="secondary" onclick="sendInvoiceTemplate('ta')">Tamil PDF Link</button><button type="button" onclick="sendInvoiceTemplate('en')">English Invoice</button><button type="button" class="secondary" onclick="openCustomerDetails()">Customer Details</button><button type="button" class="secondary" onclick="closeInvoicePreview()">Close ?</button></div><section id="previewrack" class="panel hidden" aria-label="Rack">
 <h3>Rack</h3><output id="previewracknumber" aria-live="polite"></output>
 <div id="previewrackactions" class="actions">
-<input id="previewrackinput" aria-label="Rack number" inputmode="numeric" placeholder="1–50 (blank = auto)" maxlength="24">
+<input id="previewrackinput" aria-label="Rack number" inputmode="numeric" placeholder="1-50 (blank = auto)" maxlength="24">
 <button type="button" onclick="savePreviewRack()">Save Rack</button>
 <button type="button" class="secondary" onclick="deliverPreviewBill()">Delivered</button>
 </div></section><div id="previewpaper" style="background:white;box-shadow:0 8px 30px #1115;border-radius:8px;overflow:auto"></div><p style="color:white;text-align:center">WhatsApp opens manual chat. Tamil PDF Link and English Invoice send through WABBS after confirmation.</p></div></div><div id="printarea"><div id="invoiceprint"></div><div id="customerprint"></div></div><script>
-const UPI='BHARATPE2C0Y0N0U1U34312@unitype',KEY='rainbow_billing_v3';let bills=[],currentType='order',editId=null,editVersion=null;const $=id=>document.getElementById(id),money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function persist(versions={}){
+const UPI='BHARATPE2C0Y0N0U1U34312@unitype',KEY='rainbow_billing_v3';let bills=[],currentType='order',editId=null,editVersion=null;const $=id=>document.getElementById(id),money=n=>'?'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function persist(versions={}){
  for(const bill of bills){
   if(bill.type==='order'&&bill.status==='Delivered'){
    delete bill.rackNo;
@@ -470,7 +470,7 @@ async function lookupPostalPin(input,districtId,stateId){
  const oldDistrict=district.value, oldState=state.value;
  const timer=setTimeout(()=>request.abort(),6000);
  const stillCurrent=()=>postalPinRequests.get(input)===request&&input.value===pin;
- status.textContent='Looking up PIN…';
+ status.textContent='Looking up PIN.';
  try{
   const response=await fetch('https://api.postalpincode.in/pincode/'+pin,{signal:request.signal});
   if(!response.ok)throw new Error('PIN lookup failed');
@@ -548,8 +548,8 @@ function newBill(type){
  $('editor').classList.toggle('quotation-editor',type==='quotation');
  $('editor').classList.remove('conversion-editor');
  $('editorpaymenttitle').textContent='Payments Received Now';
- $('previewdraftbutton').textContent=type==='quotation'?'👁 Preview Quotation':'👁 Preview Bill';
- fillCourierService();$('takenbylabel').textContent=type==='direct'?'Staff Name / Billed By *':'1. Staff Name / Order Taken By *';fillTeamContact();$('teamcontactpanel').open=false;$('mobilelabel').textContent='Mobile Number (optional)';$('customerlabel').textContent=type==='direct'?'Customer Name (optional)':'2. Customer Name';$('billingstaffentry').open=false;$('billingstaffname').value='';$('billingstafffeedback').textContent='';$('customerMatches').hidden=true;editVersion=null;resetAttachmentDraft();renderDiary();$('pocketdiary').open=false;$('village').value='';currentType=type;resetPreviousBalance();$('editor').classList.toggle('shop-sale-editor',type==='direct');editId=null;renderBillingStaff();updateBillButton();$('editortitle').textContent=(type==='quotation'?'Quotation':type==='order'?'Customer Order':'Shop Sale')+' — '+nextNo(type)+' (confirmed on save)';['customer','mobile','deliverydate',...OPTIONAL_CUSTOMER_FIELDS,'remarks','receiver','receiverphone','receiverphone2','address','city','district','pincode','landmark'].forEach(id=>$(id).value='');$('state').value='Tamil Nadu';$('ordertype').value='team';$('teamname').value='';setBillGst();$('ordertypepanel').style.display=type==='direct'?'none':'';toggleTeamName();$('redeem').value=0;$('discount').value=0;$('customerhistory').textContent='';$('customer').dataset.autofilled='no';lastAutoPhone='';$('phonehint').textContent='Enter existing mobile number to fill customer name automatically.';$('takenby').value=type==='direct'?(activeBillingStaffNames().get((currentUser?.name||'').toLowerCase())||''):'';$('deliveredby').value='';$('billdate').value=new Date().toLocaleDateString('en-CA');$('status').value='Pending Bills';resetPaymentEntries('editorpayments','Cash');$('itemrows').innerHTML='';addItem();$('status').parentElement.style.display=type==='direct'?'none':'';$('deliveryfield').style.display=type==='direct'?'none':'';$('extraoptions').open=false;$('couriertoggle').checked=false;$('courierfields').style.display='none';$('rewardpanel').style.display=type==='direct'?'none':'';show('editor');calculate()}
+ $('previewdraftbutton').textContent=type==='quotation'?'?? Preview Quotation':'?? Preview Bill';
+ fillCourierService();$('takenbylabel').textContent=type==='direct'?'Staff Name / Billed By *':'1. Staff Name / Order Taken By *';fillTeamContact();$('teamcontactpanel').open=false;$('mobilelabel').textContent='Mobile Number (optional)';$('customerlabel').textContent=type==='direct'?'Customer Name (optional)':'2. Customer Name';$('billingstaffentry').open=false;$('billingstaffname').value='';$('billingstafffeedback').textContent='';$('customerMatches').hidden=true;editVersion=null;resetAttachmentDraft();renderDiary();$('pocketdiary').open=false;$('village').value='';currentType=type;resetPreviousBalance();$('editor').classList.toggle('shop-sale-editor',type==='direct');editId=null;renderBillingStaff();updateBillButton();$('editortitle').textContent=(type==='quotation'?'Quotation':type==='order'?'Customer Order':'Shop Sale')+' - '+nextNo(type)+' (confirmed on save)';['customer','mobile','deliverydate',...OPTIONAL_CUSTOMER_FIELDS,'remarks','receiver','receiverphone','receiverphone2','address','city','district','pincode','landmark'].forEach(id=>$(id).value='');$('state').value='Tamil Nadu';$('ordertype').value='team';$('teamname').value='';setBillGst();$('ordertypepanel').style.display=type==='direct'?'none':'';toggleTeamName();$('redeem').value=0;$('discount').value=0;$('customerhistory').textContent='';$('customer').dataset.autofilled='no';lastAutoPhone='';$('phonehint').textContent='Enter existing mobile number to fill customer name automatically.';$('takenby').value=type==='direct'?(activeBillingStaffNames().get((currentUser?.name||'').toLowerCase())||''):'';$('deliveredby').value='';$('billdate').value=new Date().toLocaleDateString('en-CA');$('status').value='Pending Bills';resetPaymentEntries('editorpayments','Cash');$('itemrows').innerHTML='';addItem();$('status').parentElement.style.display=type==='direct'?'none':'';$('deliveryfield').style.display=type==='direct'?'none':'';$('extraoptions').open=false;$('couriertoggle').checked=false;$('courierfields').style.display='none';$('rewardpanel').style.display=type==='direct'?'none':'';show('editor');calculate()}
 function renumberItemRows(){
  Array.from($('itemrows').rows).forEach((row,index)=>{
   row.cells[0].textContent=String(index+1);
@@ -567,7 +567,7 @@ function setBillGst(items=[]){
  }
  input.value=rate;
 }
-function addItem(item={}){let tr=document.createElement('tr');tr.dataset.gst=item.gst??0;tr.innerHTML='<td></td><td><input class="desc" placeholder="Item" value="'+esc(item.desc||'')+'"></td><td><input class="qty" type="number" min="0" value="'+(item.qty??1)+'"></td><td><input class="rate" type="number" min="0" value="'+(item.rate??0)+'"></td><td class="line-amount"></td><td><button class="danger" type="button">×</button></td>';tr.querySelector('button').onclick=()=>{tr.remove();renumberItemRows();calculate()};tr.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',calculate));$('itemrows').appendChild(tr);renumberItemRows();calculate()}
+function addItem(item={}){let tr=document.createElement('tr');tr.dataset.gst=item.gst??0;tr.innerHTML='<td></td><td><input class="desc" placeholder="Item" value="'+esc(item.desc||'')+'"></td><td><input class="qty" type="number" min="0" value="'+(item.qty??1)+'"></td><td><input class="rate" type="number" min="0" value="'+(item.rate??0)+'"></td><td class="line-amount"></td><td><button class="danger" type="button">x</button></td>';tr.querySelector('button').onclick=()=>{tr.remove();renumberItemRows();calculate()};tr.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',calculate));$('itemrows').appendChild(tr);renumberItemRows();calculate()}
 function getItems(){return [...$('itemrows').children].map(tr=>({desc:tr.querySelector('.desc').value,qty:+tr.querySelector('.qty').value||0,rate:+tr.querySelector('.rate').value||0,gst:$('billgst').value==='mixed'?Number(tr.dataset.gst)||0:Number($('billgst').value)}))}function amounts(items){let subtotal=0,tax=0;items.forEach(i=>{let base=i.qty*i.rate;subtotal+=base;tax+=base-(base/(1+(Number(i.gst)||0)/100))});return {subtotal:subtotal-tax,tax,total:subtotal}}var currentDueCents=0,editorAmounts=null;
 function renderBillTotals(oldDue=0,oldPaid=0){
  const a=editorAmounts;
@@ -627,7 +627,7 @@ function updateBillButton(){
  const button=$('savebill');
  button.disabled=savingBill;
   const converting=currentType==='order'&&bills.some(b=>b.id===editId&&isQuotation(b));
- button.textContent=savingBill?'Saving…':converting?'Confirm & Create Bill':currentType==='quotation'
+ button.textContent=savingBill?'Saving.':converting?'Confirm & Create Bill':currentType==='quotation'
   ?(editId?'Update Quotation':'Save Quotation'):(editId?'Update Bill':currentType==='direct'?'Save Shop Sale':'Save Bill');
 }
 async function saveBill(){
@@ -690,11 +690,11 @@ function paid(b){return (b.payments||[]).reduce((s,p)=>s+p.amount,0)}function ba
  if(isShopSale(b))return 'Shop Sale';
  if(isQuotation(b))return 'Quotation';
  const stage=productionStage(b);
- if(stage==='Rack')return b.rackNo?'Rack '+b.rackNo+' — Ready':'Rack — number not assigned';
- if(stage==='Courier')return 'Courier / Bus'+(courierServiceName(b)?' · '+courierServiceName(b):'');
+ if(stage==='Rack')return b.rackNo?'Rack '+b.rackNo+' - Ready':'Rack - number not assigned';
+ if(stage==='Courier')return 'Courier / Bus'+(courierServiceName(b)?' � '+courierServiceName(b):'');
  if(stage==='Delivered')return 'Delivered';
- if(stage==='Rack pending')return 'Packing completed — Rack / Courier pending';
- return stage+' — Pending';
+ if(stage==='Rack pending')return 'Packing completed - Rack / Courier pending';
+ return stage+' - Pending';
 }
 function rackQuickResults(q){
  let box=$('rackquickresults');if(!box)return;
@@ -705,10 +705,10 @@ function rackQuickResults(q){
  let rackReady=b.type==='order'&&b.status==='Ready in Rack'&&b.rackNo;
  let isDelivered=b.status==='Delivered';
  const tone=orderStatusTone(b);
- return '<div class="rack-result'+(tone?' order-status-row '+tone:'')+'"><div>'+billCardIdentifiers(b)+'<b>'+esc(b.customer||'Customer')+'</b> · '+esc(billingTypeLabel(b))+'</div>'+
- (rackReady?'<div class="muted">PARCEL LOCATION</div><div class="rack-hero">'+esc(b.rackNo)+'</div><b class="rack-tag">✓ Ready in Rack</b>':
- '<div class="rack-hero" style="font-size:clamp(19px,4vw,28px)">'+esc(latestProcess(b))+'</div>'+(isDelivered?'<b>Already Delivered</b>':b.status==='Courier / Bus'?'<b>Dispatched'+(courierServiceName(b)?' · '+esc(courierServiceName(b)):'')+'</b>':'<span class="muted">Current production stage</span>'))+
- (b.type==='order'&&!isDelivered?'<div class="actions"><label>Rack Number <input id="rackinput_'+b.id+'" inputmode="numeric" placeholder="1–50 (blank = auto)" value="'+esc(b.rackNo||'')+'" maxlength="24"></label><button onclick="assignRack(&quot;'+esc(b.id)+'&quot;,this.previousElementSibling.querySelector(&quot;input&quot;).value)">Save Rack</button>'+(b.rackNo?'<button class="secondary" onclick="clearRack(&quot;'+b.id+'&quot;)">Clear Rack</button>':'')+'<button class="secondary" onclick="openStages(&quot;'+b.id+'&quot;)">Update Process</button><button class="secondary" onclick="markRackDelivered(&quot;'+b.id+'&quot;)">Delivered</button></div>':'')+'</div>'
+ return '<div class="rack-result'+(tone?' order-status-row '+tone:'')+'"><div>'+billCardIdentifiers(b)+'<b>'+esc(b.customer||'Customer')+'</b> � '+esc(billingTypeLabel(b))+'</div>'+
+ (rackReady?'<div class="muted">PARCEL LOCATION</div><div class="rack-hero">'+esc(b.rackNo)+'</div><b class="rack-tag">� Ready in Rack</b>':
+ '<div class="rack-hero" style="font-size:clamp(19px,4vw,28px)">'+esc(latestProcess(b))+'</div>'+(isDelivered?'<b>Already Delivered</b>':b.status==='Courier / Bus'?'<b>Dispatched'+(courierServiceName(b)?' � '+esc(courierServiceName(b)):'')+'</b>':'<span class="muted">Current production stage</span>'))+
+ (b.type==='order'&&!isDelivered?'<div class="actions"><label>Rack Number <input id="rackinput_'+b.id+'" inputmode="numeric" placeholder="1-50 (blank = auto)" value="'+esc(b.rackNo||'')+'" maxlength="24"></label><button onclick="assignRack(&quot;'+esc(b.id)+'&quot;,this.previousElementSibling.querySelector(&quot;input&quot;).value)">Save Rack</button>'+(b.rackNo?'<button class="secondary" onclick="clearRack(&quot;'+b.id+'&quot;)">Clear Rack</button>':'')+'<button class="secondary" onclick="openStages(&quot;'+b.id+'&quot;)">Update Process</button><button class="secondary" onclick="markRackDelivered(&quot;'+b.id+'&quot;)">Delivered</button></div>':'')+'</div>'
  }).join('')+(found.length>25?'<p class="muted">Showing first 25 results. Enter more letters or digits to narrow results.</p>':'');
 }
 const rackCapacity=50;
@@ -806,11 +806,11 @@ function salesChart(){
  const green='#0a9870',yellow='#e8ab22',blue='#2879da';
  const line=(label,n,color)=>'<div><dt style="--ink:'+color+'">'+label+'</dt><dd>'+fmt(n)+'</dd></div>';
  $('stats').innerHTML='<details '+(chartOpen?'open':'')+' ontoggle="chartOpen=this.open"><summary>Monthly Analytics</summary><div class="chart-grid"><div><div class="chart-top">Sales Analytics<span class="chart-key"><span style="--ink:'+blue+'">Received</span><span style="--ink:'+yellow+'">Pending</span></span><select aria-label="Sales year" onchange="chartYear=this.value;salesChart()">'+years.map(y=>opt(y,y,chartYear)).join('')+'</select></div>'+
- '<div class="plot"><div class="axis">'+[4,3,2,1,0].map(i=>'<span>₹'+axis(i*max/4)+'</span>').join('')+'</div>'+
- months.map((m,i)=>{const title=names[i]+' '+chartYear+' · Received '+fmt(m.received)+' · Pending '+fmt(m.due);
+ '<div class="plot"><div class="axis">'+[4,3,2,1,0].map(i=>'<span>?'+axis(i*max/4)+'</span>').join('')+'</div>'+
+ months.map((m,i)=>{const title=names[i]+' '+chartYear+' � Received '+fmt(m.received)+' � Pending '+fmt(m.due);
  return '<button type="button" class="month-bar" aria-label="'+title+'" title="'+title+'" aria-pressed="'+(i===chartMonth)+'" onclick="chartMonth='+i+';salesChart()"><span class="bar-pair">'+bar(m.received,blue)+bar(m.due,yellow)+'</span>'+names[i]+'</button>'}).join('')+'</div></div>'+
  '<div><div class="chart-top">Invoice Analytics<select aria-label="Invoice period" onchange="chartMonth=Number(this.value);salesChart()">'+names.map((m,i)=>opt(i,m+' '+chartYear,chartMonth)).join('')+opt(-1,'Full year',chartMonth)+opt(-2,'All time',chartMonth)+'</select></div>'+
- '<div class="chart-data"><div class="ring" style="background:'+(part?'conic-gradient('+green+' '+pct+'%, '+yellow+' 0)':'#e3ebf3')+'"><b title="Received">'+(part?Math.round(pct)+'%':'—')+'</b></div><dl>'+line('Invoiced',total,blue)+line('Received',data.received,green)+line('Pending',data.due,yellow)+'</dl></div></div></div>'+
+ '<div class="chart-data"><div class="ring" style="background:'+(part?'conic-gradient('+green+' '+pct+'%, '+yellow+' 0)':'#e3ebf3')+'"><b title="Received">'+(part?Math.round(pct)+'%':'-')+'</b></div><dl>'+line('Invoiced',total,blue)+line('Received',data.received,green)+line('Pending',data.due,yellow)+'</dl></div></div></div>'+
  '<div class="chart-foot"><span>'+data.count+' bills</span><span>Order Sales <b>'+fmt(data.orders)+'</b></span><button type="button" onclick="show(&quot;shopsales&quot;)">Shop Sales '+fmt(data.shop)+'</button><span>By invoice date</span></div></details>';
 }
 function renderDashboard(){let orders=bills.filter(isOrderBill);
@@ -840,11 +840,11 @@ function deliverySchedule(orders,now=new Date()){
  function section(label,rows,tone=''){
   return '<section class="due-day '+tone+'"><h3>'+label+'<span>'+rows.length+(rows.length===1?' order':' orders')+'</span></h3>'+ (rows.map(b=>{
    const stage=productionStage(b);
-   const info=[tone==='late'?display(deliveryDateValue(b).slice(0,10)):'',billQuantity(b)+' pcs',stage==='Rack'?'Ready in Rack':stage,b.rackNo?'Rack '+b.rackNo:''].filter(Boolean).join(' · ');
+   const info=[tone==='late'?display(deliveryDateValue(b).slice(0,10)):'',billQuantity(b)+' pcs',stage==='Rack'?'Ready in Rack':stage,b.rackNo?'Rack '+b.rackNo:''].filter(Boolean).join(' � ');
    return '<article class="due-row"><div class="due-info">'+billCardIdentifiers(b)+'<strong>'+esc(b.customer||'Customer')+'</strong><small>'+esc(info)+'</small></div><div class="production-mini-actions">'+orderButton('printBill',b,'Preview','secondary')+quickBillActions(b)+'</div></article>';
   }).join('')||'<p>No deliveries scheduled.</p>')+'</section>';
  }
- let html=section('Today · '+display(today),days.get(today),'today')+section('Tomorrow · '+display(tomorrow),days.get(tomorrow),'tomorrow');
+ let html=section('Today � '+display(today),days.get(today),'today')+section('Tomorrow � '+display(tomorrow),days.get(tomorrow),'tomorrow');
  if(late.length)html+=section('Overdue',late.sort((a,b)=>String(deliveryDateValue(a)).localeCompare(String(deliveryDateValue(b)))),'late');
  for(const day of [...days.keys()].sort())if(day>tomorrow)html+=section(display(day),days.get(day));
  if(undated.length)html+=section('No delivery date',undated);
@@ -913,8 +913,8 @@ function renderShopSales(){
 function renderQuotations(){
  const query=$('quotationsearch').value.trim().toLowerCase();
  const quotes=bills.filter(bill=>isQuotation(bill)&&searchBill(bill,query)).reverse();
- $('quotationrows').innerHTML=quotes.map(bill=>'<article class="quotation-entry"><div><strong>'+esc(bill.no)+' · '+esc(bill.customer)+'</strong><br>'+
-  esc(bill.mobile)+' · '+esc(bill.date)+' · '+money(bill.total)+'</div><div class="actions">'+
+ $('quotationrows').innerHTML=quotes.map(bill=>'<article class="quotation-entry"><div><strong>'+esc(bill.no)+' � '+esc(bill.customer)+'</strong><br>'+
+  esc(bill.mobile)+' � '+esc(bill.date)+' � '+money(bill.total)+'</div><div class="actions">'+
   orderButton('printBill',bill,'Preview','secondary')+orderButton('editBill',bill,'Edit','secondary')+
   orderButton('convertQuotation',bill,'Convert to Bill')+'</div></article>').join('')||'<p class="muted">No quotations found.</p>';
 }
@@ -932,7 +932,7 @@ function editBill(id,convert=false){let b=bills.find(x=>x.id===id);if(!b||saving
   $('editor').classList.add('conversion-editor');
   $('editorpaymenttitle').textContent='Advance / Payments Received Now';
  }
- editId=id;fillTeamContact(b.teamContact||{});updateBillButton();editVersion=syncMeta.get(id)?.version??null;$('village').value=villageName(b);renderDiary(Array.isArray(b.diary)?b.diary:[]);loadBillAttachments(id);$('editortitle').textContent=(convert?'Convert to Bill — ':'Edit ')+b.no;['customer','mobile','deliverydate',...OPTIONAL_CUSTOMER_FIELDS,'remarks','receiver','receiverphone','receiverphone2','address','city','district','state','pincode','landmark'].forEach(k=>$(k).value=b[k]||'');$('deliverydate').value=deliveryDateValue(b);$('teamcontactpanel').open=Object.values(b.teamContact||{}).some(Boolean);fillCourierService(b);if(hasCourierDetails(b)||OPTIONAL_CUSTOMER_FIELDS.some(id=>b[id]))$('extraoptions').open=true;for(const field of ['takenby','deliveredby'])selectBillingStaff(field,b[field]||'');$('couriertoggle').checked=COURIER_ADDRESS_FIELDS.some(id=>id!=='state'&&b[id]);$('courierfields').style.display=$('couriertoggle').checked?'block':'none';$('ordertype').value=b.orderCategory||'team';$('teamname').value=b.teamName||'';toggleTeamName();$('redeem').value=b.redeemed||0;$('discount').value=b.discount||0;if(!convert)$('billdate').value=b.date;$('status').value=convert||isQuotation(b)?'Pending Bills':b.status;$('itemrows').innerHTML='';setBillGst(b.items);b.items.forEach(addItem);calculate()}
+ editId=id;fillTeamContact(b.teamContact||{});updateBillButton();editVersion=syncMeta.get(id)?.version??null;$('village').value=villageName(b);renderDiary(Array.isArray(b.diary)?b.diary:[]);loadBillAttachments(id);$('editortitle').textContent=(convert?'Convert to Bill - ':'Edit ')+b.no;['customer','mobile','deliverydate',...OPTIONAL_CUSTOMER_FIELDS,'remarks','receiver','receiverphone','receiverphone2','address','city','district','state','pincode','landmark'].forEach(k=>$(k).value=b[k]||'');$('deliverydate').value=deliveryDateValue(b);$('teamcontactpanel').open=Object.values(b.teamContact||{}).some(Boolean);fillCourierService(b);if(hasCourierDetails(b)||OPTIONAL_CUSTOMER_FIELDS.some(id=>b[id]))$('extraoptions').open=true;for(const field of ['takenby','deliveredby'])selectBillingStaff(field,b[field]||'');$('couriertoggle').checked=COURIER_ADDRESS_FIELDS.some(id=>id!=='state'&&b[id]);$('courierfields').style.display=$('couriertoggle').checked?'block':'none';$('ordertype').value=b.orderCategory||'team';$('teamname').value=b.teamName||'';toggleTeamName();$('redeem').value=b.redeemed||0;$('discount').value=b.discount||0;if(!convert)$('billdate').value=b.date;$('status').value=convert||isQuotation(b)?'Pending Bills':b.status;$('itemrows').innerHTML='';setBillGst(b.items);b.items.forEach(addItem);calculate()}
 function addPaymentEntry(containerId,mode=''){
  const container=$(containerId);
  const row=$('paymententrytemplate').content.firstElementChild.cloneNode(true);
@@ -980,18 +980,18 @@ function readPaymentEntries(containerId,available){
 function updatePaymentEntryTotal(){
  const bill=bills.find(b=>b.id===paymentBillId);
  const amount=paymentEntryTotal('balancepayments');
- $('paymententrytotal').textContent='Receiving '+money(amount)+' · Remaining '+money(Math.max(0,(bill?balance(bill):0)-amount));
+ $('paymententrytotal').textContent='Receiving '+money(amount)+' � Remaining '+money(Math.max(0,(bill?balance(bill):0)-amount));
 }
 let paymentBillId=null;
 function addPayment(id){
  const bill=bills.find(b=>b.id===id);
  if(!bill||isQuotation(bill)||Math.round(balance(bill)*100)<1||$('recordpayment').disabled)return;
  paymentBillId=id;
- $('paymenttitle').textContent='Payment · '+bill.no+' · '+(bill.customer||bill.mobile||'Customer');
- $('paymenttotals').textContent='Total '+money(bill.total)+' · Paid '+money(paid(bill))+' · Balance '+money(balance(bill));
+ $('paymenttitle').textContent='Payment � '+bill.no+' � '+(bill.customer||bill.mobile||'Customer');
+ $('paymenttotals').textContent='Total '+money(bill.total)+' � Paid '+money(paid(bill))+' � Balance '+money(balance(bill));
  $('paymenthistory').replaceChildren(...(bill.payments||[]).map(payment=>{
   const row=document.createElement('div');
-  row.textContent=money(payment.amount)+' · '+(payment.mode||'Other');
+  row.textContent=money(payment.amount)+' � '+(payment.mode||'Other');
   return row;
  }));
  resetPaymentEntries('balancepayments');
@@ -1046,7 +1046,7 @@ function renderPreviousBalances(){
  if(rows.dataset.phone!==phone||rows.dataset.key!==key){
   const prior=new Map(rows.dataset.phone===phone?[...rows.querySelectorAll('.previous-balance-row')].map(row=>[row.dataset.id,{amount:row.querySelector('input').value,mode:row.querySelector('select').value}]):[]);
   rows.dataset.phone=phone;rows.dataset.key=key;
-  rows.innerHTML=open.map(b=>'<div class="previous-balance-row" data-id="'+esc(b.id)+'"><div class="previous-balance-info"><strong>'+esc(b.no)+'</strong> · '+esc(b.date||'')+'<br>Balance <b>'+money(balance(b))+'</b></div><label>Pay this old bill ₹<input type="number" min="0" max="'+(Math.round(balance(b)*100)/100)+'" step="0.01" inputmode="decimal" placeholder="0.00"></label><label>Payment Method<select><option value="">Select</option><option>Cash</option><option>GPay</option><option>UPI / BharatPe</option><option>Bank</option><option>Parcel Payment</option><option>Other</option></select></label><button type="button" class="secondary">Complete Balance</button></div>').join('');
+  rows.innerHTML=open.map(b=>'<div class="previous-balance-row" data-id="'+esc(b.id)+'"><div class="previous-balance-info"><strong>'+esc(b.no)+'</strong> � '+esc(b.date||'')+'<br>Balance <b>'+money(balance(b))+'</b></div><label>Pay this old bill ?<input type="number" min="0" max="'+(Math.round(balance(b)*100)/100)+'" step="0.01" inputmode="decimal" placeholder="0.00"></label><label>Payment Method<select><option value="">Select</option><option>Cash</option><option>GPay</option><option>UPI / BharatPe</option><option>Bank</option><option>Parcel Payment</option><option>Other</option></select></label><button type="button" class="secondary">Complete Balance</button></div>').join('');
   for(const row of rows.children){
    const input=row.querySelector('input'),select=row.querySelector('select'),old=prior.get(row.dataset.id);
    if(old){input.value=old.amount;select.value=old.mode}
@@ -1054,7 +1054,7 @@ function renderPreviousBalances(){
    row.querySelector('button').onclick=()=>{input.value=input.max;updatePreviousBalanceSummary();select.focus()};
   }
  }
- panel.hidden=false;$('previousbalancehint').hidden=false;$('previousbalancehinttext').textContent='Previous balance: '+open.map(b=>b.no+' — '+money(balance(b))).join(' | ');updatePreviousBalanceSummary();
+ panel.hidden=false;$('previousbalancehint').hidden=false;$('previousbalancehinttext').textContent='Previous balance: '+open.map(b=>b.no+' - '+money(balance(b))).join(' | ');updatePreviousBalanceSummary();
 }
 function updatePreviousBalanceSummary(){
  const rows=$('previousbalancerows');let due=0,receiving=0;
@@ -1097,7 +1097,7 @@ function previousBalanceInvoiceMarkup(bill){
  const note=bill.previousBalanceNote;
  if(isQuotation(bill)||!note||note.phone!==phoneDigits(bill.mobile)||!Array.isArray(note.rows)||!note.rows.length)return '';
  const rows=note.rows,total=rows.reduce((sum,row)=>sum+Number(row.remaining||0),0),received=rows.reduce((sum,row)=>sum+Number(row.received||0),0);
- return '<section class="previous-invoice-note"><h3>Previous Bill Balance / பழைய பில் நிலுவை</h3><table><thead><tr><th>Bill No. / Date</th><th>Previous Due</th><th>Paid Now</th><th>Remaining</th></tr></thead><tbody>'+rows.map(row=>'<tr><td>'+esc(row.no)+'<br>'+esc(row.date||'')+'</td><td>'+money(row.before)+'</td><td>'+money(row.received)+'</td><td>'+money(row.remaining)+'</td></tr>').join('')+'</tbody></table><p>Old bills paid: <b>'+money(received)+'</b> · Old balance remaining: <b>'+money(total)+'</b><br>Total balance at save (current + previous): <b>'+money(Number(note.currentBalanceAtIssue??balance(bill))+total)+'</b></p><small>Previous bill amounts are separate from this invoice’s sales and tax total. Balances shown at the time of saving.</small></section>';
+ return '<section class="previous-invoice-note"><h3>Previous Bill Balance / ???? ???? ??????</h3><table><thead><tr><th>Bill No. / Date</th><th>Previous Due</th><th>Paid Now</th><th>Remaining</th></tr></thead><tbody>'+rows.map(row=>'<tr><td>'+esc(row.no)+'<br>'+esc(row.date||'')+'</td><td>'+money(row.before)+'</td><td>'+money(row.received)+'</td><td>'+money(row.remaining)+'</td></tr>').join('')+'</tbody></table><p>Old bills paid: <b>'+money(received)+'</b> � Old balance remaining: <b>'+money(total)+'</b><br>Total balance at save (current + previous): <b>'+money(Number(note.currentBalanceAtIssue??balance(bill))+total)+'</b></p><small>Previous bill amounts are separate from this invoice's sales and tax total. Balances shown at the time of saving.</small></section>';
 }
 function applyEditorPayments(bill){
  if(isQuotation(bill))return true;
@@ -1124,16 +1124,16 @@ function invoiceDeliveryDate(bill){
  if(!date)return '';
  const parts=/^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
  const display=parts?[parts[3],parts[2],parts[1]].join('/'):date;
- return '<br><span class="invoice-delivery-date">Delivery Date / <span lang="ta">டெலிவரி தேதி</span>: '+esc(display)+'</span>';
+ return '<br><span class="invoice-delivery-date">Delivery Date / <span lang="ta">??????? ????</span>: '+esc(display)+'</span>';
 }
 function printInvoice(b){activePreviewBill=b;
  const quote=isQuotation(b);
  $('printtitle').textContent=quote?'Quotation Print / PDF':'Invoice Print / PDF';
  const orderDetails=b.type==='order'||quote;
- const heading=quote?'QUOTATION / <span lang="ta">விலை மதிப்பீடு</span>':'TAX INVOICE / <span lang="ta">வரி விலைப்பட்டியல்</span>';
- const numberLabel=quote?'Quotation No.':'<span lang="ta">பில் எண்</span> / Invoice No.';
- const dateLabel=quote?'Quotation Date':'Invoice Date / <span lang="ta">பில் தேதி</span>';
-const shop=shopDetails();let a=amounts(b.items),rows=b.items.map((i,j)=>'<tr><td>'+(j+1)+'</td><td>'+esc(i.desc)+'</td><td>'+i.qty+'</td><td>'+money(i.rate)+'</td><td>'+money(i.qty*i.rate)+'</td></tr>').join('');let due=balance(b);$('invoiceprint').innerHTML='<div class="invoicehead"><div><img class="invoice-brand" src="assets/justhue-invoice-logo.webp" alt="JUSTHUE® — Wear Your Colour"></div><div style="text-align:center"><h1>'+esc(shop.shopname)+'</h1><small>RAINBOW GARMENTS PRODUCTION BY JUSTHUE®</small><p class="invsmall">T-Shirt Printing | Jersey & Sportswear | Corporate Tees | School / College / Teams</p></div><div class="invsmall"><b>GSTIN: '+esc(shop.shopgst)+'</b><br>☎ '+esc(shop.shopphone)+'<br>WhatsApp: 9042295343</div></div><h2 style="text-align:center">'+heading+'</h2><div class="invoicegrid"><div><b>Bill To / <span lang="ta">வாடிக்கையாளர்</span>:</b><p>'+invoiceCustomerMarkup(b)+'</p>'+(orderDetails?'<b>Order Type / <span lang="ta">ஆர்டர் வகை</span>:</b> '+esc(billingTypeLabel(b))+(b.teamName?' — '+esc(b.teamName):'')+'<br>':'')+'<b>Remarks / <span lang="ta">குறிப்பு</span>:</b> '+esc(b.remarks)+'</div><div><span class="invoice-id-label">'+numberLabel+'</span><strong class="invoice-number invoice-id-value">'+esc(b.no)+'</strong><b>'+dateLabel+':</b> '+esc(b.date)+(b.quotationNo?'<br><b>Quotation Ref.:</b> '+esc(b.quotationNo):'')+(quote?invoiceDeliveryDate(b):isShopSale(b)?'<br><b>Shop Sale</b>'+(b.takenby?'<br><b>Billed By / <span lang="ta">பில் போட்டவர்</span>:</b> '+esc(b.takenby):''):''+invoiceDeliveryDate(b)+'<br><b>Status / <span lang="ta">நிலை</span>:</b> '+esc(b.status))+'</div></div><table class="invtable"><thead><tr><th>S.No</th><th>Description / <span lang="ta">பொருள்</span></th><th>Qty / <span lang="ta">எண்ணிக்கை</span></th><th>Rate (₹) / <span lang="ta">விலை (₹)</span></th><th>Amount (₹) / <span lang="ta">தொகை (₹)</span></th></tr></thead><tbody>'+rows+'</tbody></table><div class="totals"><div><span>Taxable Value / <span lang="ta">வரி விதிக்கத்தக்க தொகை</span></span><span>'+money(a.subtotal)+'</span></div><div><span>CGST</span><span>'+money(a.tax/2)+'</span></div><div><span>SGST</span><span>'+money(a.tax/2)+'</span></div><div><span>Discount / <span lang="ta">தள்ளுபடி</span></span><span>-'+money(b.discount||0)+'</span></div><div><span>Reward Redeemed / <span lang="ta">பயன்படுத்திய புள்ளிகள்</span></span><span>-'+money(b.redeemed||0)+'</span></div><div><span>Total Amount / <span lang="ta">மொத்தம்</span></span><span>'+money(b.total)+'</span></div>'+(quote?'':'<div><span>Paid / <span lang="ta">செலுத்தியது</span></span><span>'+money(paid(b))+'</span></div><div><span>Balance / <span lang="ta">மீதி</span></span><span>'+money(due)+'</span></div>')+'</div>'+previousBalanceInvoiceMarkup(b)+'<div class="invfooter">'+(quote?'':'<div class="invsmall"><b>BharatPe Fixed QR</b><br><img src="assets/bharatpe-fixed-qr.png" alt="Fixed payment QR"></div>')+'<div class="invsmall">📍 '+esc(shop.shopaddress).replace(/\r?\n/g,'<br>')+'<br>PIN: '+esc(shop.shoppin)+'</div></div><section class="invoice-design" hidden></section><p class="invoice-greeting" lang="ta">இந்த நாள் இனிய நாளாக அமைய வாழ்த்துக்கள்.<br>வாழ்க வையகம்!<br>வாழ்க வளமுடன்!</p>';openInvoicePreview();loadInvoiceDesigns(b)}
+ const heading=quote?'QUOTATION / <span lang="ta">???? ?????????</span>':'TAX INVOICE / <span lang="ta">??? ??????????????</span>';
+ const numberLabel=quote?'Quotation No.':'<span lang="ta">???? ???</span> / Invoice No.';
+ const dateLabel=quote?'Quotation Date':'Invoice Date / <span lang="ta">???? ????</span>';
+const shop=shopDetails();let a=amounts(b.items),rows=b.items.map((i,j)=>'<tr><td>'+(j+1)+'</td><td>'+esc(i.desc)+'</td><td>'+i.qty+'</td><td>'+money(i.rate)+'</td><td>'+money(i.qty*i.rate)+'</td></tr>').join('');let due=balance(b);$('invoiceprint').innerHTML='<div class="invoicehead"><div><img class="invoice-brand" src="assets/justhue-invoice-logo.webp" alt="JUSTHUEr - Wear Your Colour"></div><div style="text-align:center"><h1>'+esc(shop.shopname)+'</h1><small>RAINBOW GARMENTS PRODUCTION BY JUSTHUEr</small><p class="invsmall">T-Shirt Printing | Jersey & Sportswear | Corporate Tees | School / College / Teams</p></div><div class="invsmall"><b>GSTIN: '+esc(shop.shopgst)+'</b><br>? '+esc(shop.shopphone)+'<br>WhatsApp: 9042295343</div></div><h2 style="text-align:center">'+heading+'</h2><div class="invoicegrid"><div><b>Bill To / <span lang="ta">?????????????</span>:</b><p>'+invoiceCustomerMarkup(b)+'</p>'+(orderDetails?'<b>Order Type / <span lang="ta">?????? ???</span>:</b> '+esc(billingTypeLabel(b))+(b.teamName?' - '+esc(b.teamName):'')+'<br>':'')+'<b>Remarks / <span lang="ta">????????</span>:</b> '+esc(b.remarks)+'</div><div><span class="invoice-id-label">'+numberLabel+'</span><strong class="invoice-number invoice-id-value">'+esc(b.no)+'</strong><b>'+dateLabel+':</b> '+esc(b.date)+(b.quotationNo?'<br><b>Quotation Ref.:</b> '+esc(b.quotationNo):'')+(quote?invoiceDeliveryDate(b):isShopSale(b)?'<br><b>Shop Sale</b>'+(b.takenby?'<br><b>Billed By / <span lang="ta">???? ????????</span>:</b> '+esc(b.takenby):''):''+invoiceDeliveryDate(b)+'<br><b>Status / <span lang="ta">????</span>:</b> '+esc(b.status))+'</div></div><table class="invtable"><thead><tr><th>S.No</th><th>Description / <span lang="ta">??????</span></th><th>Qty / <span lang="ta">?????????</span></th><th>Rate (?) / <span lang="ta">???? (?)</span></th><th>Amount (?) / <span lang="ta">???? (?)</span></th></tr></thead><tbody>'+rows+'</tbody></table><div class="totals"><div><span>Taxable Value / <span lang="ta">??? ????????????? ????</span></span><span>'+money(a.subtotal)+'</span></div><div><span>CGST</span><span>'+money(a.tax/2)+'</span></div><div><span>SGST</span><span>'+money(a.tax/2)+'</span></div><div><span>Discount / <span lang="ta">????????</span></span><span>-'+money(b.discount||0)+'</span></div><div><span>Reward Redeemed / <span lang="ta">???????????? ?????????</span></span><span>-'+money(b.redeemed||0)+'</span></div><div><span>Total Amount / <span lang="ta">???????</span></span><span>'+money(b.total)+'</span></div>'+(quote?'':'<div><span>Paid / <span lang="ta">???????????</span></span><span>'+money(paid(b))+'</span></div><div><span>Balance / <span lang="ta">????</span></span><span>'+money(due)+'</span></div>')+'</div>'+previousBalanceInvoiceMarkup(b)+'<div class="invfooter">'+(quote?'':'<div class="invsmall"><b>BharatPe Fixed QR</b><br><img src="assets/bharatpe-fixed-qr.png" alt="Fixed payment QR"></div>')+'<div class="invsmall">?? '+esc(shop.shopaddress).replace(/\r?\n/g,'<br>')+'<br>PIN: '+esc(shop.shoppin)+'</div></div><section class="invoice-design" hidden></section><p class="invoice-greeting" lang="ta">???? ???? ???? ????? ???? ?????????????.<br>????? ??????!<br>????? ???????!</p>';openInvoicePreview();loadInvoiceDesigns(b)}
 
 let activePreviewBill=null;
 function customerDetailRows(bill){
@@ -1169,7 +1169,7 @@ function customerDetailRows(bill){
  ].map(([label,value])=>[label,String(value??'')]);
 }
 function customerDetailMarkup(bill){
- return customerDetailRows(bill).filter(([label,value],index)=>value||index<3).map(([label,value])=>'<p><b>'+esc(label)+'</b><br>'+esc(value||'—')+'</p>').join('');
+ return customerDetailRows(bill).filter(([label,value],index)=>value||index<3).map(([label,value])=>'<p><b>'+esc(label)+'</b><br>'+esc(value||'-')+'</p>').join('');
 }
 function openCustomerDetails(){
  if(!activePreviewBill)return;
@@ -1241,7 +1241,7 @@ function renderCustomerPurchaseHistory(){
   const name=group.name||group.phone;
   const phone=group.name&&group.phone?' <small class="muted">'+esc(group.phone)+'</small>':'';
   const lines=[...group.bills].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).map(bill=>
-   '<div class="purchase-history-line"><span>'+esc(bill.no)+' · '+esc(bill.date)+'</span><strong>'+money(Number(bill.total)||0)+'</strong></div>'
+   '<div class="purchase-history-line"><span>'+esc(bill.no)+' � '+esc(bill.date)+'</span><strong>'+money(Number(bill.total)||0)+'</strong></div>'
   ).join('');
   return '<details><summary><span class="purchase-history-line"><span>'+esc(name)+phone+'</span><strong>'+money(group.cents/100)+'</strong></span></summary><div class="purchase-history-bills">'+lines+'</div></details>';
  }).join(''):'<p class="muted">No customer purchases found.</p>';
@@ -1285,7 +1285,7 @@ function whatsappCurrent(){whatsappBill(activePreviewBill)}
 function sendWhatsApp(id){whatsappBill(bills.find(b=>b.id===id))}
 function whatsappDraft(){const b=formBill();if(!b.items.length)return alert('Add products first.');if(applyEditorPayments(b))whatsappBill(b)}
 
-function backup(){let blob=new Blob([JSON.stringify({version:3,bills},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='rainbow-billing-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url)}function restoreBackup(e){let file=e.target.files[0];e.target.value='';if(!file)return;file.text().then(text=>{let d=JSON.parse(text.replace(/^\uFEFF/,''));let list=Array.isArray(d)?d:d.bills;if(!Array.isArray(list))throw Error('This file is not a Rainbow billing backup.');return startImport(list,'backup file “'+file.name+'”',false)}).catch(err=>alert('Cannot read backup: '+err.message))}
+function backup(){let blob=new Blob([JSON.stringify({version:3,bills},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='rainbow-billing-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url)}function restoreBackup(e){let file=e.target.files[0];e.target.value='';if(!file)return;file.text().then(text=>{let d=JSON.parse(text.replace(/^\uFEFF/,''));let list=Array.isArray(d)?d:d.bills;if(!Array.isArray(list))throw Error('This file is not a Rainbow billing backup.');return startImport(list,'backup file "'+file.name+'"',false)}).catch(err=>alert('Cannot read backup: '+err.message))}
 
 function renderDiary(rows=[]){
  const columns=[['size','Size'],['qty','Qty'],['note','Instructions']];
@@ -1308,14 +1308,14 @@ function queueClass(bill){
 }
 function orderCard(bill,details,actions){
  const tone=orderStatusTone(bill);
- return '<article class="order-card '+queueClass(bill)+(tone?' order-status-row '+tone:'')+'"><div><strong>'+esc(bill.no)+' · '+esc(bill.customer)+
-  '</strong><p>'+esc(villageName(bill)||'ஊர் பதிவாகவில்லை')+' · '+esc(latestProcess(bill))+'</p>'+details+
+ return '<article class="order-card '+queueClass(bill)+(tone?' order-status-row '+tone:'')+'"><div><strong>'+esc(bill.no)+' � '+esc(bill.customer)+
+  '</strong><p>'+esc(villageName(bill)||'??? ????????????')+' � '+esc(latestProcess(bill))+'</p>'+details+
   '</div><div class="actions">'+actions+'</div></article>';
 }
 function quickBillActions(bill){
  const cents=Math.round(balance(bill)*100);
  return '<div class="quick-bill-actions">'+orderButton('editBill',bill,'Edit','secondary')+
-  (cents>0?orderButton('addPayment',bill,'+ Payment · '+money(cents/100),'collect-payment'):'<strong class="payment-complete">Fully paid</strong>')+'</div>';
+  (cents>0?orderButton('addPayment',bill,'+ Payment � '+money(cents/100),'collect-payment'):'<strong class="payment-complete">Fully paid</strong>')+'</div>';
 }
 function orderButton(handler,bill,label,style=''){
  return '<button type="button"'+(style?' class="'+style+'"':'')+
@@ -1332,7 +1332,7 @@ function billListTotals(list,tone=''){
 }
 function billEditButton(bill){
  return '<button class="bill-edit" type="button" aria-label="Edit bill '+esc(bill.no)+'" title="Edit" onclick="'+
-  productionAction('editBill',bill)+'">✎</button>';
+  productionAction('editBill',bill)+'">?</button>';
 }
 function billBalanceButton(bill,label=''){
  const due=balance(bill);
@@ -1349,7 +1349,7 @@ function billCardIdentifiers(bill){
 function compactBillRow(bill,actions,serial,allowCollection=false){
  const items=bill.items||[];
  const description=items.map(item=>item.desc).filter(Boolean).join(', ');
- const subtitle=[bill.customer,isShopSale(bill)&&bill.takenby?'Billed by '+bill.takenby:'',billQuantity(bill)+' pcs',description].filter(Boolean).join(' · ');
+ const subtitle=[bill.customer,isShopSale(bill)&&bill.takenby?'Billed by '+bill.takenby:'',billQuantity(bill)+' pcs',description].filter(Boolean).join(' � ');
  const taxable=items.some(item=>Number(item.gst)>0);
  const details=[serial?'#'+serial:'',bill.date,billingTypeLabel(bill),villageName(bill),latestProcess(bill)].filter(Boolean);
  const due=balance(bill);
@@ -1364,10 +1364,10 @@ function compactBillRow(bill,actions,serial,allowCollection=false){
   '</span><strong aria-label="Total '+money(bill.total)+'">'+money(bill.total)+'</strong></div>'+
   '<div class="bill-payment-line"><span>Paid '+money(paid(bill))+'</span>'+
   (due<0.01?'<span>Fully paid</span>':!shop||allowCollection?billBalanceButton(bill,'Due '):'<span>Due '+money(due)+'</span>')+'</div></div>'+
-  (shop?'':'<button type="button" class="compact-bill-menu" onclick="openBillActions(this)" aria-haspopup="dialog" aria-label="Actions for bill '+esc(bill.no)+'">⋯</button>')+
-  '<template><p><strong>'+esc(bill.customer)+'</strong></p><p>'+details.map(esc).join(' · ')+'</p>'+
+  (shop?'':'<button type="button" class="compact-bill-menu" onclick="openBillActions(this)" aria-haspopup="dialog" aria-label="Actions for bill '+esc(bill.no)+'">?</button>')+
+  '<template><p><strong>'+esc(bill.customer)+'</strong></p><p>'+details.map(esc).join(' � ')+'</p>'+
   (description?'<p>'+esc(description)+'</p>':'')+
-  '<p>'+billQuantity(bill)+' pcs · Total '+money(bill.total)+' · Paid '+money(paid(bill))+' · Balance '+money(due)+'</p>'+
+  '<p>'+billQuantity(bill)+' pcs � Total '+money(bill.total)+' � Paid '+money(paid(bill))+' � Balance '+money(due)+'</p>'+
   statusSelect(bill)+'</template><template><div class="actions">'+actions+'</div></template></article>';
 }
 function openBillActions(button){
@@ -1387,7 +1387,7 @@ $('billactiondetails').addEventListener('change',()=>$('billactions').close(),tr
 function dashboardBillRow(bill,allowSkip){
  const rack=esc('assignRack('+JSON.stringify(bill.id)+',this.previousElementSibling.value)');
  const assign=isOrderBill(bill)&&bill.status!=='Delivered'?
-  '<div class="rack-save-row"><input aria-label="Rack number" inputmode="numeric" placeholder="1–50 (blank = auto)"><button type="button" onclick="'+rack+'">Save Rack</button></div>':'';
+  '<div class="rack-save-row"><input aria-label="Rack number" inputmode="numeric" placeholder="1-50 (blank = auto)"><button type="button" onclick="'+rack+'">Save Rack</button></div>':'';
  const actions=orderButton('printBill',bill,'Preview')+orderButton('sendWhatsApp',bill,'WhatsApp')+assign+(allowSkip?orderButton('skipPending',bill,'Skip'):'');
  return compactBillRow(bill,actions);
 }
@@ -1399,7 +1399,7 @@ function productionAction(handler,bill){
 }
 const quickStages=['Cutting','Printing','Stitching','Packing'];
 const productionStageOrder=[...quickStages,'Rack pending','Rack','Courier','Delivered'];
-const productionStageTitles={'Cutting':'Cutting · கட்டிங்','Printing':'Printing · பிரிண்டிங்','Stitching':'Stitching · ஸ்டிச்சிங்','Packing':'Packing · பேக்கிங்','Rack pending':'Rack / Courier Pending','Rack':'Rack · ரேக்கில் உள்ளது','Courier':'Courier / Bus · அனுப்பப்பட்டது','Delivered':'Delivered · முடிந்தது'};
+const productionStageTitles={'Cutting':'Cutting � ???????','Printing':'Printing � ??????????','Stitching':'Stitching � ??????????','Packing':'Packing � ????????','Rack pending':'Rack / Courier Pending','Rack':'Rack � ???????? ??????','Courier':'Courier / Bus � ??????????????','Delivered':'Delivered � ?????????'};
 let savingQuickStage=false;
 function matchesQuickStage(stage,name){return String(stage.name||'').trim().toLowerCase()===name.toLowerCase()}
 function quickStageDone(bill,name){
@@ -1429,8 +1429,8 @@ function quickStagesMarkup(bill){
  return '<div class="quick-stages" role="group" aria-label="Production for '+esc(bill.no)+'">'+quickStages.map(name=>{
   const checked=quickStageDone(bill,name);
   const action=esc('toggleQuickStage('+JSON.stringify(bill.id)+','+JSON.stringify(name)+',this)');
-  return '<button type="button" aria-pressed="'+checked+'" onclick="'+action+'"'+(stage!==name?' disabled':'')+'>'+(checked?'✓ ':'')+name+'</button>';
- }).join('')+'<button type="button" aria-pressed="'+rackDone+'" onclick="'+productionAction('quickAssignRack',bill)+'"'+(stage==='Rack pending'?'':' disabled')+'>'+(rackDone?'✓ ':'')+'Rack</button></div>';
+  return '<button type="button" aria-pressed="'+checked+'" onclick="'+action+'"'+(stage!==name?' disabled':'')+'>'+(checked?'� ':'')+name+'</button>';
+ }).join('')+'<button type="button" aria-pressed="'+rackDone+'" onclick="'+productionAction('quickAssignRack',bill)+'"'+(stage==='Rack pending'?'':' disabled')+'>'+(rackDone?'� ':'')+'Rack</button></div>';
 }
 async function toggleQuickStage(id,name,button){
  if(savingQuickStage){if(button?.type==='checkbox')button.checked=false;return}
@@ -1446,7 +1446,7 @@ async function toggleQuickStage(id,name,button){
 async function quickAssignRack(id){
  const bill=bills.find(b=>b.id===id&&isOrderBill(b));
  if(!bill||productionStage(bill)!=='Rack pending')return;
- const input=prompt('Rack number 1–50 (blank = auto assign)','');
+ const input=prompt('Rack number 1-50 (blank = auto assign)','');
  if(input===null)return;
  await saveProductionRack(id,input);
 }
@@ -1482,9 +1482,9 @@ function productionBoardMarkup(orders,includeDelivered=false,allowSkip=false,sea
    const action=esc('toggleQuickStage('+JSON.stringify(bill.id)+','+JSON.stringify(stage)+',this)');
    let controls='';
    if(quickStages.includes(stage))controls='<label class="stage-tick"><input type="checkbox" onchange="'+action+'"> '+esc(stage)+' Done</label>';
-   if(stage==='Rack pending')controls='<div class="rack-save-row"><input inputmode="numeric" aria-label="Rack number" placeholder="1–50 / auto"><button type="button" onclick="'+esc('saveProductionRack('+JSON.stringify(bill.id)+',this.previousElementSibling.value)')+'">Rack ✓</button></div> '+orderButton('dispatchProduction',bill,'Courier / Bus','secondary');
-   if(stage==='Rack'||stage==='Courier'||stage==='Rack pending')controls+=(stage==='Rack'?' <strong class="rack-number">Rack '+esc(bill.rackNo||'—')+'</strong> '+orderButton('dispatchProduction',bill,'Courier / Bus','secondary'):'')+' <label class="stage-tick"><input type="checkbox" onchange="'+esc('deliverProduction('+JSON.stringify(bill.id)+',this)')+'"> Delivered</label>';
-   return '<article class="production-mini"><div class="production-mini-info">'+billCardIdentifiers(bill)+'<strong>'+esc(bill.customer||'Customer')+'</strong><small>'+esc([billQuantity(bill)+' pcs',villageName(bill),bill.delivery,stage==='Courier'?courierServiceName(bill):''].filter(Boolean).join(' · '))+'</small>'+quickStagesMarkup(bill)+'</div><div class="production-mini-actions">'+controls+' '+orderButton('printBill',bill,'Preview','secondary')+(stage==='Courier'||stage==='Rack pending'?orderButton('printCourier',bill,'Courier Label','secondary'):'')+(allowSkip?orderButton('skipPending',bill,'Skip','secondary'):'')+quickBillActions(bill)+'</div></article>';
+   if(stage==='Rack pending')controls='<div class="rack-save-row"><input inputmode="numeric" aria-label="Rack number" placeholder="1-50 / auto"><button type="button" onclick="'+esc('saveProductionRack('+JSON.stringify(bill.id)+',this.previousElementSibling.value)')+'">Rack �</button></div> '+orderButton('dispatchProduction',bill,'Courier / Bus','secondary');
+   if(stage==='Rack'||stage==='Courier'||stage==='Rack pending')controls+=(stage==='Rack'?' <strong class="rack-number">Rack '+esc(bill.rackNo||'-')+'</strong> '+orderButton('dispatchProduction',bill,'Courier / Bus','secondary'):'')+' <label class="stage-tick"><input type="checkbox" onchange="'+esc('deliverProduction('+JSON.stringify(bill.id)+',this)')+'"> Delivered</label>';
+   return '<article class="production-mini"><div class="production-mini-info">'+billCardIdentifiers(bill)+'<strong>'+esc(bill.customer||'Customer')+'</strong><small>'+esc([billQuantity(bill)+' pcs',villageName(bill),bill.delivery,stage==='Courier'?courierServiceName(bill):''].filter(Boolean).join(' � '))+'</small>'+quickStagesMarkup(bill)+'</div><div class="production-mini-actions">'+controls+' '+orderButton('printBill',bill,'Preview','secondary')+(stage==='Courier'||stage==='Rack pending'?orderButton('printCourier',bill,'Courier Label','secondary'):'')+(allowSkip?orderButton('skipPending',bill,'Skip','secondary'):'')+quickBillActions(bill)+'</div></article>';
   }).join('')||'<p class="muted lane-empty">No orders</p>')+'</div></section>';
  }).join('')+'</div>';
 }
@@ -1495,13 +1495,13 @@ function renderProduction(){
 }
 let activeStageBill=null;
 function openStages(id){const b=bills.find(x=>x.id===id);if(!b||!isOrderBill(b))return;activeStageBill=id;show('production');stageeditor.scrollIntoView({block:'start'})}
-function renderStages(){const b=bills.find(x=>x.id===activeStageBill),el=$('stageeditor');el.hidden=!b;if(!b){el.innerHTML='';return}b.stages=b.stages||[];el.innerHTML='<h3>'+esc(b.no)+' — '+esc(b.customer)+'</h3><p class="muted">Any number of optional steps. Tick completed steps, edit names and notes, move steps up/down, or remove them. Changes save immediately for all staff.</p>'+b.stages.map((st,i)=>'<div class="stage-row"><input type="checkbox" '+(st.done?'checked':'')+' onchange="changeStage('+i+',&quot;done&quot;,this.checked)" aria-label="Stage complete"><input type="text" value="'+esc(st.name)+'" onchange="changeStage('+i+',&quot;name&quot;,this.value)" aria-label="Stage name"><input class="stage-note" type="text" placeholder="Reminder / Notes" value="'+esc(st.note||'')+'" onchange="changeStage('+i+',&quot;note&quot;,this.value)"><button class="secondary" onclick="shiftStage('+i+',-1)" '+(i===0?'disabled':'')+'>↑</button><button class="secondary" onclick="shiftStage('+i+',1)" '+(i===b.stages.length-1?'disabled':'')+'>↓</button><button class="secondary" onclick="removeStage('+i+')">✕</button></div>').join('')+'<div class="stage-controls"><input id="nextstage" placeholder="Next stage (e.g. Cutting / Printing)" list="stagechoices"><datalist id="stagechoices"><option value="Order Received"><option value="Cutting"><option value="Printing"><option value="Stitching"><option value="Checking"><option value="Packing"><option value="Rack"><option value="Courier / Bus"><option value="Delivered"></datalist><button onclick="addStage()">+ Add Stage</button><button class="secondary" onclick="show(&quot;history&quot;)">Back to Bill History</button></div><p class="muted">Completed '+b.stages.filter(x=>x.done).length+' / '+b.stages.length+' stages</p>'}
+function renderStages(){const b=bills.find(x=>x.id===activeStageBill),el=$('stageeditor');el.hidden=!b;if(!b){el.innerHTML='';return}b.stages=b.stages||[];el.innerHTML='<h3>'+esc(b.no)+' - '+esc(b.customer)+'</h3><p class="muted">Any number of optional steps. Tick completed steps, edit names and notes, move steps up/down, or remove them. Changes save immediately for all staff.</p>'+b.stages.map((st,i)=>'<div class="stage-row"><input type="checkbox" '+(st.done?'checked':'')+' onchange="changeStage('+i+',&quot;done&quot;,this.checked)" aria-label="Stage complete"><input type="text" value="'+esc(st.name)+'" onchange="changeStage('+i+',&quot;name&quot;,this.value)" aria-label="Stage name"><input class="stage-note" type="text" placeholder="Reminder / Notes" value="'+esc(st.note||'')+'" onchange="changeStage('+i+',&quot;note&quot;,this.value)"><button class="secondary" onclick="shiftStage('+i+',-1)" '+(i===0?'disabled':'')+'></button><button class="secondary" onclick="shiftStage('+i+',1)" '+(i===b.stages.length-1?'disabled':'')+'></button><button class="secondary" onclick="removeStage('+i+')">?</button></div>').join('')+'<div class="stage-controls"><input id="nextstage" placeholder="Next stage (e.g. Cutting / Printing)" list="stagechoices"><datalist id="stagechoices"><option value="Order Received"><option value="Cutting"><option value="Printing"><option value="Stitching"><option value="Checking"><option value="Packing"><option value="Rack"><option value="Courier / Bus"><option value="Delivered"></datalist><button onclick="addStage()">+ Add Stage</button><button class="secondary" onclick="show(&quot;history&quot;)">Back to Bill History</button></div><p class="muted">Completed '+b.stages.filter(x=>x.done).length+' / '+b.stages.length+' stages</p>'}
 function changeStage(i,k,v){let b=bills.find(x=>x.id===activeStageBill);if(!b||!b.stages[i])return;b.stages[i][k]=v;if(k==='done'){const stage=b.stages[i];stage.completedAt=v?new Date().toISOString():null;if(matchesQuickStage(stage,'Cutting'))b.cutCompleted=v;if(matchesQuickStage(stage,'Packing')&&!v&&b.status==='Packing Completed')b.status='Pending Bills';if(b.status==='Pending Bills'&&quickStages.every(name=>quickStageDone(b,name)))b.status='Packing Completed'}persist();renderStages();renderProduction()}
 function addStage(){let b=bills.find(x=>x.id===activeStageBill),name=$('nextstage').value.trim();if(!b||!name)return alert('Enter stage name');b.stages.push({name,done:false,note:'',completedAt:null});persist();renderStages()}
 function removeStage(i){let b=bills.find(x=>x.id===activeStageBill);if(!b)return;b.stages.splice(i,1);persist();renderStages()}
 function shiftStage(i,d){let b=bills.find(x=>x.id===activeStageBill),j=i+d;if(!b||j<0||j>=b.stages.length)return;[b.stages[i],b.stages[j]]=[b.stages[j],b.stages[i]];persist();renderStages()}
 
-const STAFF=['திருமால்','Nandhini','Kumatha','Geetha','Revathi','Bharathi','Archana','Surya','Jeevitha'];
+const STAFF=['????????','Nandhini','Kumatha','Geetha','Revathi','Bharathi','Archana','Surya','Jeevitha'];
 let savedBillingStaff={};
 function activeBillingStaffNames(){
  const names=new Map(STAFF.map(name=>[name.toLowerCase(),name]));
@@ -1582,8 +1582,8 @@ function phoneDigits(v){return String(v||'').replace(/\D/g,'').replace(/^(?:0091
 let lastAutoPhone='', searchRequest=0, selectedCustomerName='';
 function customerDirectory(){const byPhone=new Map();for(const b of bills){const p=phoneDigits(b.mobile),name=String(b.customer||'').trim();if(p.length!==10||!name||name==='Walk-in Customer')continue;byPhone.set(p,b)}return [...byPhone.values()]}
 function clearCustomerAddress(){for(const k of ['receiver','receiverphone','receiverphone2','address','city','district','pincode','landmark','village',...OPTIONAL_CUSTOMER_FIELDS])$(k).value='';$('state').value='Tamil Nadu';$('customerhistory').textContent='';}
-function selectCustomer(b){const phone=phoneDigits(b.mobile);if(lastAutoPhone!==phone){for(const k of ['receiver','receiverphone','receiverphone2','address','city','district','state','pincode','landmark','village',...OPTIONAL_CUSTOMER_FIELDS])$(k).value=b[k]||(k==='state'?'Tamil Nadu':'')}lastAutoPhone=phone;selectedCustomerName=b.customer;$('customer').value=b.customer;$('customer').dataset.autofilled='yes';$('mobile').value=phone;$('customerMatches').hidden=true;$('phonehint').textContent='✓ Existing customer found';$('customerhistory').textContent=customerBills(phone).length+' previous bill(s)';calculate()}
-function matchCustomers(kind){if(editId||currentType==='direct')return;const box=$('customerMatches'),raw=$(kind).value.trim(),query=kind==='mobile'?phoneDigits(raw):raw.toLocaleLowerCase();box.replaceChildren();box.hidden=true;if(!query)return;const list=customerDirectory().filter(b=>kind==='mobile'?phoneDigits(b.mobile).includes(query):String(b.customer).toLocaleLowerCase().includes(query));const exact=list.filter(b=>kind==='mobile'?phoneDigits(b.mobile)===query:String(b.customer).trim().toLocaleLowerCase()===query);if(exact.length===1){selectCustomer(exact[0]);return}if(!list.length){$('phonehint').textContent='No matching customer — enter new details if needed.';return}for(const b of list.slice(0,15)){const btn=document.createElement('button');btn.type='button';btn.className='secondary';btn.textContent=b.customer+' — '+phoneDigits(b.mobile);btn.onclick=()=>selectCustomer(b);box.appendChild(btn)}box.hidden=false;$('phonehint').textContent='Select matching customer'}
+function selectCustomer(b){const phone=phoneDigits(b.mobile);if(lastAutoPhone!==phone){for(const k of ['receiver','receiverphone','receiverphone2','address','city','district','state','pincode','landmark','village',...OPTIONAL_CUSTOMER_FIELDS])$(k).value=b[k]||(k==='state'?'Tamil Nadu':'')}lastAutoPhone=phone;selectedCustomerName=b.customer;$('customer').value=b.customer;$('customer').dataset.autofilled='yes';$('mobile').value=phone;$('customerMatches').hidden=true;$('phonehint').textContent='� Existing customer found';$('customerhistory').textContent=customerBills(phone).length+' previous bill(s)';calculate()}
+function matchCustomers(kind){if(editId||currentType==='direct')return;const box=$('customerMatches'),raw=$(kind).value.trim(),query=kind==='mobile'?phoneDigits(raw):raw.toLocaleLowerCase();box.replaceChildren();box.hidden=true;if(!query)return;const list=customerDirectory().filter(b=>kind==='mobile'?phoneDigits(b.mobile).includes(query):String(b.customer).toLocaleLowerCase().includes(query));const exact=list.filter(b=>kind==='mobile'?phoneDigits(b.mobile)===query:String(b.customer).trim().toLocaleLowerCase()===query);if(exact.length===1){selectCustomer(exact[0]);return}if(!list.length){$('phonehint').textContent='No matching customer - enter new details if needed.';return}for(const b of list.slice(0,15)){const btn=document.createElement('button');btn.type='button';btn.className='secondary';btn.textContent=b.customer+' - '+phoneDigits(b.mobile);btn.onclick=()=>selectCustomer(b);box.appendChild(btn)}box.hidden=false;$('phonehint').textContent='Select matching customer'}
 let customerSearchTimer;
 function searchCustomers(kind){if(editId||currentType==='direct')return;const request=++searchRequest;matchCustomers(kind);clearTimeout(customerSearchTimer);const value=$(kind).value;customerSearchTimer=setTimeout(()=>{if(currentUser)refreshFromServer().then(()=>{if(request===searchRequest&&$(kind).value===value&&!editId&&$('editor').classList.contains('active'))matchCustomers(kind)})},300)}
 function autoFillCustomerByPhone(){matchCustomers('mobile')}
@@ -1695,7 +1695,7 @@ async function renderCustomerPhoto(){
  $('removecustomerphoto').hidden=!customerPhoto;
  status.textContent='';
  if(!customerPhoto)return;
- status.textContent='Loading photo…';
+ status.textContent='Loading photo.';
  try{
   const blob=await attachmentBlob(customerPhoto);
   if(version!==customerPhotoPreviewVersion)return;
@@ -1774,8 +1774,8 @@ function setVoiceState(state,message=''){
  button.dataset.state=state;
  button.disabled=state==='connecting'||state==='finishing';
  $('recordlabel').textContent={
-  idle:'🎙 Voice Note', connecting:'Connecting microphone…',
-  recording:'● Recording', finishing:'Preparing voice note…'
+  idle:'?? Voice Note', connecting:'Connecting microphone.',
+  recording:'? Recording', finishing:'Preparing voice note.'
  }[state];
  $('recordtimer').hidden=!recording;
  $('recordstop').hidden=!recording;
@@ -1889,7 +1889,7 @@ function renderAttachments(){let el=document.getElementById('attachmentlist');if
 function removeAttachment(i){let a=attachDraft[i];if(!a||!confirm('Delete '+a.name+'? '+(editId?'Update Bill':'Save Bill')+' to confirm changes.'))return;attachDraft.splice(i,1);renderAttachments();document.getElementById('attachmentpreview').innerHTML=''}
 function replaceAttachment(i){let a=attachDraft[i];if(!a)return;let input=document.createElement('input');input.type='file';input.accept=a.kind==='image'?'.jpg,.jpeg,.png,.webp':a.kind==='excel'?'.xlsx,.xls,.csv':'audio/*';input.onchange=()=>{let f=input.files?.[0];if(!f)return;if(a.kind==='image'&&!supportedDesign(f))return alert('Choose JPG, PNG or WebP');if(a.kind==='excel'&&!/\.(xlsx|xls|csv)$/i.test(f.name))return alert('Choose Excel or CSV');if(f.size>MAX_ATTACHMENT)return alert('Each attachment must be 4 MB or smaller.');attachDraft[i]={...a,id:crypto.randomUUID(),remote:false,name:f.name,blob:f,created:new Date().toISOString()};renderAttachments();document.getElementById('attachmentpreview').innerHTML=''};input.click()}
 async function downloadAttachment(i){let a=attachDraft[i];if(!a)return;let blob;try{blob=await attachmentBlob(a)}catch(e){return alert('Cannot download: '+e.message)}let url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=a.name;link.click();setTimeout(()=>URL.revokeObjectURL(url),3000)}
-async function previewAttachment(i){let a=attachDraft[i],box=document.getElementById('attachmentpreview');if(!a)return;box.innerHTML='Loading…';try{await attachmentBlob(a)}catch(e){box.textContent='Cannot load attachment: '+e.message;return}box.innerHTML='';if(a.kind==='image'||a.kind==='audio'){let url=URL.createObjectURL(a.blob),el=document.createElement(a.kind==='image'?'img':'audio');el.src=url;if(a.kind==='audio')el.controls=true;else{el.style.maxWidth='100%';el.style.maxHeight='400px'}box.appendChild(el);return}if(/\.csv$/i.test(a.name)){let text=await a.blob.text();renderCsvPreview(text,box);return}if(typeof XLSX!=='undefined'){try{let bytes=await a.blob.arrayBuffer(),wb=XLSX.read(bytes,{type:'array'});let select=document.createElement('select');for(let name of wb.SheetNames){let opt=document.createElement('option');opt.textContent=name;select.appendChild(opt)}let holder=document.createElement('div');box.append(select,holder);let show=()=>{holder.innerHTML=XLSX.utils.sheet_to_html(wb.Sheets[select.value],{editable:false})};select.onchange=show;show();return}catch(e){box.textContent='Preview failed: '+e.message;return}}box.textContent='Excel preview library is unavailable offline. Download the original Excel file to view it.'}
+async function previewAttachment(i){let a=attachDraft[i],box=document.getElementById('attachmentpreview');if(!a)return;box.innerHTML='Loading.';try{await attachmentBlob(a)}catch(e){box.textContent='Cannot load attachment: '+e.message;return}box.innerHTML='';if(a.kind==='image'||a.kind==='audio'){let url=URL.createObjectURL(a.blob),el=document.createElement(a.kind==='image'?'img':'audio');el.src=url;if(a.kind==='audio')el.controls=true;else{el.style.maxWidth='100%';el.style.maxHeight='400px'}box.appendChild(el);return}if(/\.csv$/i.test(a.name)){let text=await a.blob.text();renderCsvPreview(text,box);return}if(typeof XLSX!=='undefined'){try{let bytes=await a.blob.arrayBuffer(),wb=XLSX.read(bytes,{type:'array'});let select=document.createElement('select');for(let name of wb.SheetNames){let opt=document.createElement('option');opt.textContent=name;select.appendChild(opt)}let holder=document.createElement('div');box.append(select,holder);let show=()=>{holder.innerHTML=XLSX.utils.sheet_to_html(wb.Sheets[select.value],{editable:false})};select.onchange=show;show();return}catch(e){box.textContent='Preview failed: '+e.message;return}}box.textContent='Excel preview library is unavailable offline. Download the original Excel file to view it.'}
 function renderCsvPreview(text,box){let rows=text.replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean).slice(0,150).map(line=>line.split(','));let table=document.createElement('table');for(let row of rows){let tr=document.createElement('tr');for(let value of row){let td=document.createElement('td');td.textContent=value;tr.appendChild(td)}table.appendChild(tr)}box.appendChild(table)}
 async function commitAttachments(billId){
  const saved=(await serverAttachments(billId)).filter(item=>!isCustomerPhoto(item));
@@ -1922,7 +1922,7 @@ async function api(path,options={}){
 function setSyncState(state){
  const el=$('syncstate');if(!el)return;
  el.classList.toggle('offline',state==='offline');
- el.textContent=state==='saving'?'● Saving…':state==='offline'?'● Offline — changes are not being saved':'● Synced with all devices';
+ el.textContent=state==='saving'?'? Saving.':state==='offline'?'? Offline - changes are not being saved':'? Synced with all devices';
 }
 function billOrder(bill){return syncMeta.get(bill.id)?.sequence??Number.MAX_SAFE_INTEGER}
 function sortBills(){bills.sort((a,b)=>billOrder(a)-billOrder(b))}
@@ -2051,7 +2051,7 @@ async function boot(){
   if(!status.user)return showLogin('',needsSetup);
   currentUser=status.user;
   mountCredential('loginscreen',false);$('userbar').classList.remove('hidden');
-  $('username').textContent='👤 '+currentUser.name+(currentUser.role==='admin'?' (Admin)':'');
+  $('username').textContent='?? '+currentUser.name+(currentUser.role==='admin'?' (Admin)':'');
   setSyncState('saving');
   bills=[];syncMeta.clear();syncSeq=0;
   await pullBills();
@@ -2065,7 +2065,7 @@ const showPage=show;
 show=function(page){if(page!=='editor')stopVoiceRecording();mountAccountCredentials(page==='settings'&&!!currentUser);showPage(page);if(page==='settings')renderAccount();if(currentUser&&page!=='editor')refreshFromServer()};
 function renderAccount(){
  if(!currentUser)return;
- $('accountinfo').textContent='Signed in as '+currentUser.name+' · '+currentUser.mobile+' · '+(currentUser.role==='admin'?'Admin':'Staff');
+ $('accountinfo').textContent='Signed in as '+currentUser.name+' � '+currentUser.mobile+' � '+(currentUser.role==='admin'?'Admin':'Staff');
  $('staffpanel').classList.toggle('hidden',currentUser.role!=='admin');
  $('whatsappapipanel').classList.toggle('hidden',currentUser.role!=='admin');
  
@@ -2087,11 +2087,11 @@ async function sendInvoiceTemplate(language){
  if(sendingInvoice)return;
  const b=activePreviewBill,meta=b&&syncMeta.get(b.id);
  if(!b||isQuotation(b)||!meta||meta.json!==JSON.stringify(b)||$('previewpaper').dataset.snapshot!==meta.json)return alert('Save and reopen this invoice first.');
- if(!confirm('Send '+(language==='ta'?'Tamil PDF link (7 days)':'English invoice summary')+' for '+b.no+' to '+b.customer+' on '+b.mobile+'? Confirm customer consent.'))return;
+ if(!confirm('Send '+(language==='ta'?'Tamil PDF link (7 days)':'English invoice with PDF')+' for '+b.no+' to '+b.customer+' on '+b.mobile+'? Confirm customer consent.'))return;
  sendingInvoice=true;
  try{
   const body={id:b.id,version:meta.version,language};
-  if(language==='ta'){
+  if(language==='ta'||language==='en'){
    const paper=$('previewpaper');
    await document.fonts.ready;
    await Promise.all([...paper.querySelectorAll('img')].filter(i=>!i.closest('.invoice-design')).map(i=>i.decode()));
@@ -2112,7 +2112,7 @@ async function changePassword(){
 async function loadStaff(){
  try{
   const {staff}=await api('/api/staff');
-  $('stafflist').innerHTML=staff.map(person=>'<div class="staffrow"><span><b>'+esc(person.name)+'</b> · '+esc(person.mobile)+' · '+(person.role==='admin'?'Admin':'Staff')+(person.active?'':' · <b style="color:#b53645">Disabled</b>')+'</span>'+
+  $('stafflist').innerHTML=staff.map(person=>'<div class="staffrow"><span><b>'+esc(person.name)+'</b> � '+esc(person.mobile)+' � '+(person.role==='admin'?'Admin':'Staff')+(person.active?'':' � <b style="color:#b53645">Disabled</b>')+'</span>'+
    '<button type="button" class="secondary" onclick="resetStaffPassword('+person.id+')">Reset Password</button>'+
    (person.id===currentUser.id?'':'<button type="button" class="secondary" onclick="updateStaff('+person.id+',{role:&quot;'+(person.role==='admin'?'staff':'admin')+'&quot;})">'+(person.role==='admin'?'Make Staff':'Make Admin')+'</button>'+
    '<button type="button" class="'+(person.active?'danger':'secondary')+'" onclick="updateStaff('+person.id+',{active:'+(!person.active)+'})">'+(person.active?'Disable':'Enable')+'</button>')+'</div>').join('');
@@ -2141,7 +2141,7 @@ function importChunks(list){const chunks=[];for(let i=0;i<list.length;i+=200)chu
 async function startImport(list,source,fromBrowser){
  const panel=$('importpanel');panel.classList.remove('hidden');
  if(!list.length){panel.innerHTML='<b>No bills found in the '+esc(source)+'.</b>';return}
- panel.innerHTML='Checking '+list.length+' bills against the shared database…';
+ panel.innerHTML='Checking '+list.length+' bills against the shared database.';
  try{
   const total={added:0,duplicates:0,conflicts:0,invalid:0,conflictNumbers:[]};
   for(const chunk of importChunks(list)){
@@ -2150,12 +2150,12 @@ async function startImport(list,source,fromBrowser){
    total.conflictNumbers.push(...r.conflictNumbers);
   }
   importJob={list,source,fromBrowser};
-  panel.innerHTML='<h3>Import check — '+esc(source)+'</h3><ul>'+
+  panel.innerHTML='<h3>Import check - '+esc(source)+'</h3><ul>'+
    '<li><b>'+total.added+'</b> new bills will be added with their original invoice numbers</li>'+
    '<li><b>'+total.duplicates+'</b> bills are already in the shared database and will be skipped</li>'+
-   (total.conflicts?'<li><b>'+total.conflicts+'</b> bills use an invoice number already taken by a different bill ('+esc(total.conflictNumbers.slice(0,12).join(', '))+(total.conflictNumbers.length>12?'…':'')+')</li>':'')+
+   (total.conflicts?'<li><b>'+total.conflicts+'</b> bills use an invoice number already taken by a different bill ('+esc(total.conflictNumbers.slice(0,12).join(', '))+(total.conflictNumbers.length>12?'.':'')+')</li>':'')+
    (total.invalid?'<li><b>'+total.invalid+'</b> entries are not valid bills and will be skipped</li>':'')+'</ul>'+
-   (total.conflicts?'<label style="display:flex;gap:8px;align-items:center;font-weight:normal"><input type="checkbox" id="importrenumber" style="width:auto"> Also import the conflicting bills with new invoice numbers (the old number is kept on the bill as “original number”)</label>':'')+
+   (total.conflicts?'<label style="display:flex;gap:8px;align-items:center;font-weight:normal"><input type="checkbox" id="importrenumber" style="width:auto"> Also import the conflicting bills with new invoice numbers (the old number is kept on the bill as "original number")</label>':'')+
    '<p class="muted">Nothing is deleted or replaced'+(fromBrowser?'. The bills stay in this browser as well':'')+'.</p>'+
    '<div class="actions"><button type="button" onclick="commitImport()"'+(total.added||total.conflicts?'':' disabled')+'>Import Now</button><button type="button" class="secondary" onclick="cancelImport()">Cancel</button></div>';
  }catch(error){panel.innerHTML='<b>Import check failed:</b> '+esc(error.message)}
@@ -2165,7 +2165,7 @@ async function commitImport(){
  if(!importJob)return;
  const {list,source,fromBrowser}=importJob;importJob=null;
  const renumberConflicts=!!$('importrenumber')?.checked;
- const panel=$('importpanel');panel.innerHTML='Importing… keep this page open.';
+ const panel=$('importpanel');panel.innerHTML='Importing. keep this page open.';
  const total={added:0,duplicates:0,conflicts:0,renumbered:0,invalid:0,racksCleared:0};
  const onServer=new Set();
  try{
@@ -2174,11 +2174,11 @@ async function commitImport(){
    for(const key of Object.keys(total))total[key]+=r[key];
    r.addedIds.forEach(id=>onServer.add(id));r.existingIds.forEach(id=>onServer.add(id));
   }
- }catch(error){panel.innerHTML='<b>Import stopped:</b> '+esc(error.message)+'<br>Bills imported before the error are saved. Running the import again is safe — duplicates are skipped.';await refreshFromServer();return}
+ }catch(error){panel.innerHTML='<b>Import stopped:</b> '+esc(error.message)+'<br>Bills imported before the error are saved. Running the import again is safe - duplicates are skipped.';await refreshFromServer();return}
  await refreshFromServer();
  let files=0,fileErrors=0;
  if(fromBrowser){
-  panel.innerHTML='Bills imported. Uploading attachments saved in this browser…';
+  panel.innerHTML='Bills imported. Uploading attachments saved in this browser.';
   try{
    const local=(await legacyAttachments()).filter(item=>onServer.has(String(item.billId||'').toLowerCase())&&item.blob instanceof Blob&&/^[0-9a-f-]{36}$/i.test(item.id));
    for(const item of local){
@@ -2188,9 +2188,9 @@ async function commitImport(){
   }catch(error){fileErrors++}
   if(!sharedShop){try{const old=JSON.parse(localStorage.getItem('rainbow_shop_details')||'null');if(old)sharedShop=(await api('/api/settings/shop',{method:'PUT',body:{shop:old}})).shop}catch{}}
  }
- panel.innerHTML='<h3>Import finished — '+esc(source)+'</h3><ul><li><b>'+total.added+'</b> bills added'+(total.renumbered?' ('+total.renumbered+' with new invoice numbers)':'')+'</li><li><b>'+total.duplicates+'</b> duplicates skipped</li>'+
+ panel.innerHTML='<h3>Import finished - '+esc(source)+'</h3><ul><li><b>'+total.added+'</b> bills added'+(total.renumbered?' ('+total.renumbered+' with new invoice numbers)':'')+'</li><li><b>'+total.duplicates+'</b> duplicates skipped</li>'+
   (total.conflicts-total.renumbered>0?'<li><b>'+(total.conflicts-total.renumbered)+'</b> bills with a clashing invoice number skipped</li>':'')+
-  (total.racksCleared?'<li><b>'+total.racksCleared+'</b> imported orders had a rack number already in use — their rack was cleared, please re-assign</li>':'')+
+  (total.racksCleared?'<li><b>'+total.racksCleared+'</b> imported orders had a rack number already in use - their rack was cleared, please re-assign</li>':'')+
   (fromBrowser?'<li><b>'+files+'</b> attachments uploaded'+(fileErrors?' ('+fileErrors+' could not be uploaded)':'')+'</li>':'')+
   '</ul><div class="actions"><button type="button" class="secondary" onclick="cancelImport()">Close</button></div>';
 }
@@ -2203,3 +2203,5 @@ function importBrowserBills(){
 
 boot();
 </script></body></html>
+
+
