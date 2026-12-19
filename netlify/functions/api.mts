@@ -1,5 +1,5 @@
 import { PDFDocument } from "pdf-lib";
-// Rainbow Sports Billing — secure shared API (Netlify Functions + Netlify Database + Netlify Blobs)
+// Rainbow Sports Billing - secure shared API (Netlify Functions + Netlify Database + Netlify Blobs)
 import type { Config } from "@netlify/functions";
 import { getDatabase } from "@netlify/database";
 import { getStore } from "@netlify/blobs";
@@ -264,7 +264,7 @@ async function saveBills(staff: Staff, changes: any[]) {
       if (!existing && version !== null) throw new HttpError(409, "This bill is no longer available. The list has been refreshed.");
       if (existing) {
         if (Number(version) !== existing.version)
-          throw new HttpError(409, `Another staff member just updated ${existing.no}. The latest copy has been loaded — please make your change again.`);
+          throw new HttpError(409, `Another staff member just updated ${existing.no}. The latest copy has been loaded - please make your change again.`);
         if (existing.type === "quotation" && bill.type === "order") {
           bill.no = await nextInvoiceNumber(c, "order");
           bill.quotationNo = existing.no;
@@ -570,7 +570,8 @@ async function route(req: Request): Promise<Response> {
     if(!/^[6-9]\d{9}$/.test(phone))throw new HttpError(400,"Check customer mobile number.");
     const ta=language==="ta";
     let values=[b.customer||"Customer",b.no,Number(b.total).toFixed(2)];
-    if(ta){
+    let documentUrl = "";
+    if(ta || language === "en"){
       if(!origin||!/^https:\/\/[a-z0-9.-]+$/i.test(origin)||new URL(origin).origin!==url.origin)throw new HttpError(503,"Set WA_PUBLIC_ORIGIN to this HTTPS site without trailing slash.");
       const doc=await PDFDocument.create();
       if(sample===true){
@@ -595,10 +596,17 @@ async function route(req: Request): Promise<Response> {
       const key=randomBytes(32).toString("hex");
       await q("DELETE FROM wa_invoice_links WHERE expires<=now()");
       await q("INSERT INTO wa_invoice_links VALUES($1,$2,now()+interval '7 days')",[sha256(key),Buffer.from(await doc.save())]);
-      values=[origin+"/api/invoice-pdf/"+key+".pdf"];
+      documentUrl=origin+"/api/invoice-pdf/"+key+".pdf";
+      if(ta) values=[documentUrl];
+    }
+    if(!ta){
+      const total=Number(b.total);
+      const paid=Array.isArray(b.payments)?b.payments.reduce((sum:number,p:any)=>sum+(Number(p.amount)||0),0):0;
+      if(!Number.isFinite(total)||!b.no||!b.date)throw new HttpError(400,"Invoice date, number or total is missing.");
+      values=[b.customer||"Customer",b.no,b.date,total.toFixed(2),paid.toFixed(2),Math.max(0,total-paid).toFixed(2)];
     }
     const variables=Object.fromEntries(values.map((x,i)=>["variables_"+(i+1),String(x).replace(/\s+/g," ").trim()]));
-    const payload={to:"91"+phone,type:"template",template:{name:ta?"rainbow_sports_bill_tamil":"invoice",language,...variables}};
+    const payload={to:"91"+phone,type:"template",template:{name:ta?"rainbow_sports_bill_tamil":"invoice_update",language,...(!ta?{header_type:"document",header_url:documentUrl,header_filename:"Invoice.pdf"}:{}),...variables}};
     const response=await fetch("https://wabbs.in/api/wa-send",{method:"POST",redirect:"error",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify(payload),signal:AbortSignal.timeout(12000)});
     const result:any=await response.json();
     if(!response.ok||result.success!==true||!result.message_id)throw new HttpError(502,"WABBS did not confirm acceptance. Code "+(Number(result.error?.code)||"unknown"));
@@ -747,3 +755,5 @@ export default async (req: Request) => {
 export const config: Config = {
   path: "/api/*",
 };
+
+
