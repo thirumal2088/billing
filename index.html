@@ -442,6 +442,7 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
 const UPI='BHARATPE2C0Y0N0U1U34312@unitype',KEY='rainbow_billing_v3';let bills=[],currentType='order',editId=null,editVersion=null;const $=id=>document.getElementById(id),money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function persist(versions={}){
  for(const bill of bills){
   if(bill.type==='order'&&bill.status==='Delivered'){
+   if(bill.rackNo)bill.lastRackNo=bill.rackNo;
    delete bill.rackNo;
    // Keep the previous rack as a historical invoice reference.
   }
@@ -768,7 +769,7 @@ function assignRack(id,input=''){
  renderCredit();
  return true;
 }
-function releaseRackForCourier(b){if(b.rackNo)b.lastRackNo=b.rackNo;b.rackNo='';b.status='Courier / Bus'}
+function releaseRackForCourier(b){b.status='Courier / Bus'}
 function dispatchRackCourier(id){const b=bills.find(x=>x.id===id);if(!b||!isOrderBill(b))return;const service=prompt('Courier / transport name (ST Courier, DTDC, MSS Transport or other):',courierServiceName(b)||'');if(service===null)return;const name=service.trim();if(!name)return alert('Enter a courier / transport name');const known=['ST Courier','DTDC','MSS Transport','Professional Courier'];b.courierservice=known.find(x=>x.toLowerCase()===name.toLowerCase())||'other';b.othercourierservice=b.courierservice==='other'?name:'';releaseRackForCourier(b);persist();renderRack();renderDashboard();renderHistory();renderCredit()}
 function clearRack(id){let b=bills.find(x=>x.id===id);if(!b||!isOrderBill(b)||!confirm('Clear this rack assignment?'))return;b.rackNo='';if(b.status==='Ready in Rack')b.status='Packing Completed';persist();renderDashboard()}
 function markRackDelivered(id){let b=bills.find(x=>x.id===id);if(!b||!isOrderBill(b)||!confirm('Confirm parcel handed over to customer?'))return;b.status='Delivered';persist();renderRack();renderDashboard();renderHistory();renderCredit();return true}
@@ -862,9 +863,10 @@ function deliverySchedule(orders,now=new Date()){
  return html;
 }
 function rackGroup(b){
- if(!isOrderBill(b)||b.status==='Courier / Bus')return -1;
+ if(!isOrderBill(b))return -1;
  if(b.status==='Delivered')return 2;
- return rackSlot(b.rackNo)?1:0;
+ if(rackSlot(b.rackNo))return 1;
+ return b.status==='Courier / Bus'?-1:0;
 }
 function placeParcel(id,input){
  const b=bills.find(x=>x.id===id);
