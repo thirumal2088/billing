@@ -626,11 +626,15 @@ function hasCourierDetails(bill){
 }
 function formBill(){let items=getItems(),a=amounts(items);
  const existing=bills.find(b=>b.id===editId);
- if(currentType==='direct')return {
-  ...existing,id:existing?.id||crypto.randomUUID(),no:existing?.no||nextNo('direct'),type:'direct',orderCategory:null,
+ if(currentType==='direct'){
+  const discount=Math.max(0,+$('discount').value||0);
+  a.total=Math.max(0,a.total-discount);
+  return {
+  ...existing,discount,id:existing?.id||crypto.randomUUID(),no:existing?.no||nextNo('direct'),type:'direct',orderCategory:null,
   takenby:$('takenby').value,customer:$('customer').value.trim(),mobile:phoneDigits($('mobile').value),date:$('billdate').value,status:'Shop Sale',items,...a,payments:[...(existing?.payments||[])],
   ...readOptionalCustomerDetails(),...readCourierDetails($('couriertoggle').checked)
  };
+ }
  let redemption=validRedeem(a.total);a.total=Math.max(0,a.total-redemption-(Math.max(0,+$('discount').value||0)));return {village:$('village').value.trim(),teamContact:readTeamContact(),diary:readDiary(),discount:Math.max(0,+$('discount').value||0),id:editId||crypto.randomUUID(),no:existing?.type===currentType?existing.no:nextNo(currentType),type:currentType,orderCategory:$('ordertype').value,teamName:$('ordertype').value==='team'?$('teamname').value.trim():'',customer:$('customer').value.trim()||'Walk-in Customer',mobile:currentType==='quotation'?phoneDigits($('mobile').value):$('mobile').value,...readCourierDetails(),...readOptionalCustomerDetails(),takenby:$('takenby').value,deliveredby:$('deliveredby').value,redeemed:currentType==='order'?redemption:0,date:$('billdate').value,delivery:currentType==='direct'?$('billdate').value:$('deliverydate').value,status:currentType==='quotation'?'Quotation':$('status').value,paymode:bills.find(x=>x.id===editId)?.paymode||'Cash',remarks:$('remarks').value,items,...a,payments:editId?[...bills.find(x=>x.id===editId).payments]:[],stages:editId?[...(bills.find(x=>x.id===editId).stages||[])]:[]}}
 let savingBill=false;
 function updateBillButton(){
