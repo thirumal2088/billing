@@ -410,6 +410,7 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
   <p id="paymenttotals"></p>
   <div id="paymenthistory"></div>
   <fieldset id="paymentfields">
+   <label for="paymentdiscount">Additional Offer / Discount (Rs.)</label><input type="number" id="paymentdiscount" min="0" step="0.01" inputmode="decimal" value="0" oninput="updatePaymentEntryTotal()">
    <div id="balancepayments"></div>
    <button type="button" class="secondary" onclick="addPaymentEntry('balancepayments')">+ Add Payment Method</button>
    <p id="paymententrytotal" aria-live="polite"></p>
@@ -832,7 +833,7 @@ function renderDashboard(){let orders=bills.filter(isOrderBill);
  $('pendingrows').innerHTML=rows.length?productionBoardMarkup(rows,false,false,true):'<p>No cutting orders found.</p>';
 }
 function needsCutting(b){return isOrderBill(b)&&productionStage(b)==='Cutting'}
-var rackView=0;
+var rackView=1;
 function deliverySchedule(orders,now=new Date()){
  const iso=d=>d.toISOString().slice(0,10);
  const local=new Date(now.getTime()+330*60000);
@@ -880,11 +881,12 @@ function renderRack(){
   if(group>=0)groups[group].push(b);
   if(b.status!=='Delivered')groups[3].push(b);
  }
- $('racktabs').innerHTML=['Rack Waiting','In Rack','Delivered','Delivery Schedule'].map((name,i)=>
+ $('racktabs').innerHTML=['Rack Waiting','ரேக்கில் உள்ளது / In Rack','Delivered','Delivery Schedule'].map((name,i)=>
   '<button aria-pressed="'+(rackView===i)+'" class="'+(rackView===i?'':'secondary')+'" onclick="rackView='+i+';renderRack()">'+name+' ('+groups[i].length+')</button>').join('');
  if(rackView===3){$('racklist').innerHTML=deliverySchedule(groups[3]);return}
- $('racklist').innerHTML=groups[rackView].reverse().map(b=>{
-  const action=rackView===2?'':rackView===1?'<strong class="rack-number">Rack '+esc(b.rackNo)+'</strong> '+orderButton('deliverProduction',b,'Delivered'):
+ const shown=rackView===1?groups[1].sort((a,b)=>rackSlot(a.rackNo)-rackSlot(b.rackNo)):groups[rackView].reverse();
+ $('racklist').innerHTML=shown.map(b=>{
+  const action=rackView===2?'':rackView===1?'<strong class="rack-number">Rack '+esc(b.rackNo)+'</strong> '+orderButton('dispatchRackCourier',b,'Send to Courier','secondary')+' '+orderButton('deliverProduction',b,'Delivered'):
    needsCutting(b)?'<small>Cutting pending</small>':'<div class="rack-save-row"><input inputmode="numeric" aria-label="Rack number" placeholder="1-50 / auto"><button onclick="'+esc('placeParcel('+JSON.stringify(b.id)+',this.previousElementSibling.value)')+'">Assign Rack</button></div>';
   return '<article class="production-mini"><div class="production-mini-info">'+billCardIdentifiers(b)+'<strong>'+esc(b.customer)+'</strong><small>'+esc([b.mobile,productionStage(b),b.delivery].filter(Boolean).join(' | '))+'</small></div><div class="production-mini-actions">'+action+' '+orderButton('printBill',b,'Preview','secondary')+quickBillActions(b)+'</div></article>';
  }).join('')||'<p>No matching orders in this tab.</p>';
@@ -988,13 +990,15 @@ function readPaymentEntries(containerId,available){
 function updatePaymentEntryTotal(){
  const bill=bills.find(b=>b.id===paymentBillId);
  const amount=paymentEntryTotal('balancepayments');
- $('paymententrytotal').textContent='Receiving '+money(amount)+' · Remaining '+money(Math.max(0,(bill?balance(bill):0)-amount));
+ const offer=Math.max(0,Number($('paymentdiscount').value)||0);
+ $('paymententrytotal').textContent='Receiving '+money(amount)+' · Remaining '+money(Math.max(0,(bill?balance(bill):0)-offer-amount));
 }
 let paymentBillId=null;
 function addPayment(id){
  const bill=bills.find(b=>b.id===id);
  if(!bill||isQuotation(bill)||Math.round(balance(bill)*100)<1||$('recordpayment').disabled)return;
  paymentBillId=id;
+ $('paymentdiscount').value=0;
  $('paymenttitle').textContent='Payment · '+bill.no+' · '+(bill.customer||bill.mobile||'Customer');
  $('paymenttotals').textContent='Total '+money(bill.total)+' · Paid '+money(paid(bill))+' · Balance '+money(balance(bill));
  $('paymenthistory').replaceChildren(...(bill.payments||[]).map(payment=>{
@@ -1011,11 +1015,13 @@ async function recordBillPayment(){
  const submit=$('recordpayment');
  if(submit.disabled)return;
  const bill=bills.find(b=>b.id===paymentBillId);
- let entries;
+ let entries,offer;
  try{
   if(!bill||isQuotation(bill))throw new Error('This bill is no longer available.');
-  entries=readPaymentEntries('balancepayments',balance(bill));
-  if(!entries.length)throw new Error('Enter at least one payment amount.');
+  const input=$('paymentdiscount');offer=Number(input.value);
+  if(input.validity.badInput||!Number.isFinite(offer)||offer<0||Math.abs(offer*100-Math.round(offer*100))>0.000001||Math.round(offer*100)>Math.round(balance(bill)*100))throw new Error('Enter an offer within the current balance.');
+  entries=readPaymentEntries('balancepayments',Math.max(0,balance(bill)-offer));
+  if(!entries.length&&!offer)throw new Error('Enter a payment or offer amount.');
  }catch(error){
   $('paymenterror').textContent=error.message;
   return;
@@ -1024,6 +1030,8 @@ async function recordBillPayment(){
  submit.disabled=true;
  $('paymentfields').disabled=true;
  try{
+  bill.discount=(Math.round((Number(bill.discount)||0)*100)+Math.round(offer*100))/100;
+  bill.total=(Math.round(Number(bill.total)*100)-Math.round(offer*100))/100;
   bill.payments=[...(bill.payments||[]),...entries];
   if(await persist())$('paymentdialog').close();
   else $('paymenterror').textContent='Payment was not recorded. Check the balance and try again.';
