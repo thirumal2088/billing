@@ -253,6 +253,7 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
 #recordtimer{font-variant-numeric:tabular-nums}
 #recordstatus{margin:0}
 .payment-entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;gap:6px;align-items:end;margin:6px 0}
+#balancepayments .payment-entry-payer-label{grid-column:1 / -1}
 .payment-entry input,.payment-entry select{min-width:0;width:100%}
 .payment-entry button{padding:8px}
 #paymentfields{min-width:0;margin:0}
@@ -949,6 +950,7 @@ function addPaymentEntry(containerId,mode=''){
  if(containerId==='editorpayments'&&currentType==='direct'){
   Array.from(row.querySelector('select').options).find(option=>option.value==='Parcel Payment')?.remove();
  }
+ if(containerId==='balancepayments'){const label=document.createElement('label');label.className='payment-entry-payer-label';label.textContent='Paid by / கொடுத்தவர் பெயர் (optional)';const input=document.createElement('input');input.className='payment-entry-payer';input.maxLength=100;input.autocomplete='off';label.appendChild(input);row.appendChild(label)}
  const refresh=()=>containerId==='editorpayments'?calculate():updatePaymentEntryTotal();
  row.querySelector('.payment-entry-method').value=mode;
  row.addEventListener('input',refresh);
@@ -982,7 +984,8 @@ function readPaymentEntries(containerId,available){
    throw new Error('Enter a valid amount and select a method for each payment.');
   }
   cents+=amountCents;
-  payments.push({amount:amountCents/100,date,mode});
+  const payer=row.querySelector('.payment-entry-payer')?.value.trim()||'';
+  payments.push({amount:amountCents/100,date,mode,...(payer?{payer}: {})});
  }
  if(cents>Math.round(available*100))throw new Error('Combined payments exceed the current balance.');
  return payments;
@@ -1003,7 +1006,7 @@ function addPayment(id){
  $('paymenttotals').textContent='Total '+money(bill.total)+' · Paid '+money(paid(bill))+' · Balance '+money(balance(bill));
  $('paymenthistory').replaceChildren(...(bill.payments||[]).map(payment=>{
   const row=document.createElement('div');
-  row.textContent=money(payment.amount)+' · '+(payment.mode||'Other');
+  row.textContent=[money(payment.amount),payment.mode||'Other',payment.payer?'Paid by: '+payment.payer:'',payment.date?new Date(payment.date).toLocaleDateString('en-IN'):''].filter(Boolean).join(' | ');
   return row;
  }));
  resetPaymentEntries('balancepayments');
