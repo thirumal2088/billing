@@ -399,11 +399,11 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
   <div class="grid">
    <div><label for="watemplatename">Approved template name</label><input id="watemplatename" maxlength="100" pattern="[a-z0-9_]{1,100}" required autocomplete="off" placeholder="invoice_update_tamil"></div>
    <div><label for="watemplatelanguage">Language code</label><input id="watemplatelanguage" pattern="[a-z]{2,3}(_[A-Z]{2})?" maxlength="6" required autocomplete="off" placeholder="ta or en"></div>
-   <div><label for="watemplatepurpose">Purpose</label><select id="watemplatepurpose" onchange="waTemplatePurposeChanged()"><option value="invoice">Invoice</option><option value="feedback">Customer thank-you / feedback</option><option value="authentication">Staff OTP (future)</option><option value="other">Other</option></select></div>
+   <div><label for="watemplatepurpose">Purpose</label><select id="watemplatepurpose" onchange="waTemplatePurposeChanged()"><option value="invoice">Invoice</option><option value="ready_pickup">Ready for Pickup / வாங்க வர சொல்லவும்</option><option value="feedback">Customer thank-you / feedback</option><option value="authentication">Staff OTP (future)</option><option value="other">Other</option></select></div>
    <div><label for="watemplateheader">Meta header type</label><select id="watemplateheader" onchange="waTemplateHeaderChanged()"><option value="none">None</option><option value="text">Text</option><option value="document">Document (PDF)</option><option value="image">Image</option><option value="video">Video</option></select></div>
    <div><label for="watemplateheaderfield">Header value</label><select id="watemplateheaderfield"></select></div>
   </div>
-  <h3>Body variables in template order</h3>
+  <label for="watemplatebody">Approved message body (copy exactly from Meta / WABBS)</label><textarea id="watemplatebody" maxlength="2000" rows="5" placeholder="Hello {{1}}, your order {{2}} is ready for pickup."></textarea><small>Required for Ready for Pickup preview. Saving the mapping does not create or approve a Meta template.</small><h3>Body variables in template order</h3>
   <p class="muted">Match {{1}}, {{2}}, and so on to the corresponding billing field. Choose Not mapped if unsure.</p>
   <div id="watemplatevariables"></div>
   <div class="actions"><button type="button" class="secondary" onclick="addWaTemplateVariable()">+ Add variable</button><button type="submit" id="watemplatesave">Save Mapping</button><button type="button" class="secondary" onclick="closeWaTemplateEditor()">Cancel</button></div>
@@ -419,6 +419,15 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
  </div>
  <div id="billactiondetails"></div>
  <div id="billactionbuttons"></div>
+</dialog>
+<dialog id="readytemplatedialog" aria-labelledby="readytitle" style="width:min(540px,94vw);max-height:88vh;overflow:auto;border:1px solid #b5c7da;border-radius:12px;padding:16px">
+ <h2 id="readytitle">Ready for Pickup · WhatsApp</h2><p id="readyrecipient"></p>
+ <label for="readytemplateselect">Approved Template</label><select id="readytemplateselect" onchange="selectReadyTemplate()"></select>
+ <div id="readymanualfields"></div><div class="actions"><button type="button" class="secondary" onclick="previewReadyTemplate()">Preview values</button></div>
+ <div id="readyvalues" class="muted"></div><pre id="readypreviewtext" style="white-space:pre-wrap;overflow-wrap:anywhere;background:#e9f7eb;border:1px solid #9dc7a6;border-radius:8px;padding:10px"></pre>
+ <label><input type="checkbox" id="readyconsent" onchange="updateReadySendButton()"> Customer has agreed to WhatsApp order updates</label>
+ <p id="readystatus" role="status" class="muted"></p>
+ <div class="actions"><button type="button" id="readysend" onclick="sendReadyTemplate()" disabled>Send WhatsApp</button><button type="button" class="secondary" onclick="closeReadyTemplate()">Close</button></div>
 </dialog>
 <template id="paymententrytemplate">
  <div class="payment-entry">
@@ -454,7 +463,7 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
   <button type="button" class="secondary" onclick="$('customerdetailsdialog').close()">Close</button>
  </div>
 </dialog>
-<div id="printdialog" class="hidden" role="dialog" aria-modal="true" aria-label="Print invoice settings" style="position:fixed;inset:0;background:#10223b99;z-index:9999;display:flex;align-items:center;justify-content:center;padding:15px"><div class="panel" style="width:min(480px,100%);max-height:90vh;overflow:auto;margin:0"><h2 id="printtitle">Invoice Print / PDF</h2><label>Paper Size</label><select id="paperpreset" onchange="updatePrintWidth()"><option value="a4">A4 Portrait — 210 × 297 mm</option><option value="58">Thermal 58 mm</option><option value="80">Thermal 80 mm (3-inch class)</option><option value="100">Thermal 100 mm (4-inch class)</option><option value="custom">Custom width (mm)</option></select><div id="customwidthbox" class="hidden"><label>Paper width in mm</label><input type="number" id="customwidth" min="40" max="210" value="80"></div><p class="muted">Select the matching paper size in your printer's Windows driver / browser print settings. For PDF, choose “Save as PDF” in the print destination.</p><div class="actions"><button onclick="startInvoicePrint()">Print / Save as PDF</button><button class="secondary" onclick="closePrintDialog()">Cancel</button></div></div></div><div id="previewdialog" class="hidden" role="dialog" aria-modal="true" aria-label="Invoice preview" style="position:fixed;inset:0;background:#10223bd9;z-index:9998;overflow:auto;padding:15px"><div style="max-width:850px;margin:auto"><div class="panel" style="position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px"><b style="flex:1">👁 Invoice Preview</b><button type="button" onclick="openPrintDialog()">🖨 Print / PDF</button><button type="button" style="background:#188653" onclick="whatsappCurrent()">💬 WhatsApp</button><button type="button" class="secondary" onclick="sendInvoiceTemplate('ta')">Tamil PDF Link</button><button type="button" onclick="sendInvoiceTemplate('en')">English Invoice</button><button type="button" class="secondary" onclick="openCustomerDetails()">Customer Details</button><button type="button" class="secondary" onclick="closeInvoicePreview()">Close ✕</button></div><section id="previewrack" class="panel hidden" aria-label="Rack">
+<div id="printdialog" class="hidden" role="dialog" aria-modal="true" aria-label="Print invoice settings" style="position:fixed;inset:0;background:#10223b99;z-index:9999;display:flex;align-items:center;justify-content:center;padding:15px"><div class="panel" style="width:min(480px,100%);max-height:90vh;overflow:auto;margin:0"><h2 id="printtitle">Invoice Print / PDF</h2><label>Paper Size</label><select id="paperpreset" onchange="updatePrintWidth()"><option value="a4">A4 Portrait — 210 × 297 mm</option><option value="58">Thermal 58 mm</option><option value="80">Thermal 80 mm (3-inch class)</option><option value="100">Thermal 100 mm (4-inch class)</option><option value="custom">Custom width (mm)</option></select><div id="customwidthbox" class="hidden"><label>Paper width in mm</label><input type="number" id="customwidth" min="40" max="210" value="80"></div><p class="muted">Select the matching paper size in your printer's Windows driver / browser print settings. For PDF, choose “Save as PDF” in the print destination.</p><div class="actions"><button onclick="startInvoicePrint()">Print / Save as PDF</button><button class="secondary" onclick="closePrintDialog()">Cancel</button></div></div></div><div id="previewdialog" class="hidden" role="dialog" aria-modal="true" aria-label="Invoice preview" style="position:fixed;inset:0;background:#10223bd9;z-index:9998;overflow:auto;padding:15px"><div style="max-width:850px;margin:auto"><div class="panel" style="position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px"><b style="flex:1">👁 Invoice Preview</b><button type="button" onclick="openPrintDialog()">🖨 Print / PDF</button><button type="button" style="background:#188653" onclick="whatsappCurrent()">💬 WhatsApp</button><button type="button" id="readytemplatebutton" class="secondary hidden" onclick="openReadyTemplate(activePreviewBill?.id)">Ready for Pickup</button><button type="button" class="secondary" onclick="sendInvoiceTemplate('ta')">Tamil PDF Link</button><button type="button" onclick="sendInvoiceTemplate('en')">English Invoice</button><button type="button" class="secondary" onclick="openCustomerDetails()">Customer Details</button><button type="button" class="secondary" onclick="closeInvoicePreview()">Close ✕</button></div><section id="previewrack" class="panel hidden" aria-label="Rack">
 <h3>Rack</h3><output id="previewracknumber" aria-live="polite"></output>
 <div id="previewrackactions" class="actions">
 <input id="previewrackinput" aria-label="Rack number" inputmode="numeric" placeholder="1–50 (blank = auto)" maxlength="24">
@@ -929,7 +938,7 @@ const statuses=['Pending Bills','Packing Completed','Ready in Rack','Courier / B
 function historyBillActions(bill){
  if(isShopSale(bill))return orderButton('printBill',bill,'Preview')+' '+orderButton('editBill',bill,'Edit','secondary')+(hasCourierDetails(bill)?' '+orderButton('printCourier',bill,'Courier Label','secondary'):'');
  return rackButton(bill)+orderButton('printBill',bill,'Preview')+' '+
-  orderButton('sendWhatsApp',bill,'WhatsApp','secondary')+' '+
+  orderButton('sendWhatsApp',bill,'WhatsApp','secondary')+' '+(canSendReadyPickupClient(bill)?orderButton('openReadyTemplate',bill,'Ready Message','secondary')+' ':'')+
   (isOrderBill(bill)?orderButton('openStages',bill,'Stages','secondary')+' '+orderButton('printCourier',bill,'Courier Label','secondary')+' ':'')+
   (balance(bill)>0.009?orderButton('addPayment',bill,'+ Payment','secondary'):'');
 }
@@ -1300,6 +1309,7 @@ function renderPreviewRack(){
  const bill=savedPreviewOrder();
  const delivered=bill?.status==='Delivered';
  $('previewrack').classList.toggle('hidden',!bill||delivered);
+ $('readytemplatebutton').classList.toggle('hidden',!canSendReadyPickupClient(bill));
  $('previewracknumber').textContent=bill&&!delivered?bill.rackNo||'':'';
  $('previewrackinput').value=$('previewracknumber').textContent;
 }
@@ -1361,7 +1371,7 @@ function orderCard(bill,details,actions){
 }
 function quickBillActions(bill){
  const cents=Math.round(balance(bill)*100);
- return '<div class="quick-bill-actions">'+orderButton('editBill',bill,'Edit','secondary')+
+ return '<div class="quick-bill-actions">'+orderButton('editBill',bill,'Edit','secondary')+(canSendReadyPickupClient(bill)?' '+orderButton('openReadyTemplate',bill,'Ready Message','secondary'):'')+
   (cents>0?orderButton('addPayment',bill,'+ Payment · '+money(cents/100),'collect-payment'):'<strong class="payment-complete">Fully paid</strong>')+'</div>';
 }
 function orderButton(handler,bill,label,style=''){
@@ -2122,13 +2132,14 @@ function renderAccount(){
  if(currentUser.role==='admin')loadStaff();
 }
 
-const WA_VALUE_LABELS={unmapped:'Not mapped',customerName:'Customer name',invoiceNo:'Bill number',invoiceDate:'Invoice date',totalAmount:'Total amount',amountPaid:'Amount paid',balanceAmount:'Balance amount',pdfLink:'PDF link',invoicePdf:'Invoice PDF document',otpCode:'Verification code (OTP)',customText:'Custom text / manual value'};
+const WA_VALUE_LABELS={unmapped:'Not mapped',customerName:'Customer name',invoiceNo:'Bill number',invoiceDate:'Invoice date',totalAmount:'Total amount',amountPaid:'Amount paid',balanceAmount:'Balance amount',rackNo:'Rack number',deliveryDate:'Expected delivery date',pdfLink:'PDF link',invoicePdf:'Invoice PDF document',otpCode:'Verification code (OTP)',customText:'Custom text / manual value'};
 let waCatalog={revision:0,templates:[]},waEditIndex=-1,waCatalogLoaded=false,waCatalogBusy=false;
-const WA_PURPOSE_LABELS={invoice:'Invoice',feedback:'Thank-you / feedback',authentication:'Staff OTP',other:'Other'};
+const WA_PURPOSE_LABELS={invoice:'Invoice',ready_pickup:'Ready for Pickup',feedback:'Thank-you / feedback',authentication:'Staff OTP',other:'Other'};
 function waCatalogStatus(text){$('watemplatestatus').textContent=text}
 function populateWaFields(select,value='unmapped'){
- const allowOtp=$('watemplatepurpose').value==='authentication';
- select.replaceChildren(...Object.entries(WA_VALUE_LABELS).filter(([key])=>key!=='otpCode'||allowOtp).map(([key,label])=>new Option(label,key)));
+ const purpose=$('watemplatepurpose').value,allowOtp=purpose==='authentication',ready=purpose==='ready_pickup';
+ const readyFields=['customerName','invoiceNo','invoiceDate','totalAmount','amountPaid','balanceAmount','rackNo','deliveryDate','customText','unmapped'];
+ select.replaceChildren(...Object.entries(WA_VALUE_LABELS).filter(([key])=>(key!=='otpCode'||allowOtp)&&(!ready||readyFields.includes(key))).map(([key,label])=>new Option(label,key)));
  select.value=Array.from(select.options).some(x=>x.value===value)?value:'unmapped';
 }
 function renderWaTemplates(){
@@ -2166,16 +2177,20 @@ function editWaTemplate(i){
  const t=i<0?{name:'',language:'ta',purpose:'other',header:'none',headerField:'unmapped',variables:[]}:waCatalog.templates[i];
  if(!t)return;waEditIndex=i;
  $('watemplateeditheading').textContent=i<0?'Add Approved Template':'Edit Template Mapping';
- $('watemplatename').value=t.name;$('watemplatelanguage').value=t.language;$('watemplatepurpose').value=t.purpose;$('watemplateheader').value=t.header;
+ $('watemplatename').value=t.name;$('watemplatelanguage').value=t.language;$('watemplatepurpose').value=t.purpose;$('watemplateheader').value=t.header;$('watemplatebody').value=t.bodyText||'';
  populateWaFields($('watemplateheaderfield'),t.headerField);waTemplateHeaderChanged();
  $('watemplatevariables').replaceChildren();t.variables.forEach(addWaTemplateVariable);
- $('watemplateeditor').hidden=false;
+ waTemplatePurposeChanged();$('watemplateeditor').hidden=false;
 }
 function waTemplateHeaderChanged(){
  const field=$('watemplateheaderfield');field.disabled=$('watemplateheader').value==='none';
  if(field.disabled)field.value='unmapped';
 }
 function waTemplatePurposeChanged(){
+ const ready=$('watemplatepurpose').value==='ready_pickup';
+ $('watemplatebody').required=ready;
+ $('watemplateheader').disabled=ready;
+ if(ready)$('watemplateheader').value='none';
  for(const field of [$('watemplateheaderfield'),...$('watemplatevariables').querySelectorAll('select')])populateWaFields(field,field.value);
  waTemplateHeaderChanged();
 }
@@ -2199,7 +2214,7 @@ async function persistWaCatalog(templates){
 }
 async function saveWaTemplate(){
  if(!waCatalogLoaded||waCatalogBusy)return;
- const template={name:$('watemplatename').value.trim(),language:$('watemplatelanguage').value.trim(),purpose:$('watemplatepurpose').value,header:$('watemplateheader').value,headerField:$('watemplateheaderfield').value,variables:[...$('watemplatevariables').querySelectorAll('select')].map(x=>x.value)};
+ const template={name:$('watemplatename').value.trim(),language:$('watemplatelanguage').value.trim(),purpose:$('watemplatepurpose').value,header:$('watemplateheader').value,headerField:$('watemplateheaderfield').value,bodyText:$('watemplatebody').value.trim(),variables:[...$('watemplatevariables').querySelectorAll('select')].map(x=>x.value)};
  const templates=waCatalog.templates.slice();if(waEditIndex<0)templates.push(template);else templates[waEditIndex]=template;
  await persistWaCatalog(templates);
 }
@@ -2220,6 +2235,93 @@ async function sendSampleInvoice(button){
  }catch(e){status.textContent=e.message+' Check WABBS logs before retrying.'}
  finally{button.disabled=false}
 }
+
+function canSendReadyPickupClient(bill){
+ if(!bill||!isOrderBill(bill)||!['Packing Completed','Ready in Rack'].includes(bill.status))return false;
+ const service=String(bill.courierservice||'').trim();
+ return !service||service==='Shop Pickup / Rack Collection';
+}
+let readyTarget=null,readyCatalog=null,readyPreviewState=null,readyBusy=false,readySession=0,readyPreviewGeneration=0;
+function readyStatus(text){$('readystatus').textContent=text}
+function updateReadySendButton(){
+ $('readysend').disabled=readyBusy||!readyPreviewState?.sendEnabled||!!readyPreviewState?.missing?.length||!$('readyconsent').checked;
+}
+function clearReadyPreview(){
+ readyPreviewGeneration++;readyPreviewState=null;$('readyvalues').textContent='';$('readypreviewtext').textContent='';updateReadySendButton();
+}
+function closeReadyTemplate(){
+ if(readyBusy)return;readySession++;readyTarget=null;readyCatalog=null;clearReadyPreview();$('readytemplatedialog').close();
+}
+async function openReadyTemplate(id){
+ if(readyBusy)return;
+ const bill=bills.find(b=>b.id===id);
+ const meta=syncMeta.get(id);
+ if(!canSendReadyPickupClient(bill))return alert('Ready for Pickup is for packed or rack-ready shop collection orders only.');
+ if(!meta||meta.json!==JSON.stringify(bill))return alert('Save and reopen this bill first.');
+ const session=++readySession;readyTarget={id,version:meta.version};readyCatalog=null;clearReadyPreview();
+ $('readyrecipient').textContent=(bill.customer||'Customer')+' · '+bill.no+' · '+(bill.mobile||'No mobile number');
+ $('readyconsent').checked=false;$('readytemplateselect').replaceChildren();$('readymanualfields').replaceChildren();
+ readyStatus('Loading approved template mappings…');
+ if(!$('readytemplatedialog').open)$('readytemplatedialog').showModal();
+ try{
+  const result=await api('/api/whatsapp/ready-templates');
+  if(session!==readySession)return;
+  readyCatalog=result;
+  $('readytemplateselect').replaceChildren(...result.templates.map((t,i)=>new Option(t.name+' · '+t.language,String(i))));
+  if(!result.templates.length){readyStatus('Admin: add the approved text-only Ready for Pickup template in Settings / WhatsApp Templates.');return}
+  $('readytemplateselect').value='0';await selectReadyTemplate();
+ }catch(e){if(session===readySession)readyStatus(e.message)}
+}
+async function selectReadyTemplate(){
+ clearReadyPreview();
+ const template=readyCatalog?.templates[Number($('readytemplateselect').value)];
+ const fields=$('readymanualfields');fields.replaceChildren();
+ if(!template)return;
+ template.variables.forEach((field,i)=>{
+  if(field!=='customText')return;
+  const label=document.createElement('label');label.textContent='Manual value {{'+(i+1)+'}}';
+  const input=document.createElement('input');input.maxLength=250;input.dataset.position=String(i+1);input.oninput=()=>{clearReadyPreview();readyStatus('Values changed. Preview again before sending.')};
+  label.append(input);fields.append(label);
+ });
+ await previewReadyTemplate();
+}
+function readyRequest(){
+ const template=readyCatalog?.templates[Number($('readytemplateselect').value)];
+ if(!readyTarget||!template)return null;
+ const manual=Object.fromEntries([...$('readymanualfields').querySelectorAll('input')].map(input=>[input.dataset.position,input.value]));
+ return {...readyTarget,name:template.name,language:template.language,catalogRevision:readyCatalog.revision,manual};
+}
+async function previewReadyTemplate(){
+ if(readyBusy)return;
+ const request=readyRequest();if(!request)return;
+ clearReadyPreview();const generation=readyPreviewGeneration,session=readySession;
+ readyStatus('Fetching saved bill values…');
+ try{
+  const preview=await api('/api/whatsapp/ready-preview',{method:'POST',body:request});
+  if(session!==readySession||generation!==readyPreviewGeneration)return;
+  readyPreviewState={...preview,request};
+  $('readyrecipient').textContent=preview.customer+' · '+preview.billNo+' · +'+preview.to;
+  $('readyvalues').textContent=preview.mapped.map((value,i)=>'{{'+(i+1)+'}} '+(value||'[missing]')).join(' | ');
+  $('readypreviewtext').textContent=preview.preview;
+  readyStatus(preview.missing.length?'Missing value(s): '+preview.missing.map(n=>'{{'+n+'}}').join(', ')+'. Complete the saved bill fields or manual value.':preview.sendEnabled?'Preview only — confirm customer consent before sending.':'Preview ready. Sending is disabled until the approved provider template is verified.');
+ }catch(e){if(session===readySession&&generation===readyPreviewGeneration)readyStatus(e.message)}
+ finally{updateReadySendButton()}
+}
+async function sendReadyTemplate(){
+ if(readyBusy||!readyPreviewState?.sendEnabled||readyPreviewState.missing.length||!$('readyconsent').checked)return;
+ const preview=readyPreviewState;
+ if(JSON.stringify(preview.request)!==JSON.stringify(readyRequest()))return alert('Values changed. Preview again.');
+ if(!confirm('Send Ready for Pickup message for '+preview.billNo+' to '+preview.customer+' on +'+preview.to+'?'))return;
+ readyBusy=true;updateReadySendButton();readyStatus('Sending to WhatsApp…');
+ try{
+  const result=await api('/api/whatsapp/ready-send',{method:'POST',body:{...preview.request,customerConsent:true}});
+  $('readyconsent').checked=false;readyPreviewState=null;
+  readyStatus('WABBS accepted the request. Delivery pending confirmation. '+result.messageId);
+ }catch(e){readyPreviewState=null;readyStatus(e.message+' Check WhatsApp before any retry.')}
+ finally{readyBusy=false;updateReadySendButton()}
+}
+$('readytemplatedialog').addEventListener('cancel',event=>{if(readyBusy){event.preventDefault();return}readySession++;readyTarget=null;readyCatalog=null;clearReadyPreview()});
+
 let sendingInvoice=false;
 async function sendInvoiceTemplate(language){
  if(sendingInvoice)return;
