@@ -428,6 +428,40 @@ async function uploadAttachment(staff: Staff, req: Request, url: URL) {
 }
 
 // ---------- router ----------
+
+const WA_TEMPLATE_PURPOSES = ["invoice", "feedback", "authentication", "other"];
+const WA_TEMPLATE_HEADERS = ["none", "text", "document", "image", "video"];
+const WA_TEMPLATE_FIELDS = ["unmapped", "customerName", "invoiceNo", "invoiceDate", "totalAmount", "amountPaid", "balanceAmount", "pdfLink", "invoicePdf", "otpCode", "customText"];
+const WA_INVOICE_VARIABLES = ["customerName","invoiceNo","invoiceDate","totalAmount","amountPaid","balanceAmount"];
+const DEFAULT_WA_TEMPLATES = [
+  {name:"invoice_update_tamil",language:"ta",purpose:"invoice",header:"document",headerField:"invoicePdf",variables:[...WA_INVOICE_VARIABLES]},
+  {name:"invoice_update",language:"en",purpose:"invoice",header:"document",headerField:"invoicePdf",variables:[...WA_INVOICE_VARIABLES]},
+  {name:"11_rainbow_shop_visters",language:"ta",purpose:"feedback",header:"text",headerField:"unmapped",variables:[]},
+  {name:"otp",language:"en",purpose:"authentication",header:"none",headerField:"unmapped",variables:["otpCode"]}
+];
+function validateWaTemplates(input: any) {
+  if (!Array.isArray(input) || input.length > 50) throw new HttpError(400, "Enter at most 50 template mappings.");
+  const seen = new Set();
+  return input.map((entry: any) => {
+    if (!entry || typeof entry !== "object" || Array.isArray(entry)) throw new HttpError(400, "Invalid template mapping.");
+    const name = String(entry.name ?? "").trim();
+    const language = String(entry.language ?? "").trim();
+    const purpose = String(entry.purpose ?? "");
+    const header = String(entry.header ?? "");
+    let headerField = String(entry.headerField ?? "unmapped");
+    if (!/^[a-z0-9_]{1,100}$/.test(name)) throw new HttpError(400, "Use the exact approved template name (lowercase letters, numbers and underscores).");
+    if (!/^[a-z]{2,3}(?:_[A-Z]{2})?$/.test(language)) throw new HttpError(400, "Enter a language code, e.g. ta, en or en_US.");
+    if (!WA_TEMPLATE_PURPOSES.includes(purpose) || !WA_TEMPLATE_HEADERS.includes(header) || !WA_TEMPLATE_FIELDS.includes(headerField)) throw new HttpError(400, "Invalid purpose or header.");
+    if (!Array.isArray(entry.variables) || entry.variables.length > 20 || entry.variables.some((field: any) => typeof field !== "string" || !WA_TEMPLATE_FIELDS.includes(field))) throw new HttpError(400, "Invalid body variable mapping.");
+    if (header === "none") headerField = "unmapped";
+    if (purpose !== "authentication" && (headerField === "otpCode" || entry.variables.includes("otpCode"))) throw new HttpError(400, "OTP code is allowed only for authentication templates.");
+    const key = name+"|"+language;
+    if (seen.has(key)) throw new HttpError(400, "Duplicate template name and language.");
+    seen.add(key);
+    return {name,language,purpose,header,headerField,variables:[...entry.variables]};
+  });
+}
+
 async function route(req: Request): Promise<Response> {
   const url = new URL(req.url);
   const path = url.pathname.replace(/\/+$/, "");
@@ -689,6 +723,29 @@ async function route(req: Request): Promise<Response> {
   // --- shared shop settings ---
   // Non-secret WhatsApp provider configuration only. Credentials stay in
   // server environment variables once a provider-specific adapter is added.
+
+  // Admin-only catalog. This stores mappings; it intentionally does not send messages.
+  if (path === "/api/settings/whatsapp-templates" && method === "GET") {
+    await requireAdmin(req);
+    const { rows } = await q("SELECT value FROM settings WHERE key = 'whatsapp_template_catalog_v1'");
+    return json(rows[0]?.value ?? {revision:0,templates:DEFAULT_WA_TEMPLATES});
+  }
+  if (path === "/api/settings/whatsapp-templates" && method === "PUT") {
+    await requireAdmin(req);
+    const input = await readJson(req);
+    if (!Number.isSafeInteger(input?.revision) || input.revision < 0) throw new HttpError(400, "Invalid catalog revision.");
+    const templates = validateWaTemplates(input.templates);
+    const saved = await transaction(async (c) => {
+      const {rows} = await c.query("SELECT value FROM settings WHERE key = 'whatsapp_template_catalog_v1' FOR UPDATE");
+      const revision = Number(rows[0]?.value?.revision ?? 0);
+      if (revision !== input.revision) throw new HttpError(409, "Templates changed on another device. Reload and try again.");
+      const value = {revision:revision+1,templates};
+      await c.query("INSERT INTO settings (key,value,updated_at) VALUES ('whatsapp_template_catalog_v1',$1::jsonb,NOW()) ON CONFLICT (key) DO UPDATE SET value=EXCLUDED.value,updated_at=NOW()", [JSON.stringify(value)]);
+      return value;
+    });
+    return json(saved);
+  }
+
   if (path === "/api/settings/whatsapp" && method === "GET") {
     await requireAdmin(req);
     const { rows } = await q(`SELECT value FROM settings WHERE key = 'whatsapp_invoice'`);
