@@ -1385,7 +1385,7 @@ function compactBillRow(bill,actions,serial,allowCollection=false){
   '<button type="button" class="compact-bill-summary" onclick="'+open+'" aria-haspopup="dialog"'+(shop?' style="grid-column:span 2"':'')+'>'+
   (serial?'<span class="history-serial">'+serial+'.</span>':'')+billCardIdentifiers(bill)+'<strong title="'+esc(subtitle)+'">'+esc(subtitle)+'</strong>'+(isOrderBill(bill)?'<span class="current-stage-label">'+esc(latestProcess(bill))+'</span>':'')+'</button>'+
   quickStagesMarkup(bill)+
-  '<div class="compact-bill-amounts">'+(serial&&bill.rackNo?'<span class="history-rack-number" aria-label="Rack number '+esc(bill.rackNo)+'">Rack '+esc(bill.rackNo)+'</span>':'')+'<div><span class="bill-tax">'+(taxable?'GST':'NO GST')+
+  '<div class="compact-bill-amounts">'+(serial&&(bill.rackNo||bill.lastRackNo)?'<span class="history-rack-number" aria-label="'+(bill.rackNo?'Rack number ':'Previous rack number ')+esc(bill.rackNo||bill.lastRackNo)+'">'+(bill.rackNo?'Rack ':'Prev Rack ')+esc(bill.rackNo||bill.lastRackNo)+'</span>':'')+'<div><span class="bill-tax">'+(taxable?'GST':'NO GST')+
   '</span><strong aria-label="Total '+money(bill.total)+'">'+money(bill.total)+'</strong></div>'+
   '<div class="bill-payment-line"><span>Paid '+money(paid(bill))+'</span>'+
   (due<0.01?'<span>Fully paid</span>':!shop||allowCollection?billBalanceButton(bill,'Due '):'<span>Due '+money(due)+'</span>')+'</div></div>'+
