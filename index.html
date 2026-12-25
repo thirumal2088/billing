@@ -356,9 +356,33 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
 .dash-rack-cell.search-match{outline:2px solid #e49a20;outline-offset:-1px}
 .dash-rack-cell.search-muted{opacity:.58}
 @media(max-width:760px){.dash-rack-grid{max-height:210px;grid-template-columns:repeat(auto-fit,minmax(72px,1fr))}.dash-rack-order button{min-height:24px}}
+
+.prod-planner-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin:6px 0}
+.prod-planner-date{flex:0 1 190px}
+.prod-planner-controls .actions{margin:0;gap:5px}
+.prod-planner-controls button{margin:0;padding:7px 11px;font-size:12px}
+.prod-planner-controls button[aria-pressed="true"]{background:#173f76;color:white}
+#prodplannerinfo{font-size:12px;margin:6px 0}
+.prod-planner-lanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.88fr);gap:7px;align-items:start;margin-bottom:9px}
+.prod-planner-lane{min-width:0;border:1px solid var(--pl-border);background:var(--pl-bg);border-radius:8px;padding:5px}
+.prod-planner-lane.single{--pl-border:#de772a;--pl-bg:#fff4e7;--pl-tile:#ffbc87;--pl-ink:#512504}
+.prod-planner-lane.team{--pl-border:#dca91f;--pl-bg:#fff8d7;--pl-tile:#ffdf63;--pl-ink:#392800}
+.prod-planner-lane.quote{--pl-border:#8790cf;--pl-bg:#f0f1ff;--pl-tile:#d9dcff;--pl-ink:#303967}
+.prod-planner-heading{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:800;color:var(--pl-ink);padding:4px}
+.prod-planner-heading b{border:1px solid var(--pl-border);background:white;border-radius:9px;padding:2px 6px}
+.prod-planner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:4px;max-height:255px;overflow:auto;align-content:start}
+.prod-planner-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:43px;margin:0;padding:4px 3px;min-width:0;border-radius:5px;border:1px solid var(--pl-border);background:var(--pl-tile);color:var(--pl-ink);font-weight:800;font-size:12px;line-height:1.15;overflow-wrap:anywhere}
+.prod-planner-box small{font-size:10px;font-weight:600;color:inherit;white-space:normal}
+.prod-planner-box:hover{filter:brightness(.95)}
+.prod-planner-box .prod-planner-no{display:flex;align-items:center;gap:2px}
+.prod-planner-empty{grid-column:1/-1;font-size:12px;padding:6px;color:#526376}
+.prod-planner-footer{display:flex;align-items:center;justify-content:space-between;gap:3px;font-size:11px;color:var(--pl-ink);margin-top:4px}
+.prod-planner-footer button{margin:0;padding:3px 6px;font-size:11px}
+#productionfulldetails summary{cursor:pointer;font-size:12px;font-weight:700}
+@media(max-width:760px){.prod-planner-lanes{grid-template-columns:1fr}.prod-planner-grid{max-height:205px}.prod-planner-box{min-height:46px}}
 </style></head><body><div id="loginscreen" class="loginscreen"><form class="panel loginpanel" id="loginform" onsubmit="event.preventDefault();submitLogin()"><h1>🌈 RAINBOW SPORTS</h1><p class="muted">JUSTHUE® • Billing & Order Management</p><h2 id="logintitle">Staff Login</h2><div id="setupfields" class="hidden"><p class="muted">First-time setup: create the owner (admin) login. You need the setup key saved in the Netlify project settings.</p><label>Setup Key</label><input id="setupkey" type="password" autocomplete="off"><label>Your Name</label><input id="setupname" maxlength="80"></div><label>Mobile Number</label><input id="loginmobile" name="username" inputmode="tel" autocomplete="username" maxlength="14" required><label>Password</label><input id="loginpassword" name="password" type="password" autocomplete="current-password" required><p id="loginerror" class="loginerror" role="alert"></p><button id="loginbutton" type="submit">Sign in</button></form></div><header><h1>🌈 RAINBOW SPORTS — BOMMIDI</h1><small>JUSTHUE® • Billing & Order Management</small><div id="userbar" class="hidden"><span id="syncstate" class="syncpill">● Connecting…</span><span id="username"></span><button type="button" class="secondary" onclick="signOut()">Sign out</button></div></header><main><div class="tabs"><button onclick="show('dashboard')" id="tabdashboard">Dashboard</button><button onclick="show('quotations')" id="tabquotations">Quotation</button><button onclick="newBill('order')" id="taborder">Order</button><button onclick="show('shopsales')" id="tabshopsales">Shop Sale</button><button onclick="show('history')" id="tabhistory">All Bills</button><button id="tabrack" onclick="show('rack')">Rack</button><button onclick="show('production')" id="tabproduction">உற்பத்தி</button><button onclick="show('credit')" id="tabcredit">Credit List</button><button onclick="show('reports')" id="tabreports">Monthly Exports</button><button onclick="show('settings')" id="tabsettings">Settings / Backup</button></div>
 <section id="dashboard" class="page"><div class="panel dash-panel"><div class="dash-heading"><h2>Dashboard</h2><div class="actions"><button type="button" onclick="newBill('order')">+ New Invoice / Order</button><button type="button" onclick="newBill('direct')">+ New Shop Sale</button><button onclick="show('rack')">Rack</button><button class="secondary" onclick="show('history')">All Bills</button></div></div></div>
-<div class="panel dash-production-panel"><div class="dash-heading"><h3>Production · உற்பத்தி</h3><button type="button" class="secondary" onclick="show('production')">Full production list</button></div>
+<div class="panel dash-production-panel"><div class="dash-heading"><h3>Production · உற்பத்தி</h3><button type="button" class="secondary" onclick="openFullProductionList()">Full production list</button></div>
 <input type="search" id="dashsearch" oninput="resetDashboardTilePages();renderDashboard()" placeholder="Bill no / customer / mobile" autocomplete="off">
 <div id="dashproductiontiles" aria-label="Production bill numbers"></div>
 
@@ -439,7 +463,10 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
 <div id="shopsalesrows"></div>
 </div></section>
 <section id="history" class="page"><div class="panel"><h2>All Order Bills</h2><div class="grid"><div><label>Customer Order Category</label><select id="filterordercategory" onchange="renderHistory()"><option value="all">All Orders</option><option value="team">Team Orders</option><option value="single">Single Orders</option></select></div><div><label>Order Status</label><select id="filterstatus" onchange="renderHistory()"><option value="all">All Statuses</option><option>Pending Bills</option><option>Packing Completed</option><option>Ready in Rack</option><option>Courier / Bus</option><option>Delivered</option></select></div><div><label>Search</label><input id="filtersearch" oninput="renderHistory()" placeholder="Bill no / customer / mobile"></div></div><div id="historyrows" class="scroll"></div></div></section>
-<section id="production" class="page"><div class="panel"><h2>உற்பத்தி</h2><label for="productionsearch">Search — Bill No / Customer / Phone / Rack</label><input id="productionsearch" type="search" autocomplete="off" placeholder="Search current order location" oninput="renderProduction()"><div id="productionqueues"></div><div id="stageeditor" hidden></div></div></section><section id="credit" class="page"><div class="panel"><h2>Credit List — Orders & Shop Sales</h2><div id="creditrows" class="scroll"></div></div></section>
+<section id="production" class="page"><div class="panel"><h2>உற்பத்தி / Delivery Planner</h2><label for="productionsearch">Bill Number / Phone Number</label><input id="productionsearch" type="search" autocomplete="off" maxlength="50" placeholder="RS-1234 or 10-digit mobile number" oninput="resetProductionPlannerPages();renderProduction()">
+<div class="prod-planner-controls"><div class="prod-planner-date"><label for="productiondate">Expected delivery date</label><input type="date" id="productiondate" onchange="selectProductionPlannerDate()"></div><div class="actions"><button type="button" id="prodToday" onclick="setProductionPlannerDay('today')">Today</button><button type="button" id="prodTomorrow" onclick="setProductionPlannerDay('tomorrow')">Tomorrow</button><button type="button" id="prodAll" onclick="setProductionPlannerDay('all')">All Pending</button></div></div>
+<p id="prodplannerinfo" class="muted" role="status"></p><div id="productionplanner" aria-label="Delivery orders by category"></div>
+<details id="productionfulldetails" ontoggle="renderProductionFull()"><summary>Full production list (all dates and stages)</summary><div id="productionqueues"></div></details><div id="stageeditor" hidden></div></div></section><section id="credit" class="page"><div class="panel"><h2>Credit List — Orders & Shop Sales</h2><div id="creditrows" class="scroll"></div></div></section>
 <section id="reports" class="page"><div class="panel">
  <h2>Customer Purchase History</h2>
  <label for="purchasehistorysearch">Search by customer name or mobile number</label>
@@ -1738,11 +1765,106 @@ function productionBoardMarkup(orders,includeDelivered=false,allowSkip=false,sea
   }).join('')||'<p class="muted lane-empty">No orders</p>')+'</div></section>';
  }).join('')+'</div>';
 }
-function renderProduction(){
+
+const PRODUCTION_PLANNER_LIMIT=15;
+let productionPlannerMode='date';
+const productionPlannerPages={single:0,team:0,quote:0};
+function resetProductionPlannerPages(){for(const key of Object.keys(productionPlannerPages))productionPlannerPages[key]=0}
+function productionLocalDate(offset=0,now=new Date()){
+ return new Date(now.getTime()+330*60000+offset*86400000).toISOString().slice(0,10);
+}
+function normalizedPlannerDate(value){
+ const text=String(value??'').trim();
+ let match=/^(\d{4})-(\d{2})-(\d{2})(?:T.*)?$/.exec(text);
+ if(!match){
+  const indian=/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/.exec(text);
+  if(!indian)return '';
+  match=[text,indian[3],indian[2].padStart(2,'0'),indian[1].padStart(2,'0')];
+ }
+ const iso=match[1]+'-'+match[2]+'-'+match[3];
+ const date=new Date(iso+'T00:00:00Z');
+ return Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===iso?iso:'';
+}
+function plannerSearchBill(bill,q){
+ if(!q)return true;
+ const key=String(q).trim().toLowerCase();
+ if(!key)return true;
+ if([bill.no,bill.quotationNo].some(no=>String(no??'').toLowerCase().includes(key)))return true;
+ if(!/^[+\d\s().-]+$/.test(key))return false;
+ const digits=key.replace(/\D/g,'');if(!digits)return false;
+ const localDigits=value=>{let d=String(value??'').replace(/\D/g,'');if(d.length===12&&d.startsWith('91'))d=d.slice(2);if(d.length===11&&d.startsWith('0'))d=d.slice(1);return d};
+ const needle=localDigits(digits);
+ return [bill.mobile,bill.receiverphone,bill.receiverphone2,bill.teamContact?.phone2].some(p=>String(p??'').replace(/\D/g,'').includes(digits)||localDigits(p).includes(needle));
+}
+function productionPlannerGroups(list,date,q,allPending=false){
+ const groups={single:[],team:[],quote:[]};
+ for(const bill of list){
+  if(!plannerSearchBill(bill,q))continue;
+  if(isQuotation(bill)){groups.quote.push(bill);continue}
+  if(!isOrderBill(bill)||bill.status==='Delivered')continue;
+  if(!allPending&&normalizedPlannerDate(deliveryDateValue(bill))!==date)continue;
+  groups[bill.orderCategory==='single'?'single':'team'].push(bill);
+ }
+ return groups;
+}
+function setProductionPlannerDay(day){
+ productionPlannerMode=day==='all'?'all':'date';
+ if(day!=='all')$('productiondate').value=productionLocalDate(day==='tomorrow'?1:0);
+ resetProductionPlannerPages();renderProductionPlanner();
+}
+function selectProductionPlannerDate(){productionPlannerMode='date';resetProductionPlannerPages();renderProductionPlanner()}
+function productionPlannerPage(key,delta){
+ if(!Object.prototype.hasOwnProperty.call(productionPlannerPages,key))return;
+ productionPlannerPages[key]=Math.max(0,productionPlannerPages[key]+delta);renderProductionPlanner();
+}
+function productionPlannerMarkup(groups){
+ const labels={single:'Single Orders',team:'Team Orders',quote:'All Quotations'};
+ return '<div class="prod-planner-lanes">'+Object.entries(groups).map(([key,group])=>{
+  const pages=Math.max(1,Math.ceil(group.length/PRODUCTION_PLANNER_LIMIT));
+  const page=Math.min(productionPlannerPages[key],pages-1);productionPlannerPages[key]=page;
+  const rows=group.slice(page*PRODUCTION_PLANNER_LIMIT,(page+1)*PRODUCTION_PLANNER_LIMIT);
+  const range=(rows.length?page*PRODUCTION_PLANNER_LIMIT+1:0)+'–'+(page*PRODUCTION_PLANNER_LIMIT+rows.length)+' / '+group.length;
+  return '<section class="prod-planner-lane '+key+'" aria-label="'+esc(labels[key])+'"><div class="prod-planner-heading"><span>'+esc(labels[key])+'</span><b>'+group.length+'</b></div><div class="prod-planner-grid">'+(rows.map(bill=>{
+   const phone=bill.mobile||bill.receiverphone||'';
+   const printer=key==='single'&&bill.singlePrintMode==='printing'?'🖨 ':'';
+   const date=key==='quote'?bill.date:deliveryDateValue(bill);
+   const detail=[bill.no,bill.customer,phone,date,key==='quote'?'Quotation':latestProcess(bill)].filter(Boolean).join(' · ');
+   const action=key==='quote'?'openProductionQuote':'openDashboardTile';
+   return '<button type="button" class="prod-planner-box" aria-label="Open '+esc(bill.no)+'" title="'+esc(detail)+'" onclick="'+productionAction(action,bill)+'"><span class="prod-planner-no">'+printer+esc(bill.no)+'</span>'+(phone?'<small>'+esc(phone)+'</small>':'<small>No phone</small>')+'</button>';
+  }).join('')||'<div class="prod-planner-empty">No matching '+(key==='quote'?'quotations':'orders')+'</div>')+'</div><div class="prod-planner-footer"><button type="button" class="secondary" aria-label="Previous '+esc(labels[key])+'"'+(page===0?' disabled':'')+' onclick="'+esc('productionPlannerPage('+JSON.stringify(key)+',-1)')+'">‹</button><span>'+range+'</span><button type="button" class="secondary" aria-label="Next '+esc(labels[key])+'"'+(page>=pages-1?' disabled':'')+' onclick="'+esc('productionPlannerPage('+JSON.stringify(key)+',1)')+'">›</button></div></section>';
+ }).join('')+'</div>';
+}
+function renderProductionPlanner(){
+ const dateInput=$('productiondate');
+ if(!dateInput.value)dateInput.value=productionLocalDate();
+ const date=normalizedPlannerDate(dateInput.value)||productionLocalDate();
+ const all=productionPlannerMode==='all';
+ const q=$('productionsearch').value.trim().toLowerCase();
+ const groups=productionPlannerGroups(bills,date,q,all);
+ $('prodToday').setAttribute('aria-pressed',String(!all&&date===productionLocalDate()));
+ $('prodTomorrow').setAttribute('aria-pressed',String(!all&&date===productionLocalDate(1)));
+ $('prodAll').setAttribute('aria-pressed',String(all));
+ $('prodplannerinfo').textContent=(all?'All pending orders, including undated.':'Due on selected date: '+date.split('-').reverse().join('/'))+' · '+(groups.single.length+groups.team.length)+' pending orders. Quotations show all dates.';
+ $('productionplanner').innerHTML=productionPlannerMarkup(groups);
+}
+function openProductionQuote(id){
+ const bill=bills.find(bill=>bill.id===id&&isQuotation(bill));if(!bill)return;
+ $('billactiontitle').textContent=bill.no;
+ $('billactiondetails').innerHTML='<p><strong>'+esc(bill.customer||'Customer')+'</strong></p><p>'+esc([bill.mobile,bill.date].filter(Boolean).join(' · '))+'</p><p>Quotation total: '+money(bill.total)+'</p>';
+ $('billactionbuttons').innerHTML='<div class="actions">'+orderButton('printBill',bill,'Preview','secondary')+orderButton('editBill',bill,'Edit','secondary')+orderButton('convertQuotation',bill,'Convert to Bill')+'</div>';
+ $('billactions').showModal();
+}
+function openFullProductionList(){
+ show('production');$('productionfulldetails').open=true;renderProductionFull();$('productionfulldetails').scrollIntoView({block:'start'});
+}
+function renderProductionFull(){
+ const details=$('productionfulldetails'),target=$('productionqueues');
+ if(!details.open){target.replaceChildren();return}
  const query=$('productionsearch').value.trim().toLowerCase();
  const orders=bills.filter(b=>isOrderBill(b)&&(!query||searchBill(b,query))).reverse();
- $('productionqueues').innerHTML=productionBoardMarkup(orders,true,false,Boolean(query));
+ target.innerHTML=productionBoardMarkup(orders,true,false,Boolean(query));
 }
+function renderProduction(){renderProductionPlanner();renderProductionFull()}
 let activeStageBill=null;
 function openStages(id){const b=bills.find(x=>x.id===id);if(!b||!isOrderBill(b))return;activeStageBill=id;show('production');stageeditor.scrollIntoView({block:'start'})}
 function renderStages(){const b=bills.find(x=>x.id===activeStageBill),el=$('stageeditor');el.hidden=!b;if(!b){el.innerHTML='';return}b.stages=b.stages||[];el.innerHTML='<h3>'+esc(b.no)+' — '+esc(b.customer)+'</h3><p class="muted">Any number of optional steps. Tick completed steps, edit names and notes, move steps up/down, or remove them. Changes save immediately for all staff.</p>'+b.stages.map((st,i)=>'<div class="stage-row"><input type="checkbox" '+(st.done?'checked':'')+' onchange="changeStage('+i+',&quot;done&quot;,this.checked)" aria-label="Stage complete"><input type="text" value="'+esc(st.name)+'" onchange="changeStage('+i+',&quot;name&quot;,this.value)" aria-label="Stage name"><input class="stage-note" type="text" placeholder="Reminder / Notes" value="'+esc(st.note||'')+'" onchange="changeStage('+i+',&quot;note&quot;,this.value)"><button class="secondary" onclick="shiftStage('+i+',-1)" '+(i===0?'disabled':'')+'>↑</button><button class="secondary" onclick="shiftStage('+i+',1)" '+(i===b.stages.length-1?'disabled':'')+'>↓</button><button class="secondary" onclick="removeStage('+i+')">✕</button></div>').join('')+'<div class="stage-controls"><input id="nextstage" placeholder="Next stage (e.g. Cutting / Printing)" list="stagechoices"><datalist id="stagechoices"><option value="Order Received"><option value="Cutting"><option value="Printing"><option value="Stitching"><option value="Checking"><option value="Packing"><option value="Rack"><option value="Courier / Bus"><option value="Delivered"></datalist><button onclick="addStage()">+ Add Stage</button><button class="secondary" onclick="show(&quot;history&quot;)">Back to Bill History</button></div><p class="muted">Completed '+b.stages.filter(x=>x.done).length+' / '+b.stages.length+' stages</p>'}
