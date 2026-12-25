@@ -429,9 +429,9 @@ async function uploadAttachment(staff: Staff, req: Request, url: URL) {
 
 // ---------- router ----------
 
-const WA_TEMPLATE_PURPOSES = ["invoice", "feedback", "authentication", "other"];
+const WA_TEMPLATE_PURPOSES = ["invoice", "ready_pickup", "feedback", "authentication", "other"];
 const WA_TEMPLATE_HEADERS = ["none", "text", "document", "image", "video"];
-const WA_TEMPLATE_FIELDS = ["unmapped", "customerName", "invoiceNo", "invoiceDate", "totalAmount", "amountPaid", "balanceAmount", "pdfLink", "invoicePdf", "otpCode", "customText"];
+const WA_TEMPLATE_FIELDS = ["unmapped", "customerName", "invoiceNo", "invoiceDate", "totalAmount", "amountPaid", "balanceAmount", "rackNo", "deliveryDate", "pdfLink", "invoicePdf", "otpCode", "customText"];
 const WA_INVOICE_VARIABLES = ["customerName","invoiceNo","invoiceDate","totalAmount","amountPaid","balanceAmount"];
 const DEFAULT_WA_TEMPLATES = [
   {name:"invoice_update_tamil",language:"ta",purpose:"invoice",header:"document",headerField:"invoicePdf",variables:[...WA_INVOICE_VARIABLES]},
@@ -455,11 +455,70 @@ function validateWaTemplates(input: any) {
     if (!Array.isArray(entry.variables) || entry.variables.length > 20 || entry.variables.some((field: any) => typeof field !== "string" || !WA_TEMPLATE_FIELDS.includes(field))) throw new HttpError(400, "Invalid body variable mapping.");
     if (header === "none") headerField = "unmapped";
     if (purpose !== "authentication" && (headerField === "otpCode" || entry.variables.includes("otpCode"))) throw new HttpError(400, "OTP code is allowed only for authentication templates.");
+    const bodyText=String(entry.bodyText??"").trim();
+    if(bodyText.length>2000)throw new HttpError(400,"Template body must be 2,000 characters or less.");
+    if(purpose==="ready_pickup"){
+      if(header!=="none")throw new HttpError(400,"Ready for Pickup currently supports an approved text-only template without a header variable.");
+      if(!bodyText)throw new HttpError(400,"Paste the approved Ready for Pickup template body for a message preview.");
+      const indices=[...bodyText.matchAll(/\{\{\s*(\d+)\s*\}\}/g)].map(m=>Number(m[1]));
+      const unique=new Set(indices);
+      if(unique.size!==entry.variables.length||entry.variables.some((_:any,i:number)=>!unique.has(i+1)))throw new HttpError(400,"Map every numbered variable in the approved body.");
+      if(entry.variables.some((field:any)=>!["customerName","invoiceNo","invoiceDate","totalAmount","amountPaid","balanceAmount","rackNo","deliveryDate","customText"].includes(field)))throw new HttpError(400,"Ready for Pickup variables must be saved bill fields or a manual value.");
+    }
     const key = name+"|"+language;
     if (seen.has(key)) throw new HttpError(400, "Duplicate template name and language.");
     seen.add(key);
-    return {name,language,purpose,header,headerField,variables:[...entry.variables]};
+    return {name,language,purpose,header,headerField,variables:[...entry.variables],bodyText};
   });
+}
+
+
+function canSendReadyPickup(bill:any){
+  if(!bill||bill.type!=="order"||bill.orderCategory==="shop"||!["Packing Completed","Ready in Rack"].includes(bill.status))return false;
+  const service=String(bill.courierservice||"").trim();
+  return service===""||service==="Shop Pickup / Rack Collection";
+}
+function readyPickupPhone(bill:any){
+  const phone=String(bill.mobile||"").replace(/\D/g,"").replace(/^(?:0091|91|0)(?=\d{10}$)/,"");
+  if(!/^[6-9]\d{9}$/.test(phone))throw new HttpError(400,"Check the saved customer mobile number.");
+  return "91"+phone;
+}
+function readyPickupDate(value:any){
+  const date=String(value||"").trim();
+  const parts=/^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+  return parts?parts[3]+"/"+parts[2]+"/"+parts[1]:date;
+}
+function readyPickupValues(bill:any,template:any,manual:any){
+  const paid=(Array.isArray(bill.payments)?bill.payments:[]).reduce((sum:number,p:any)=>sum+(Number(p.amount)||0),0);
+  const total=Number(bill.total)||0;
+  const values:any={customerName:bill.customer||"Customer",invoiceNo:bill.no||"",invoiceDate:readyPickupDate(bill.date),totalAmount:total.toFixed(2),amountPaid:paid.toFixed(2),balanceAmount:Math.max(0,total-paid).toFixed(2),rackNo:bill.rackNo||"",deliveryDate:readyPickupDate(bill.delivery||bill.deliverydate)};
+  const mapped=template.variables.map((field:string,index:number)=>{
+    const raw=field==="customText"?manual?.[String(index+1)]:values[field];
+    return String(raw??"").replace(/\s+/g," ").trim().slice(0,250);
+  });
+  const missing=mapped.map((value:string,index:number)=>value?0:index+1).filter(Boolean);
+  const preview=template.bodyText.replace(/\{\{\s*(\d+)\s*\}\}/g,(_:string,n:string)=>mapped[Number(n)-1]||"[Enter value]");
+  return {mapped,missing,preview};
+}
+async function readyPickupCatalog(){
+ const {rows}=await q("SELECT value FROM settings WHERE key = 'whatsapp_template_catalog_v1'");
+ const catalog=rows[0]?.value??{revision:0,templates:DEFAULT_WA_TEMPLATES};
+ const templates=validateWaTemplates(catalog.templates).filter((t:any)=>t.purpose==="ready_pickup"&&t.header==="none");
+ return {revision:Number(catalog.revision)||0,templates};
+}
+async function resolveReadyPickup(input:any){
+ if(!UUID_RE.test(String(input?.id||"")))throw new HttpError(400,"Invalid invoice ID.");
+ const {rows}=await q("SELECT body,version FROM bills WHERE id=$1",[input.id]);
+ const bill=rows[0]?.body;
+ if(!bill||String(rows[0].version)!==String(input.version))throw new HttpError(409,"Bill changed. Reopen the saved bill before sending.");
+ if(!canSendReadyPickup(bill))throw new HttpError(400,"Only packed or rack-ready shop pickup orders can receive this message.");
+ const catalog=await readyPickupCatalog();
+ if(catalog.revision!==input.catalogRevision)throw new HttpError(409,"Templates changed. Reopen the message preview.");
+ const template=catalog.templates.find((t:any)=>t.name===input.name&&t.language===input.language);
+ if(!template)throw new HttpError(400,"Choose a configured Ready for Pickup template.");
+ const to=readyPickupPhone(bill);
+ const {mapped,missing,preview}=readyPickupValues(bill,template,input.manual);
+ return {bill,template,to,mapped,missing,preview};
 }
 
 async function route(req: Request): Promise<Response> {
@@ -596,6 +655,35 @@ async function route(req: Request): Promise<Response> {
     if(!rows.length)throw new HttpError(404,"Invoice link expired or unavailable.");
     return new Response(new Uint8Array(rows[0].pdf),{headers:{"Content-Type":"application/pdf","Content-Disposition":"inline; filename=invoice.pdf","Cache-Control":"private, no-store","Referrer-Policy":"no-referrer","X-Robots-Tag":"noindex","X-Content-Type-Options":"nosniff"}});
   }
+
+  if(path==="/api/whatsapp/ready-templates"&&method==="GET"){
+    await requireStaff(req);
+    const catalog=await readyPickupCatalog();
+    return json({...catalog,sendEnabled:process.env.WA_READY_SEND_ENABLED==="true"});
+  }
+  if(path==="/api/whatsapp/ready-preview"&&method==="POST"){
+    await requireStaff(req);
+    const input=await readJson(req);
+    const ready=await resolveReadyPickup(input);
+    return json({customer:ready.bill.customer||"Customer",billNo:ready.bill.no,to:ready.to,mapped:ready.mapped,missing:ready.missing,preview:ready.preview,sendEnabled:process.env.WA_READY_SEND_ENABLED==="true"});
+  }
+  if(path==="/api/whatsapp/ready-send"&&method==="POST"){
+    await requireStaff(req);
+    const input=await readJson(req);
+    if(input?.customerConsent!==true)throw new HttpError(400,"Customer consent is required.");
+    if(process.env.WA_READY_SEND_ENABLED!=="true")throw new HttpError(503,"Ready for Pickup sending is disabled until the approved template is verified.");
+    const token=process.env.WABBS_API_TOKEN;
+    if(!token)throw new HttpError(503,"Set WABBS_API_TOKEN on Netlify.");
+    const ready=await resolveReadyPickup(input);
+    if(ready.missing.length)throw new HttpError(400,"Complete all mapped values before sending.");
+    const variables=Object.fromEntries(ready.mapped.map((value:string,i:number)=>["variables_"+(i+1),value]));
+    const payload={to:ready.to,type:"template",template:{name:ready.template.name,language:ready.template.language,...variables}};
+    const response=await fetch("https://wabbs.in/api/wa-send",{method:"POST",redirect:"error",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify(payload),signal:AbortSignal.timeout(12000)});
+    const result:any=await response.json();
+    if(!response.ok||result.success!==true||!result.message_id)throw new HttpError(502,"WABBS did not confirm acceptance. Check WhatsApp before retrying.");
+    return json({accepted:true,messageId:result.message_id});
+  }
+
   if(path==="/api/whatsapp/send" && method==="POST"){
     await requireStaff(req);
     const {id,version,language,jpeg,sample,mobile}=await readJson(req);
