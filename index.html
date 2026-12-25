@@ -338,11 +338,34 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
 .dash-prod-empty{grid-column:1/-1;font-size:12px;color:#526376;padding:7px}
 #dashcuttingdetails{margin-top:8px}#dashcuttingdetails summary{font-size:12px;cursor:pointer}
 @media(max-width:760px){.dash-prod-lanes{grid-template-columns:1fr}.dash-prod-grid{max-height:210px;grid-template-columns:repeat(auto-fit,minmax(86px,1fr))}.dash-prod-tile button{min-height:34px}.dash-prod-tile .dash-prod-tick{min-width:25px}}
+
+.dash-rack-strip{border:1px solid #a5bed7;border-radius:8px;margin-top:9px;background:#f5faff;padding:6px}
+.dash-rack-heading{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px;font-weight:800;color:#16466c}
+.dash-rack-count{margin-right:auto;padding:3px 6px;border-radius:8px;background:#dceefb;border:1px solid #accadb;white-space:nowrap}
+.dash-rack-heading button{font-size:11px;margin:0;padding:5px 8px;min-height:29px}
+.dash-rack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(81px,1fr));gap:4px;max-height:270px;overflow:auto;margin-top:6px;align-items:start}
+.dash-rack-grid[hidden]{display:none!important}
+.dash-rack-cell{min-width:0;border:1px solid #c1c9d2;border-radius:5px;padding:3px;text-align:center;color:#516477;background:#f1f4f7}
+.dash-rack-cell strong{display:block;font-size:12px;line-height:1.1}
+.dash-rack-cell.free{min-height:33px;display:flex;align-items:center;justify-content:center;background:#edf1f5;border-color:#ccd6de}
+.dash-rack-cell.occupied{background:#d8e8ff;color:#123b76;border-color:#719edc}
+.dash-rack-cell.occupied strong{color:#123b76}
+.dash-rack-order{display:grid;grid-template-columns:minmax(0,1fr) 18px;gap:1px;margin-top:2px}
+.dash-rack-order button{background:transparent;color:inherit;margin:0;font-size:10px;padding:2px 0;border-radius:3px;min-height:20px;font-weight:800;overflow-wrap:anywhere}
+.dash-rack-order .dash-rack-deliver{font-size:13px;background:#ffffffaa;border:1px solid #92acd2;border-radius:3px}
+.dash-rack-cell.search-match{outline:2px solid #e49a20;outline-offset:-1px}
+.dash-rack-cell.search-muted{opacity:.58}
+@media(max-width:760px){.dash-rack-grid{max-height:210px;grid-template-columns:repeat(auto-fit,minmax(72px,1fr))}.dash-rack-order button{min-height:24px}}
 </style></head><body><div id="loginscreen" class="loginscreen"><form class="panel loginpanel" id="loginform" onsubmit="event.preventDefault();submitLogin()"><h1>🌈 RAINBOW SPORTS</h1><p class="muted">JUSTHUE® • Billing & Order Management</p><h2 id="logintitle">Staff Login</h2><div id="setupfields" class="hidden"><p class="muted">First-time setup: create the owner (admin) login. You need the setup key saved in the Netlify project settings.</p><label>Setup Key</label><input id="setupkey" type="password" autocomplete="off"><label>Your Name</label><input id="setupname" maxlength="80"></div><label>Mobile Number</label><input id="loginmobile" name="username" inputmode="tel" autocomplete="username" maxlength="14" required><label>Password</label><input id="loginpassword" name="password" type="password" autocomplete="current-password" required><p id="loginerror" class="loginerror" role="alert"></p><button id="loginbutton" type="submit">Sign in</button></form></div><header><h1>🌈 RAINBOW SPORTS — BOMMIDI</h1><small>JUSTHUE® • Billing & Order Management</small><div id="userbar" class="hidden"><span id="syncstate" class="syncpill">● Connecting…</span><span id="username"></span><button type="button" class="secondary" onclick="signOut()">Sign out</button></div></header><main><div class="tabs"><button onclick="show('dashboard')" id="tabdashboard">Dashboard</button><button onclick="show('quotations')" id="tabquotations">Quotation</button><button onclick="newBill('order')" id="taborder">Order</button><button onclick="show('shopsales')" id="tabshopsales">Shop Sale</button><button onclick="show('history')" id="tabhistory">All Bills</button><button id="tabrack" onclick="show('rack')">Rack</button><button onclick="show('production')" id="tabproduction">உற்பத்தி</button><button onclick="show('credit')" id="tabcredit">Credit List</button><button onclick="show('reports')" id="tabreports">Monthly Exports</button><button onclick="show('settings')" id="tabsettings">Settings / Backup</button></div>
 <section id="dashboard" class="page"><div class="panel dash-panel"><div class="dash-heading"><h2>Dashboard</h2><div class="actions"><button type="button" onclick="newBill('order')">+ New Invoice / Order</button><button type="button" onclick="newBill('direct')">+ New Shop Sale</button><button onclick="show('rack')">Rack</button><button class="secondary" onclick="show('history')">All Bills</button></div></div></div>
 <div class="panel dash-production-panel"><div class="dash-heading"><h3>Production · உற்பத்தி</h3><button type="button" class="secondary" onclick="show('production')">Full production list</button></div>
 <input type="search" id="dashsearch" oninput="resetDashboardTilePages();renderDashboard()" placeholder="Bill no / customer / mobile" autocomplete="off">
 <div id="dashproductiontiles" aria-label="Production bill numbers"></div>
+
+<div id="dashrackstrip" class="dash-rack-strip">
+ <div class="dash-rack-heading"><strong>ரேக்கில் உள்ளது / Rack 1–50</strong><span id="dashrackcount" class="dash-rack-count" aria-live="polite"></span><button type="button" id="dashrackeye" class="secondary" aria-controls="dashrackslots" aria-expanded="true" title="Show or hide rack boxes" onclick="toggleDashboardRackSlots()">👁 Hide</button></div>
+ <div id="dashrackslots" class="dash-rack-grid" aria-label="Rack slots in number order"></div>
+</div>
 <details id="dashcuttingdetails" ontoggle="renderDashboardCuttingDetails()"><summary>Detailed cutting list <span id="pendingcount" class="pill status-pill status-yellow"></span></summary><div id="pendingrows"></div></details></div>
 <div class="panel dash-panel"><div class="hidden" id="stats"></div></div></section>
 <section id="rack" class="page"><div class="panel"><h2>Rack</h2>
@@ -904,7 +927,7 @@ const DASH_TILE_LIMIT=50;
 const dashboardTilePages={cutting:0,inprocess:0,rackpending:0};
 function resetDashboardTilePages(){for(const key of Object.keys(dashboardTilePages))dashboardTilePages[key]=0}
 function dashboardTileGroup(bill){
- if(!isOrderBill(bill))return '';
+ if(!isOrderBill(bill)||bill.status==='Delivered'||rackSlot(bill.rackNo))return '';
  const stage=productionStage(bill);
  if(stage==='Cutting')return 'cutting';
  if(['Printing','Stitching','Packing'].includes(stage))return 'inprocess';
@@ -946,10 +969,56 @@ function dashboardTilesMarkup(groups){
   }).join('')||'<p class="dash-prod-empty">No matching bills</p>')+'</div><div class="dash-prod-page"><button type="button" class="secondary" aria-label="Previous '+esc(labels[key])+'"'+(page===0?' disabled':'')+' onclick="'+esc('dashboardTilePage('+JSON.stringify(key)+',-1)')+'">‹</button><span>'+range+'</span><button type="button" class="secondary" aria-label="Next '+esc(labels[key])+'"'+(page>=pages-1?' disabled':'')+' onclick="'+esc('dashboardTilePage('+JSON.stringify(key)+',1)')+'">›</button></div></section>';
  }).join('')+'</div>';
 }
+
+let dashboardRackShown=true;
+try{dashboardRackShown=localStorage.getItem('rainbow_dashboard_rack_slots_visible_v1')!=='0'}catch(e){}
+function dashboardRackOccupancy(orders){
+ const slots=Array.from({length:rackCapacity},()=>[]);
+ for(const bill of orders){
+  if(!isOrderBill(bill)||bill.status==='Delivered')continue;
+  const number=rackSlot(bill.rackNo);if(number)slots[number-1].push(bill);
+ }
+ return slots;
+}
+function dashboardRackSlotMarkup(slots,q){
+ return slots.map((orders,index)=>{
+  const number=index+1,padded=String(number).padStart(2,'0');
+  if(!orders.length)return '<div class="dash-rack-cell free" aria-label="Rack '+number+' empty" title="Rack '+number+' empty"><strong>'+padded+'</strong></div>';
+  const matching=q?orders.some(bill=>searchBill(bill,q)):false;
+  const title=orders.map(bill=>[bill.no,bill.customer,isShopPickup(bill)?'Shop Pickup':productionStage(bill)].filter(Boolean).join(' · ')).join(' | ');
+  return '<div class="dash-rack-cell occupied'+(q?(matching?' search-match':' search-muted'):'')+'" aria-label="Rack '+number+' occupied" title="'+esc(title)+'"><strong>R'+padded+'</strong>'+orders.map(bill=>
+   '<div class="dash-rack-order"><button type="button" aria-label="Open rack '+number+', bill '+esc(bill.no)+'" onclick="'+productionAction('openDashboardTile',bill)+'">'+esc(bill.no)+'</button><button type="button" class="dash-rack-deliver" aria-label="Confirm delivery for '+esc(bill.no)+' in rack '+number+'" title="Delivered / collected" onclick="'+esc('dashboardRackDelivered('+JSON.stringify(bill.id)+','+number+',this)')+'">✓</button></div>').join('')+'</div>';
+ }).join('');
+}
+function renderDashboardRackSlots(orders,q){
+ const slots=dashboardRackOccupancy(orders);
+ const used=slots.filter(items=>items.length).length,total=slots.reduce((sum,items)=>sum+items.length,0);
+ $('dashrackcount').textContent=used+'/'+rackCapacity+' occupied · '+(rackCapacity-used)+' free'+(total!==used?' · '+total+' bills':'');
+ const eye=$('dashrackeye'),grid=$('dashrackslots');
+ eye.textContent=dashboardRackShown?'👁 Hide':'👁 Show';eye.setAttribute('aria-expanded',String(dashboardRackShown));
+ grid.hidden=!dashboardRackShown;
+ if(dashboardRackShown)grid.innerHTML=dashboardRackSlotMarkup(slots,q);
+ else grid.replaceChildren();
+}
+function toggleDashboardRackSlots(){
+ dashboardRackShown=!dashboardRackShown;
+ try{localStorage.setItem('rainbow_dashboard_rack_slots_visible_v1',dashboardRackShown?'1':'0')}catch(e){}
+ renderDashboardRackSlots(bills,$('dashsearch').value.trim().toLowerCase());
+}
+async function dashboardRackDelivered(id,expectedRack,button){
+ if(savingQuickStage)return;
+ const bill=bills.find(b=>b.id===id&&isOrderBill(b));
+ if(!bill||bill.status==='Delivered'||rackSlot(bill.rackNo)!==expectedRack||!expectedRack)return;
+ const message=isShopPickup(bill)?'Confirm customer collected the order from Rack '+expectedRack+'?':'Confirm customer received the order from Rack '+expectedRack+'?';
+ if(!confirm(message))return;
+ savingQuickStage=true;if(button)button.disabled=true;
+ try{bill.status='Delivered';await persist()}finally{savingQuickStage=false;renderActive(true)}
+}
 function renderDashboardTiles(orders,q){
  const groups=dashboardTileGroups(orders,q);
  $('dashproductiontiles').innerHTML=dashboardTilesMarkup(groups);
  $('pendingcount').textContent=groups.cutting.length+' pending';
+ renderDashboardRackSlots(orders,q);
 }
 function renderDashboardCuttingDetails(){
  const target=$('pendingrows'),details=$('dashcuttingdetails');
