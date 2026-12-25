@@ -308,9 +308,36 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
 .chart-foot{font-size:12px;color:#48627d;display:flex;gap:5px 14px;align-items:center;flex-wrap:wrap}
 .chart-foot button{padding:0;color:#125da6;background:none;text-decoration:underline;margin:0;font-size:12px}
 @media(max-width:800px){.chart-grid{grid-template-columns:1fr;gap:4px}.chart-data{min-height:78px}.ring{width:74px;height:74px}.ring b{width:52px;height:52px;font-size:12px}.chart-data dl div{padding:3px 0}.chart-key,.plot .month-bar{font-size:10px}#dashboard .dash-panel{padding:10px}.dash-heading h2{font-size:18px}.chart-foot{font-size:11px}.chart-top{font-size:13px}.dash-heading button{font-size:12px;padding:7px 9px}}
+
+#dashboard .dash-production-panel{padding:10px 12px}
+#dashboard .dash-production-panel .dash-heading h3{margin:0;font-size:17px}
+#dashboard .dash-production-panel .dash-heading button{margin:0;padding:6px 9px;font-size:12px}
+#dashboard #dashsearch{margin:8px 0;min-height:34px;font-size:13px}
+.dash-prod-lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}
+.dash-prod-lane{min-width:0;border:1px solid var(--lane-border);border-radius:8px;background:var(--lane-bg);padding:5px}
+.dash-prod-lane.cutting{--lane-bg:#fff8d7;--lane-border:#dca91f;--tile-bg:#ffdf63;--tile-text:#392800}
+.dash-prod-lane.inprocess{--lane-bg:#edf5ff;--lane-border:#6796d8;--tile-bg:#c7dfff;--tile-text:#123b72}
+.dash-prod-lane.rackpending{--lane-bg:#edf9ef;--lane-border:#66aa79;--tile-bg:#bceac5;--tile-text:#164c23}
+.dash-prod-label{display:flex;align-items:center;justify-content:space-between;gap:3px;margin-bottom:5px;padding:4px 5px;font-size:12px;font-weight:800;color:var(--tile-text)}
+.dash-prod-count{display:inline-block;padding:2px 6px;border-radius:10px;background:#fff;border:1px solid var(--lane-border);white-space:nowrap}
+.dash-prod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:4px;max-height:286px;overflow:auto;align-content:start;padding:1px}
+.dash-prod-tile{display:grid;grid-template-columns:minmax(0,1fr) 23px;gap:1px;min-width:0;align-items:stretch;border:1px solid var(--lane-border);border-radius:5px;background:var(--tile-bg)}
+.dash-prod-tile button{margin:0;padding:5px 2px;min-width:0;min-height:29px;border-radius:4px;font-size:11px;font-weight:800;line-height:1.1;color:var(--tile-text);background:transparent;box-shadow:none}
+.dash-prod-tile .dash-prod-id{white-space:normal;overflow-wrap:anywhere}
+.dash-prod-tile .dash-prod-tick{font-size:15px;border-left:1px solid var(--lane-border);border-radius:0 4px 4px 0;background:#ffffffa0}
+.dash-prod-tile button:hover{filter:brightness(.94);background:#ffffff80}
+.dash-prod-page{font-size:11px;display:flex;align-items:center;justify-content:space-between;gap:3px;margin-top:4px;color:var(--tile-text)}
+.dash-prod-page button{margin:0;padding:3px 6px;font-size:11px}
+.dash-prod-empty{grid-column:1/-1;font-size:12px;color:#526376;padding:7px}
+#dashcuttingdetails{margin-top:8px}#dashcuttingdetails summary{font-size:12px;cursor:pointer}
+@media(max-width:760px){.dash-prod-lanes{grid-template-columns:1fr}.dash-prod-grid{max-height:210px;grid-template-columns:repeat(auto-fit,minmax(86px,1fr))}.dash-prod-tile button{min-height:34px}.dash-prod-tile .dash-prod-tick{min-width:25px}}
 </style></head><body><div id="loginscreen" class="loginscreen"><form class="panel loginpanel" id="loginform" onsubmit="event.preventDefault();submitLogin()"><h1>🌈 RAINBOW SPORTS</h1><p class="muted">JUSTHUE® • Billing & Order Management</p><h2 id="logintitle">Staff Login</h2><div id="setupfields" class="hidden"><p class="muted">First-time setup: create the owner (admin) login. You need the setup key saved in the Netlify project settings.</p><label>Setup Key</label><input id="setupkey" type="password" autocomplete="off"><label>Your Name</label><input id="setupname" maxlength="80"></div><label>Mobile Number</label><input id="loginmobile" name="username" inputmode="tel" autocomplete="username" maxlength="14" required><label>Password</label><input id="loginpassword" name="password" type="password" autocomplete="current-password" required><p id="loginerror" class="loginerror" role="alert"></p><button id="loginbutton" type="submit">Sign in</button></form></div><header><h1>🌈 RAINBOW SPORTS — BOMMIDI</h1><small>JUSTHUE® • Billing & Order Management</small><div id="userbar" class="hidden"><span id="syncstate" class="syncpill">● Connecting…</span><span id="username"></span><button type="button" class="secondary" onclick="signOut()">Sign out</button></div></header><main><div class="tabs"><button onclick="show('dashboard')" id="tabdashboard">Dashboard</button><button onclick="show('quotations')" id="tabquotations">Quotation</button><button onclick="newBill('order')" id="taborder">Order</button><button onclick="show('shopsales')" id="tabshopsales">Shop Sale</button><button onclick="show('history')" id="tabhistory">All Bills</button><button id="tabrack" onclick="show('rack')">Rack</button><button onclick="show('production')" id="tabproduction">உற்பத்தி</button><button onclick="show('credit')" id="tabcredit">Credit List</button><button onclick="show('reports')" id="tabreports">Monthly Exports</button><button onclick="show('settings')" id="tabsettings">Settings / Backup</button></div>
-<section id="dashboard" class="page"><div class="panel dash-panel"><div class="dash-heading"><h2>Dashboard</h2><div class="actions"><button type="button" onclick="newBill('order')">+ New Invoice / Order</button><button type="button" onclick="newBill('direct')">+ New Shop Sale</button><button onclick="show('rack')">Rack</button><button class="secondary" onclick="show('history')">All Bills</button></div></div><div class="hidden" id="stats"></div></div>
-<div class="panel"><h3>Cutting Pending <span id="pendingcount" class="pill status-pill status-yellow"></span></h3><input id="dashsearch" oninput="renderDashboard()" placeholder="Search cutting orders" autocomplete="off"><div id="pendingrows"></div></div></section>
+<section id="dashboard" class="page"><div class="panel dash-panel"><div class="dash-heading"><h2>Dashboard</h2><div class="actions"><button type="button" onclick="newBill('order')">+ New Invoice / Order</button><button type="button" onclick="newBill('direct')">+ New Shop Sale</button><button onclick="show('rack')">Rack</button><button class="secondary" onclick="show('history')">All Bills</button></div></div></div>
+<div class="panel dash-production-panel"><div class="dash-heading"><h3>Production · உற்பத்தி</h3><button type="button" class="secondary" onclick="show('production')">Full production list</button></div>
+<input type="search" id="dashsearch" oninput="resetDashboardTilePages();renderDashboard()" placeholder="Bill no / customer / mobile" autocomplete="off">
+<div id="dashproductiontiles" aria-label="Production bill numbers"></div>
+<details id="dashcuttingdetails" ontoggle="renderDashboardCuttingDetails()"><summary>Detailed cutting list <span id="pendingcount" class="pill status-pill status-yellow"></span></summary><div id="pendingrows"></div></details></div>
+<div class="panel dash-panel"><div class="hidden" id="stats"></div></div></section>
 <section id="rack" class="page"><div class="panel"><h2>Rack</h2>
 <input type="search" id="rackquery" oninput="renderRack()" placeholder="Phone / customer / bill / rack number">
 <div class="actions" id="racktabs"></div><div id="racklist" aria-live="polite"></div></div></section>
@@ -829,14 +856,85 @@ function salesChart(){
  '<div class="chart-data"><div class="ring" style="background:'+(part?'conic-gradient('+green+' '+pct+'%, '+yellow+' 0)':'#e3ebf3')+'"><b title="Received">'+(part?Math.round(pct)+'%':'—')+'</b></div><dl>'+line('Invoiced',total,blue)+line('Received',data.received,green)+line('Pending',data.due,yellow)+'</dl></div></div></div>'+
  '<div class="chart-foot"><span>'+data.count+' bills</span><span>Order Sales <b>'+fmt(data.orders)+'</b></span><button type="button" onclick="show(&quot;shopsales&quot;)">Shop Sales '+fmt(data.shop)+'</button><span>By invoice date</span></div></details>';
 }
+
+const DASH_TILE_LIMIT=50;
+const dashboardTilePages={cutting:0,inprocess:0,rackpending:0};
+function resetDashboardTilePages(){for(const key of Object.keys(dashboardTilePages))dashboardTilePages[key]=0}
+function dashboardTileGroup(bill){
+ if(!isOrderBill(bill))return '';
+ const stage=productionStage(bill);
+ if(stage==='Cutting')return 'cutting';
+ if(['Printing','Stitching','Packing'].includes(stage))return 'inprocess';
+ if(stage==='Rack pending')return 'rackpending';
+ return '';
+}
+function dashboardTileGroups(orders,q){
+ const grouped={cutting:[],inprocess:[],rackpending:[]};
+ for(const bill of orders){
+  const key=dashboardTileGroup(bill);
+  if(key&&(!q||searchBill(bill,q)))grouped[key].push(bill);
+ }
+ return grouped;
+}
+function dashboardTilePage(key,delta){
+ if(!Object.prototype.hasOwnProperty.call(dashboardTilePages,key))return;
+ dashboardTilePages[key]=Math.max(0,dashboardTilePages[key]+delta);
+ renderDashboardTiles(bills.filter(isOrderBill),$('dashsearch').value.trim().toLowerCase());
+}
+function dashboardTilesMarkup(groups){
+ const labels={cutting:'Cutting Pending · வெட்ட வேண்டும்',inprocess:'Cutting Done · அடுத்த வேலை',rackpending:'Packing Done · Rack Pending'};
+ return '<div class="dash-prod-lanes">'+Object.entries(groups).map(([key,group])=>{
+  const pages=Math.max(1,Math.ceil(group.length/DASH_TILE_LIMIT));
+  const page=Math.min(dashboardTilePages[key],pages-1);dashboardTilePages[key]=page;
+  const visible=group.slice(page*DASH_TILE_LIMIT,(page+1)*DASH_TILE_LIMIT);
+  const first=visible.length?page*DASH_TILE_LIMIT+1:0;
+  const range=first+'–'+(page*DASH_TILE_LIMIT+visible.length)+' / '+group.length;
+  return '<section class="dash-prod-lane '+key+'" aria-label="'+esc(labels[key])+'"><div class="dash-prod-label"><span>'+esc(labels[key])+'</span><span class="dash-prod-count">'+group.length+'</span></div><div class="dash-prod-grid">'+(visible.map(bill=>{
+   const stage=productionStage(bill),next=stage==='Rack pending'?'Assign rack':stage+' Done';
+   const title=[bill.no,bill.customer,productionStageTitles[stage]||stage].filter(Boolean).join(' · ');
+   return '<div class="dash-prod-tile" title="'+esc(title)+'"><button type="button" class="dash-prod-id" aria-label="Open bill '+esc(bill.no)+'" onclick="'+productionAction('openDashboardTile',bill)+'">'+esc(bill.no)+'</button><button type="button" class="dash-prod-tick" aria-label="'+esc(next+' for '+bill.no)+'" title="'+esc(next)+'" onclick="'+esc('dashboardTileTick('+JSON.stringify(bill.id)+','+JSON.stringify(stage)+',this)')+'">✓</button></div>';
+  }).join('')||'<p class="dash-prod-empty">No matching bills</p>')+'</div><div class="dash-prod-page"><button type="button" class="secondary" aria-label="Previous '+esc(labels[key])+'"'+(page===0?' disabled':'')+' onclick="'+esc('dashboardTilePage('+JSON.stringify(key)+',-1)')+'">‹</button><span>'+range+'</span><button type="button" class="secondary" aria-label="Next '+esc(labels[key])+'"'+(page>=pages-1?' disabled':'')+' onclick="'+esc('dashboardTilePage('+JSON.stringify(key)+',1)')+'">›</button></div></section>';
+ }).join('')+'</div>';
+}
+function renderDashboardTiles(orders,q){
+ const groups=dashboardTileGroups(orders,q);
+ $('dashproductiontiles').innerHTML=dashboardTilesMarkup(groups);
+ $('pendingcount').textContent=groups.cutting.length+' pending';
+}
+function renderDashboardCuttingDetails(){
+ const target=$('pendingrows'),details=$('dashcuttingdetails');
+ if(!target||!details)return;
+ if(!details.open){target.replaceChildren();return}
+ const q=$('dashsearch').value.trim().toLowerCase();
+ const rows=bills.filter(b=>isOrderBill(b)&&needsCutting(b)&&(!q||searchBill(b,q)));
+ target.innerHTML=rows.length?productionBoardMarkup(rows,false,false,true):'<p>No cutting orders found.</p>';
+}
+function openDashboardTile(id){
+ const bill=bills.find(b=>b.id===id&&isOrderBill(b));
+ if(!bill)return;
+ const wrapper=document.createElement('div');
+ wrapper.innerHTML=compactBillRow(bill,historyBillActions(bill)+' '+orderButton('editBill',bill,'Edit Bill','secondary'));
+ const button=wrapper.querySelector('.compact-bill-summary');
+ if(!button)return;
+ openBillActions(button);
+ const stagePanel=document.createElement('div');
+ stagePanel.innerHTML=quickStagesMarkup(bill);
+ stagePanel.addEventListener('click',e=>{const button=e.target.closest('button');if(button&&!button.disabled)$('billactions').close()},true);
+ $('billactiondetails').append(stagePanel);
+}
+async function dashboardTileTick(id,expectedStage,button){
+ const bill=bills.find(b=>b.id===id&&isOrderBill(b));
+ if(savingQuickStage||!bill||productionStage(bill)!==expectedStage)return;
+ if(expectedStage==='Rack pending'){await quickAssignRack(id);return}
+ if(quickStages.includes(expectedStage))await toggleQuickStage(id,expectedStage,button);
+}
 function renderDashboard(){let orders=bills.filter(isOrderBill);
  const showTotals=canViewBillingTotals();
  $('stats').classList.toggle('hidden',!showTotals);
+ $('stats').parentElement.classList.toggle('hidden',!showTotals);
  if(showTotals)salesChart();else $('stats').innerHTML='';
  const q=$('dashsearch').value.trim().toLowerCase();
- const rows=orders.filter(b=>needsCutting(b)&&searchBill(b,q));
- $('pendingcount').textContent=rows.length+' pending';
- $('pendingrows').innerHTML=rows.length?productionBoardMarkup(rows,false,false,true):'<p>No cutting orders found.</p>';
+ renderDashboardTiles(orders,q);renderDashboardCuttingDetails();
 }
 function needsCutting(b){return isOrderBill(b)&&productionStage(b)==='Cutting'}
 var rackView=1;
