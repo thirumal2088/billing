@@ -388,7 +388,29 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
  <label for="purchasehistorysearch">Search by customer name or mobile number</label>
  <input id="purchasehistorysearch" type="search" oninput="renderCustomerPurchaseHistory()">
  <div id="customerpurchasehistory"></div>
-</div><div class="panel"><h2>Customer Details</h2><button type="button" onclick="exportAllCustomerDetails()">Download Customer Details Excel</button></div><div class="panel"><h2>Monthly GST / Normal Bill Export</h2><div class="grid"><div><label>Month</label><input id="exportmonth" type="month"></div><div><label>Category</label><select id="exportcategory"><option value="gst">GST Bills</option><option value="normal">Normal Bills (No GST)</option><option value="all">All Bills</option></select></div><div><label>Order Category</label><select id="exportordercategory"><option value="all">All Order Types</option><option value="team">Team Orders</option><option value="single">Single Orders</option><option value="shop">Shop Sale</option></select></div><div><label>Billing Type</label><select id="exporttype"><option value="all">Both</option><option value="order">Custom Orders</option><option value="direct">Shop Sales</option></select></div></div><button onclick="exportMonthly()">Export Excel-compatible CSV</button><p class="muted">CSV opens in Excel. For PDF, use browser Print → Save as PDF from the invoice.</p></div></section><section id="settings" class="page"><div class="panel"><h2>Shop / Sender Details</h2><div class="grid"><div><label>Shop Name</label><input id="shopname" value="RAINBOW SPORTS"></div><div><label>Shop Phone</label><input id="shopphone" value="9943295343"></div><div><label>Full Address</label><textarea id="shopaddress">Bommidi, Pappireddipatti Taluk, Dharmapuri District, Tamil Nadu</textarea></div><div><label>Shop PIN Code</label><input id="shoppin" value="635301" inputmode="numeric" maxlength="6"></div><div><label>GSTIN (verify)</label><input id="shopgst" value="33ALFPT8682N1Z9" maxlength="15"></div></div><button onclick="saveShop()">Save Shop Details</button><h3>Billing Staff Names</h3><p id="billingstafflist"></p><h2>Payment QR Settings</h2><p>UPI ID (locked in this version): <b>BHARATPE2C0Y0N0U1U34312@unitype</b></p><p class="muted">Fixed QR is the original BharatPe QR image. Amount QR uses a UPI payment URI and should be tested with a small payment before use. QR scanning does not automatically confirm payment.</p><div class="qrrow"><div class="qrbox"><img id="fixedqr" src="assets/bharatpe-fixed-qr.png" alt="Original BharatPe QR"><div>Fixed QR</div></div><div><label>Custom Amount ₹</label><input id="qramount" type="number" min="0" value="1" oninput="makeQR()"><div id="dynamicqr"></div><div>Amount QR</div></div></div><hr><h3>Backup / Import</h3><div class="actions"><button onclick="backup()">Download JSON Backup</button><button class="secondary" onclick="document.getElementById('restorefile').click()">Import JSON Backup (safe)</button><button class="secondary" onclick="importBrowserBills()">Import bills saved in this browser</button><input type="file" id="restorefile" accept=".json,application/json" class="hidden" onchange="restoreBackup(event)"></div><p class="muted">All PCs and mobile phones now share one secure online database. Import never replaces or deletes anything: bills already in the shared database are skipped, and you see a summary before anything is added. Old bills saved inside this browser are left untouched.</p><div id="importpanel" class="importbox hidden" aria-live="polite"></div></div><div class="panel"><h2>My Account</h2><p id="accountinfo" class="muted"></p><div class="grid"><div><label>Current Password</label><input id="pwcurrent" type="password" autocomplete="current-password"></div><div><label>New Password (min 8 characters)</label><input id="pwnext" type="password" autocomplete="new-password"></div></div><div class="actions"><button onclick="changePassword()">Change Password</button><button class="secondary" onclick="signOut()">Sign out</button></div></div><div class="panel hidden" id="whatsappapipanel"><h2>WhatsApp Cloud API</h2><p>Configure WABBS_API_TOKEN and WA_PUBLIC_ORIGIN in Netlify. Open a saved invoice preview to send a Tamil PDF link or English summary.</p><label>Test mobile number<input type="tel" id="testmobile" maxlength="10" placeholder="10 digits"></label><button type="button" onclick="sendSampleInvoice(this)">Send Tamil test invoice</button><p id="sampleStatus" role="status">Sample only. No sale or payment will be recorded.</p></div><div class="panel hidden" id="staffpanel"><h2>Staff Logins (Admin)</h2><p class="muted">Each staff member signs in with their own mobile number and password. Disabled staff are signed out immediately.</p><div id="stafflist"></div><h3>Add Staff Login</h3><div class="grid"><div><label>Name</label><input id="newstaffname" maxlength="80"></div><div><label>Mobile Number</label><input id="newstaffmobile" inputmode="tel" maxlength="14"></div><div><label>Password (min 8 characters)</label><input id="newstaffpassword" type="password" autocomplete="new-password"></div><div><label>Role</label><select id="newstaffrole"><option value="staff">Staff</option><option value="admin">Admin</option></select></div></div><button onclick="addStaff()">Add Staff Login</button></div></section>
+</div><div class="panel"><h2>Customer Details</h2><button type="button" onclick="exportAllCustomerDetails()">Download Customer Details Excel</button></div><div class="panel"><h2>Monthly GST / Normal Bill Export</h2><div class="grid"><div><label>Month</label><input id="exportmonth" type="month"></div><div><label>Category</label><select id="exportcategory"><option value="gst">GST Bills</option><option value="normal">Normal Bills (No GST)</option><option value="all">All Bills</option></select></div><div><label>Order Category</label><select id="exportordercategory"><option value="all">All Order Types</option><option value="team">Team Orders</option><option value="single">Single Orders</option><option value="shop">Shop Sale</option></select></div><div><label>Billing Type</label><select id="exporttype"><option value="all">Both</option><option value="order">Custom Orders</option><option value="direct">Shop Sales</option></select></div></div><button onclick="exportMonthly()">Export Excel-compatible CSV</button><p class="muted">CSV opens in Excel. For PDF, use browser Print → Save as PDF from the invoice.</p></div></section><section id="settings" class="page"><div class="panel"><h2>Shop / Sender Details</h2><div class="grid"><div><label>Shop Name</label><input id="shopname" value="RAINBOW SPORTS"></div><div><label>Shop Phone</label><input id="shopphone" value="9943295343"></div><div><label>Full Address</label><textarea id="shopaddress">Bommidi, Pappireddipatti Taluk, Dharmapuri District, Tamil Nadu</textarea></div><div><label>Shop PIN Code</label><input id="shoppin" value="635301" inputmode="numeric" maxlength="6"></div><div><label>GSTIN (verify)</label><input id="shopgst" value="33ALFPT8682N1Z9" maxlength="15"></div></div><button onclick="saveShop()">Save Shop Details</button><h3>Billing Staff Names</h3><p id="billingstafflist"></p><h2>Payment QR Settings</h2><p>UPI ID (locked in this version): <b>BHARATPE2C0Y0N0U1U34312@unitype</b></p><p class="muted">Fixed QR is the original BharatPe QR image. Amount QR uses a UPI payment URI and should be tested with a small payment before use. QR scanning does not automatically confirm payment.</p><div class="qrrow"><div class="qrbox"><img id="fixedqr" src="assets/bharatpe-fixed-qr.png" alt="Original BharatPe QR"><div>Fixed QR</div></div><div><label>Custom Amount ₹</label><input id="qramount" type="number" min="0" value="1" oninput="makeQR()"><div id="dynamicqr"></div><div>Amount QR</div></div></div><hr><h3>Backup / Import</h3><div class="actions"><button onclick="backup()">Download JSON Backup</button><button class="secondary" onclick="document.getElementById('restorefile').click()">Import JSON Backup (safe)</button><button class="secondary" onclick="importBrowserBills()">Import bills saved in this browser</button><input type="file" id="restorefile" accept=".json,application/json" class="hidden" onchange="restoreBackup(event)"></div><p class="muted">All PCs and mobile phones now share one secure online database. Import never replaces or deletes anything: bills already in the shared database are skipped, and you see a summary before anything is added. Old bills saved inside this browser are left untouched.</p><div id="importpanel" class="importbox hidden" aria-live="polite"></div></div><div class="panel"><h2>My Account</h2><p id="accountinfo" class="muted"></p><div class="grid"><div><label>Current Password</label><input id="pwcurrent" type="password" autocomplete="current-password"></div><div><label>New Password (min 8 characters)</label><input id="pwnext" type="password" autocomplete="new-password"></div></div><div class="actions"><button onclick="changePassword()">Change Password</button><button class="secondary" onclick="signOut()">Sign out</button></div></div><div class="panel hidden" id="whatsappapipanel"><h2>WhatsApp Cloud API</h2><p>Configure WABBS_API_TOKEN and WA_PUBLIC_ORIGIN in Netlify. Open a saved invoice preview to send a Tamil PDF link or English summary.</p><label>Test mobile number<input type="tel" id="testmobile" maxlength="10" placeholder="10 digits"></label><button type="button" onclick="sendSampleInvoice(this)">Send Tamil test invoice</button><p id="sampleStatus" role="status">Sample only. No sale or payment will be recorded.</p></div>
+<div class="panel hidden" id="watemplatecatalog">
+ <h2>WhatsApp Templates / டெம்ப்ளேட் நிர்வாகம்</h2>
+ <p class="muted">Add a mapping for any approved Meta template. This catalog stores names and fields only; approval and actual sending must be verified with WABBS separately. No message is sent when adding or saving a template.</p>
+ <div class="actions"><button type="button" id="watemplateadd" onclick="editWaTemplate(-1)">+ Add Template</button><button type="button" class="secondary" onclick="loadWaTemplates()">Reload</button></div>
+ <div id="watemplatelist"></div>
+ <form id="watemplateeditor" hidden onsubmit="event.preventDefault();saveWaTemplate()">
+  <h3 id="watemplateeditheading">Add approved template</h3>
+  <div class="grid">
+   <div><label for="watemplatename">Approved template name</label><input id="watemplatename" maxlength="100" pattern="[a-z0-9_]{1,100}" required autocomplete="off" placeholder="invoice_update_tamil"></div>
+   <div><label for="watemplatelanguage">Language code</label><input id="watemplatelanguage" pattern="[a-z]{2,3}(_[A-Z]{2})?" maxlength="6" required autocomplete="off" placeholder="ta or en"></div>
+   <div><label for="watemplatepurpose">Purpose</label><select id="watemplatepurpose" onchange="waTemplatePurposeChanged()"><option value="invoice">Invoice</option><option value="feedback">Customer thank-you / feedback</option><option value="authentication">Staff OTP (future)</option><option value="other">Other</option></select></div>
+   <div><label for="watemplateheader">Meta header type</label><select id="watemplateheader" onchange="waTemplateHeaderChanged()"><option value="none">None</option><option value="text">Text</option><option value="document">Document (PDF)</option><option value="image">Image</option><option value="video">Video</option></select></div>
+   <div><label for="watemplateheaderfield">Header value</label><select id="watemplateheaderfield"></select></div>
+  </div>
+  <h3>Body variables in template order</h3>
+  <p class="muted">Match {{1}}, {{2}}, and so on to the corresponding billing field. Choose Not mapped if unsure.</p>
+  <div id="watemplatevariables"></div>
+  <div class="actions"><button type="button" class="secondary" onclick="addWaTemplateVariable()">+ Add variable</button><button type="submit" id="watemplatesave">Save Mapping</button><button type="button" class="secondary" onclick="closeWaTemplateEditor()">Cancel</button></div>
+ </form>
+ <p id="watemplatestatus" role="status">Catalog not loaded.</p>
+</div>
+<div class="panel hidden" id="staffpanel"><h2>Staff Logins (Admin)</h2><p class="muted">Each staff member signs in with their own mobile number and password. Disabled staff are signed out immediately.</p><div id="stafflist"></div><h3>Add Staff Login</h3><div class="grid"><div><label>Name</label><input id="newstaffname" maxlength="80"></div><div><label>Mobile Number</label><input id="newstaffmobile" inputmode="tel" maxlength="14"></div><div><label>Password (min 8 characters)</label><input id="newstaffpassword" type="password" autocomplete="new-password"></div><div><label>Role</label><select id="newstaffrole"><option value="staff">Staff</option><option value="admin">Admin</option></select></div></div><button onclick="addStaff()">Add Staff Login</button></div></section>
 </main>
 <dialog id="billactions" aria-labelledby="billactiontitle">
  <div class="bill-actions-heading">
@@ -2094,9 +2116,99 @@ function renderAccount(){
  $('accountinfo').textContent='Signed in as '+currentUser.name+' · '+currentUser.mobile+' · '+(currentUser.role==='admin'?'Admin':'Staff');
  $('staffpanel').classList.toggle('hidden',currentUser.role!=='admin');
  $('whatsappapipanel').classList.toggle('hidden',currentUser.role!=='admin');
+ $('watemplatecatalog').classList.toggle('hidden',currentUser.role!=='admin');
+ if(currentUser.role==='admin')loadWaTemplates();
  
  if(currentUser.role==='admin')loadStaff();
 }
+
+const WA_VALUE_LABELS={unmapped:'Not mapped',customerName:'Customer name',invoiceNo:'Bill number',invoiceDate:'Invoice date',totalAmount:'Total amount',amountPaid:'Amount paid',balanceAmount:'Balance amount',pdfLink:'PDF link',invoicePdf:'Invoice PDF document',otpCode:'Verification code (OTP)',customText:'Custom text / manual value'};
+let waCatalog={revision:0,templates:[]},waEditIndex=-1,waCatalogLoaded=false,waCatalogBusy=false;
+const WA_PURPOSE_LABELS={invoice:'Invoice',feedback:'Thank-you / feedback',authentication:'Staff OTP',other:'Other'};
+function waCatalogStatus(text){$('watemplatestatus').textContent=text}
+function populateWaFields(select,value='unmapped'){
+ const allowOtp=$('watemplatepurpose').value==='authentication';
+ select.replaceChildren(...Object.entries(WA_VALUE_LABELS).filter(([key])=>key!=='otpCode'||allowOtp).map(([key,label])=>new Option(label,key)));
+ select.value=Array.from(select.options).some(x=>x.value===value)?value:'unmapped';
+}
+function renderWaTemplates(){
+ const list=$('watemplatelist');list.replaceChildren();
+ for (const [i,t] of waCatalog.templates.entries()){
+  const item=document.createElement('article');item.className='staffrow';
+  const info=document.createElement('div'),title=document.createElement('strong'),desc=document.createElement('p'),vars=document.createElement('small');
+  title.textContent=t.name+' ('+t.language+')';
+  desc.textContent=(WA_PURPOSE_LABELS[t.purpose]||t.purpose)+' · Header: '+t.header+(t.header!=='none'?' — '+(WA_VALUE_LABELS[t.headerField]||'Not mapped'):'');
+  vars.textContent=t.variables.length?t.variables.map((v,j)=>'{{'+(j+1)+'}} '+(WA_VALUE_LABELS[v]||'Not mapped')).join(' · '):'No body variables';
+  info.append(title,desc,vars);
+  const controls=document.createElement('div');controls.className='actions';
+  for (const [label,fn] of [['Edit',()=>editWaTemplate(i)],['Remove',()=>removeWaTemplate(i)]]){
+   const button=document.createElement('button');button.type='button';button.className='secondary';button.textContent=label;button.onclick=fn;controls.append(button);
+  }
+  item.append(info,controls);list.append(item);
+ }
+ if(!waCatalog.templates.length)list.textContent='No saved templates. Add an approved template.';
+ $('watemplateadd').disabled=!waCatalogLoaded||waCatalogBusy;
+}
+async function loadWaTemplates(){
+ if(currentUser?.role!=='admin'||waCatalogBusy)return;
+ waCatalogBusy=true;$('watemplateadd').disabled=true;waCatalogStatus('Loading template mappings…');
+ try{
+  const result=await api('/api/settings/whatsapp-templates');
+  if(!Array.isArray(result.templates)||!Number.isSafeInteger(result.revision))throw new Error('Invalid catalog response.');
+  waCatalog=result;waCatalogLoaded=true;closeWaTemplateEditor();waCatalogStatus('Template mappings loaded. Sending remains unverified.');
+ }catch(error){waCatalogStatus('Cannot load templates: '+error.message)}
+ finally{waCatalogBusy=false;renderWaTemplates()}
+}
+function closeWaTemplateEditor(){$('watemplateeditor').hidden=true;waEditIndex=-1}
+function editWaTemplate(i){
+ if(!waCatalogLoaded||waCatalogBusy||currentUser?.role!=='admin')return;
+ if(i<0&&waCatalog.templates.length>=50)return waCatalogStatus('Maximum 50 templates.');
+ const t=i<0?{name:'',language:'ta',purpose:'other',header:'none',headerField:'unmapped',variables:[]}:waCatalog.templates[i];
+ if(!t)return;waEditIndex=i;
+ $('watemplateeditheading').textContent=i<0?'Add Approved Template':'Edit Template Mapping';
+ $('watemplatename').value=t.name;$('watemplatelanguage').value=t.language;$('watemplatepurpose').value=t.purpose;$('watemplateheader').value=t.header;
+ populateWaFields($('watemplateheaderfield'),t.headerField);waTemplateHeaderChanged();
+ $('watemplatevariables').replaceChildren();t.variables.forEach(addWaTemplateVariable);
+ $('watemplateeditor').hidden=false;
+}
+function waTemplateHeaderChanged(){
+ const field=$('watemplateheaderfield');field.disabled=$('watemplateheader').value==='none';
+ if(field.disabled)field.value='unmapped';
+}
+function waTemplatePurposeChanged(){
+ for(const field of [$('watemplateheaderfield'),...$('watemplatevariables').querySelectorAll('select')])populateWaFields(field,field.value);
+ waTemplateHeaderChanged();
+}
+function numberWaVariables(){[...$('watemplatevariables').children].forEach((row,i)=>row.querySelector('b').textContent='{{'+(i+1)+'}}')}
+function addWaTemplateVariable(value='unmapped'){
+ const rows=$('watemplatevariables');if(rows.childElementCount>=20)return waCatalogStatus('Maximum 20 body variables.');
+ const row=document.createElement('div');row.className='payment-entry';
+ const seq=document.createElement('b'),select=document.createElement('select'),remove=document.createElement('button');
+ select.setAttribute('aria-label','Body variable mapping');populateWaFields(select,value);
+ remove.type='button';remove.className='secondary';remove.textContent='Remove';remove.onclick=()=>{row.remove();numberWaVariables()};
+ row.append(seq,select,remove);rows.append(row);numberWaVariables();
+}
+async function persistWaCatalog(templates){
+ if(waCatalogBusy||currentUser?.role!=='admin')return false;
+ waCatalogBusy=true;$('watemplatesave').disabled=true;$('watemplateadd').disabled=true;
+ try{
+  waCatalog=await api('/api/settings/whatsapp-templates',{method:'PUT',body:{revision:waCatalog.revision,templates}});
+  closeWaTemplateEditor();waCatalogStatus('Mapping saved. Provider send test is still required.');return true;
+ }catch(e){waCatalogStatus('Not saved: '+e.message);return false}
+ finally{waCatalogBusy=false;$('watemplatesave').disabled=false;renderWaTemplates()}
+}
+async function saveWaTemplate(){
+ if(!waCatalogLoaded||waCatalogBusy)return;
+ const template={name:$('watemplatename').value.trim(),language:$('watemplatelanguage').value.trim(),purpose:$('watemplatepurpose').value,header:$('watemplateheader').value,headerField:$('watemplateheaderfield').value,variables:[...$('watemplatevariables').querySelectorAll('select')].map(x=>x.value)};
+ const templates=waCatalog.templates.slice();if(waEditIndex<0)templates.push(template);else templates[waEditIndex]=template;
+ await persistWaCatalog(templates);
+}
+async function removeWaTemplate(i){
+ if(!waCatalogLoaded||waCatalogBusy||!waCatalog.templates[i])return;
+ if(!confirm('Remove this saved template mapping? The approved Meta template itself will not be deleted.'))return;
+ await persistWaCatalog(waCatalog.templates.filter((_,index)=>index!==i));
+}
+
 async function sendSampleInvoice(button){
  const mobile=$('testmobile').value.trim(),status=$('sampleStatus');
  if(!/^[6-9]\d{9}$/.test(mobile))return status.textContent='Enter a 10-digit Indian mobile number.';
