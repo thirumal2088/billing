@@ -316,6 +316,10 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
 .dash-prod-lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}
 .dash-prod-lane{min-width:0;border:1px solid var(--lane-border);border-radius:8px;background:var(--lane-bg);padding:5px}
 .dash-prod-lane.cutting{--lane-bg:#fff8d7;--lane-border:#dca91f;--tile-bg:#ffdf63;--tile-text:#392800}
+.dash-prod-lane.cutting .dash-prod-tile.single-order{--tile-bg:#ffb47b;--lane-border:#de772a;--tile-text:#512504}
+.dash-prod-kind-legend{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:0 3px 5px;font-size:10px}
+.dash-prod-kind-legend span{display:inline-flex;align-items:center;gap:4px;padding:2px 5px;border:1px solid #dca91f;border-radius:4px;background:#ffdf63;color:#392800;font-weight:700}
+.dash-prod-kind-legend .single{background:#ffb47b;border-color:#de772a;color:#512504}
 .dash-prod-lane.inprocess{--lane-bg:#edf5ff;--lane-border:#6796d8;--tile-bg:#c7dfff;--tile-text:#123b72}
 .dash-prod-lane.rackpending{--lane-bg:#edf9ef;--lane-border:#66aa79;--tile-bg:#bceac5;--tile-text:#164c23}
 .dash-prod-label{display:flex;align-items:center;justify-content:space-between;gap:3px;margin-bottom:5px;padding:4px 5px;font-size:12px;font-weight:800;color:var(--tile-text)}
@@ -324,6 +328,9 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
 .dash-prod-tile{display:grid;grid-template-columns:minmax(0,1fr) 23px;gap:1px;min-width:0;align-items:stretch;border:1px solid var(--lane-border);border-radius:5px;background:var(--tile-bg)}
 .dash-prod-tile button{margin:0;padding:5px 2px;min-width:0;min-height:29px;border-radius:4px;font-size:11px;font-weight:800;line-height:1.1;color:var(--tile-text);background:transparent;box-shadow:none}
 .dash-prod-tile .dash-prod-id{white-space:normal;overflow-wrap:anywhere}
+.dash-prod-tile.printing-order .dash-prod-id{display:flex;align-items:center;justify-content:center;gap:1px;font-size:10px}
+.dash-prod-printer{display:inline-flex;flex:0 0 12px;width:12px;height:12px;color:inherit}
+.dash-prod-printer svg{display:block;width:12px;height:12px}
 .dash-prod-tile .dash-prod-tick{font-size:15px;border-left:1px solid var(--lane-border);border-radius:0 4px 4px 0;background:#ffffffa0}
 .dash-prod-tile button:hover{filter:brightness(.94);background:#ffffff80}
 .dash-prod-page{font-size:11px;display:flex;align-items:center;justify-content:space-between;gap:3px;margin-top:4px;color:var(--tile-text)}
@@ -331,11 +338,58 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
 .dash-prod-empty{grid-column:1/-1;font-size:12px;color:#526376;padding:7px}
 #dashcuttingdetails{margin-top:8px}#dashcuttingdetails summary{font-size:12px;cursor:pointer}
 @media(max-width:760px){.dash-prod-lanes{grid-template-columns:1fr}.dash-prod-grid{max-height:210px;grid-template-columns:repeat(auto-fit,minmax(86px,1fr))}.dash-prod-tile button{min-height:34px}.dash-prod-tile .dash-prod-tick{min-width:25px}}
+
+.dash-rack-strip{border:1px solid #a5bed7;border-radius:8px;margin-top:9px;background:#f5faff;padding:6px}
+.dash-rack-heading{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px;font-weight:800;color:#16466c}
+.dash-rack-count{margin-right:auto;padding:3px 6px;border-radius:8px;background:#dceefb;border:1px solid #accadb;white-space:nowrap}
+.dash-rack-heading button{font-size:11px;margin:0;padding:5px 8px;min-height:29px}
+.dash-rack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(81px,1fr));gap:4px;max-height:270px;overflow:auto;margin-top:6px;align-items:start}
+.dash-rack-grid[hidden]{display:none!important}
+.dash-rack-cell{min-width:0;border:1px solid #c1c9d2;border-radius:5px;padding:3px;text-align:center;color:#516477;background:#f1f4f7}
+.dash-rack-cell strong{display:block;font-size:12px;line-height:1.1}
+.dash-rack-cell.free{min-height:33px;display:flex;align-items:center;justify-content:center;background:#edf1f5;border-color:#ccd6de}
+.dash-rack-cell.occupied{background:#d8e8ff;color:#123b76;border-color:#719edc}
+.dash-rack-cell.occupied strong{color:#123b76}
+.dash-rack-order{display:grid;grid-template-columns:minmax(0,1fr) 18px;gap:1px;margin-top:2px}
+.dash-rack-order button{background:transparent;color:inherit;margin:0;font-size:10px;padding:2px 0;border-radius:3px;min-height:20px;font-weight:800;overflow-wrap:anywhere}
+.dash-rack-order .dash-rack-deliver{font-size:13px;background:#ffffffaa;border:1px solid #92acd2;border-radius:3px}
+.dash-rack-cell.search-match{outline:2px solid #e49a20;outline-offset:-1px}
+.dash-rack-cell.search-muted{opacity:.58}
+@media(max-width:760px){.dash-rack-grid{max-height:210px;grid-template-columns:repeat(auto-fit,minmax(72px,1fr))}.dash-rack-order button{min-height:24px}}
+
+.prod-planner-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin:6px 0}
+.prod-planner-date{flex:0 1 190px}
+.prod-planner-controls .actions{margin:0;gap:5px}
+.prod-planner-controls button{margin:0;padding:7px 11px;font-size:12px}
+.prod-planner-controls button[aria-pressed="true"]{background:#173f76;color:white}
+#prodplannerinfo{font-size:12px;margin:6px 0}
+.prod-planner-lanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.88fr);gap:7px;align-items:start;margin-bottom:9px}
+.prod-planner-lane{min-width:0;border:1px solid var(--pl-border);background:var(--pl-bg);border-radius:8px;padding:5px}
+.prod-planner-lane.single{--pl-border:#de772a;--pl-bg:#fff4e7;--pl-tile:#ffbc87;--pl-ink:#512504}
+.prod-planner-lane.team{--pl-border:#dca91f;--pl-bg:#fff8d7;--pl-tile:#ffdf63;--pl-ink:#392800}
+.prod-planner-lane.quote{--pl-border:#8790cf;--pl-bg:#f0f1ff;--pl-tile:#d9dcff;--pl-ink:#303967}
+.prod-planner-heading{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:800;color:var(--pl-ink);padding:4px}
+.prod-planner-heading b{border:1px solid var(--pl-border);background:white;border-radius:9px;padding:2px 6px}
+.prod-planner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:4px;max-height:255px;overflow:auto;align-content:start}
+.prod-planner-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:43px;margin:0;padding:4px 3px;min-width:0;border-radius:5px;border:1px solid var(--pl-border);background:var(--pl-tile);color:var(--pl-ink);font-weight:800;font-size:12px;line-height:1.15;overflow-wrap:anywhere}
+.prod-planner-box small{font-size:10px;font-weight:600;color:inherit;white-space:normal}
+.prod-planner-box:hover{filter:brightness(.95)}
+.prod-planner-box .prod-planner-no{display:flex;align-items:center;gap:2px}
+.prod-planner-empty{grid-column:1/-1;font-size:12px;padding:6px;color:#526376}
+.prod-planner-footer{display:flex;align-items:center;justify-content:space-between;gap:3px;font-size:11px;color:var(--pl-ink);margin-top:4px}
+.prod-planner-footer button{margin:0;padding:3px 6px;font-size:11px}
+#productionfulldetails summary{cursor:pointer;font-size:12px;font-weight:700}
+@media(max-width:760px){.prod-planner-lanes{grid-template-columns:1fr}.prod-planner-grid{max-height:205px}.prod-planner-box{min-height:46px}}
 </style></head><body><div id="loginscreen" class="loginscreen"><form class="panel loginpanel" id="loginform" onsubmit="event.preventDefault();submitLogin()"><h1>🌈 RAINBOW SPORTS</h1><p class="muted">JUSTHUE® • Billing & Order Management</p><h2 id="logintitle">Staff Login</h2><div id="setupfields" class="hidden"><p class="muted">First-time setup: create the owner (admin) login. You need the setup key saved in the Netlify project settings.</p><label>Setup Key</label><input id="setupkey" type="password" autocomplete="off"><label>Your Name</label><input id="setupname" maxlength="80"></div><label>Mobile Number</label><input id="loginmobile" name="username" inputmode="tel" autocomplete="username" maxlength="14" required><label>Password</label><input id="loginpassword" name="password" type="password" autocomplete="current-password" required><p id="loginerror" class="loginerror" role="alert"></p><button id="loginbutton" type="submit">Sign in</button></form></div><header><h1>🌈 RAINBOW SPORTS — BOMMIDI</h1><small>JUSTHUE® • Billing & Order Management</small><div id="userbar" class="hidden"><span id="syncstate" class="syncpill">● Connecting…</span><span id="username"></span><button type="button" class="secondary" onclick="signOut()">Sign out</button></div></header><main><div class="tabs"><button onclick="show('dashboard')" id="tabdashboard">Dashboard</button><button onclick="show('quotations')" id="tabquotations">Quotation</button><button onclick="newBill('order')" id="taborder">Order</button><button onclick="show('shopsales')" id="tabshopsales">Shop Sale</button><button onclick="show('history')" id="tabhistory">All Bills</button><button id="tabrack" onclick="show('rack')">Rack</button><button onclick="show('production')" id="tabproduction">உற்பத்தி</button><button onclick="show('credit')" id="tabcredit">Credit List</button><button onclick="show('reports')" id="tabreports">Monthly Exports</button><button onclick="show('settings')" id="tabsettings">Settings / Backup</button></div>
 <section id="dashboard" class="page"><div class="panel dash-panel"><div class="dash-heading"><h2>Dashboard</h2><div class="actions"><button type="button" onclick="newBill('order')">+ New Invoice / Order</button><button type="button" onclick="newBill('direct')">+ New Shop Sale</button><button onclick="show('rack')">Rack</button><button class="secondary" onclick="show('history')">All Bills</button></div></div></div>
-<div class="panel dash-production-panel"><div class="dash-heading"><h3>Production · உற்பத்தி</h3><button type="button" class="secondary" onclick="show('production')">Full production list</button></div>
+<div class="panel dash-production-panel"><div class="dash-heading"><h3>Production · உற்பத்தி</h3><button type="button" class="secondary" onclick="openFullProductionList()">Full production list</button></div>
 <input type="search" id="dashsearch" oninput="resetDashboardTilePages();renderDashboard()" placeholder="Bill no / customer / mobile" autocomplete="off">
 <div id="dashproductiontiles" aria-label="Production bill numbers"></div>
+
+<div id="dashrackstrip" class="dash-rack-strip">
+ <div class="dash-rack-heading"><strong>ரேக்கில் உள்ளது / Rack 1–50</strong><span id="dashrackcount" class="dash-rack-count" aria-live="polite"></span><button type="button" id="dashrackeye" class="secondary" aria-controls="dashrackslots" aria-expanded="true" title="Show or hide rack boxes" onclick="toggleDashboardRackSlots()">👁 Hide</button></div>
+ <div id="dashrackslots" class="dash-rack-grid" aria-label="Rack slots in number order"></div>
+</div>
 <details id="dashcuttingdetails" ontoggle="renderDashboardCuttingDetails()"><summary>Detailed cutting list <span id="pendingcount" class="pill status-pill status-yellow"></span></summary><div id="pendingrows"></div></details></div>
 <div class="panel dash-panel"><div class="hidden" id="stats"></div></div></section>
 <section id="rack" class="page"><div class="panel"><h2>Rack</h2>
@@ -354,7 +408,7 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
   </div>
   <p id="billingstafffeedback" role="status"></p>
  </form>
-</details></div><div><label for="customer" id="customerlabel">2. Customer Name</label><input id="customer" placeholder="Type name to search customers" autocomplete="off"><div id="customerMatches" class="customer-matches order-only" hidden></div></div><div><label for="mobile" id="mobilelabel">Mobile Number (optional)</label><input id="mobile" type="tel" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="Enter customer phone number"><small id="phonehint" class="muted order-only" aria-live="polite">Enter existing mobile number to fill customer name automatically.</small></div></div><div class="order-only"><label for="village">ஊர் / Village</label><input id="village" autocomplete="address-level2"></div><div id="ordertypepanel" class="grid order-only" style="margin-top:10px"><div><label>Order Type *</label><select id="ordertype" onchange="toggleTeamName()"><option value="team">Team Order</option><option value="single">Single Order</option></select></div><div id="teamnamebox"><label>Team Name (Optional)</label><input id="teamname" placeholder="Cricket Club / School / Team"></div></div><div id="deliveryfield" class="order-only"><label for="deliverydate">Expected Delivery Date (Optional)</label><input type="date" id="deliverydate"></div><details id="teamcontactpanel" class="order-only">
+</details></div><div><label for="customer" id="customerlabel">2. Customer Name</label><input id="customer" placeholder="Type name to search customers" autocomplete="off"><div id="customerMatches" class="customer-matches order-only" hidden></div></div><div><label for="mobile" id="mobilelabel">Mobile Number (optional)</label><input id="mobile" type="tel" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="Enter customer phone number"><small id="phonehint" class="muted order-only" aria-live="polite">Enter existing mobile number to fill customer name automatically.</small></div></div><div class="order-only"><label for="village">ஊர் / Village</label><input id="village" autocomplete="address-level2"></div><div id="ordertypepanel" class="grid order-only" style="margin-top:10px"><div><label>Order Type *</label><select id="ordertype" onchange="toggleTeamName()"><option value="team">Team Order</option><option value="single">Single Order</option></select></div><div id="teamnamebox"><label>Team Name (Optional)</label><input id="teamname" placeholder="Cricket Club / School / Team"></div><div id="singleprintmodebox" hidden><label for="singleprintmode">Single Order — Printing / Plain *</label><select id="singleprintmode" onchange="toggleSinglePrintDetails()"><option value="">Select order requirement</option><option value="printing">Printing required 🖨</option><option value="plain">Plain / No printing</option></select></div><div id="singleprintdetailsbox" hidden><label for="singleprintdetails">Printing details (Optional)</label><input id="singleprintdetails" maxlength="200" placeholder="DTF / name / number / logo / placement"><button type="button" class="secondary" onclick="openPrintingVoiceNote()">🎙 Printing Voice Note</button><small>Saved with the bill for staff to listen later.</small></div></div><div id="deliveryfield" class="order-only"><label for="deliverydate">Expected Delivery Date (Optional)</label><input type="date" id="deliverydate"></div><details id="teamcontactpanel" class="order-only">
 <summary id="teamcontactsummary">Team Contact &amp; Address</summary>
 <div class="grid">
 <div><label for="teamphone2">Second Mobile Number (optional)</label><input id="teamphone2" type="tel" inputmode="numeric" maxlength="15" autocomplete="off"></div>
@@ -369,7 +423,7 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
 <div><label for="teampin">PIN Code (optional)</label><input id="teampin" inputmode="numeric" maxlength="6" oninput="lookupPostalPin(this, 'teamdistrict', 'teamstate')"><small id="teampinstatus" role="status"></small></div>
 </div>
 <button type="button" class="secondary" onclick="useTeamAddressForCourier()">Use Billing Address for Courier</button>
-</details><div class="order-gst order-only"><label for="billgst">GST (Inclusive)</label><select id="billgst" onchange="calculate()"><option value="0">Non-GST</option><option value="5" selected>5%</option><option value="12">12%</option><option value="18">18%</option></select></div><div class="actions order-only"><button class="secondary" onclick="viewCustomerBills()">Previous Bills</button></div><div id="customerhistory" class="muted order-only"></div><div id="previousbalancehint" class="previous-balance" hidden><strong id="previousbalancehinttext"></strong> <button type="button" class="secondary" onclick="$('previousbalancepanel').scrollIntoView({behavior:'smooth',block:'center'})">Pay Previous Bills ↓</button></div><h3>Items</h3><div class="scroll"><table class="bill-items"><thead><tr><th scope="col">S.No</th><th>Description</th><th>Qty</th><th>Rate ₹</th><th>Total ₹</th><th aria-label="Remove item"></th></tr></thead><tbody id="itemrows"></tbody><tfoot id="billtotal" aria-live="polite"></tfoot></table></div><div class="actions"><button class="secondary" onclick="addItem()">+ Add Item</button></div><input type="hidden" id="billdate"><div><label for="courierservice">Courier / Transport (optional)</label><select id="courierservice" onchange="toggleOtherCourierService()"><option value="">Select courier / transport</option><option value="ST Courier">ST Courier</option><option value="DTDC">DTDC</option><option value="Professional Courier">Professional Courier</option><option value="MSS Transport">MSS Transport</option><option value="other">Other Transport</option></select></div><div id="othercourierservicefield" hidden><label for="othercourierservice">Courier / Transport Name</label><input id="othercourierservice" maxlength="80" autocomplete="organization"></div><div><details id="extraoptions"><summary style="cursor:pointer;font-weight:bold;padding:10px 0">Optional Details (Customer / Courier / Status)</summary><div class="grid order-only invoice-only"><div><label>Order / Delivery Status</label><select id="status"><option value="Pending Bills">Pending Bills</option><option value="Packing Completed">Packing Completed</option><option value="Ready in Rack">Ready in Rack</option><option value="Courier / Bus">Courier / Bus</option><option value="Delivered">Delivered</option></select></div><div><label>Delivered By</label><select id="deliveredby"></select></div></div><div class="grid"><div><label for="email">Customer Email (Optional)</label><input id="email" type="email" autocomplete="email"></div><div><label for="customerbirthdate">Date of Birth (Optional)</label><input id="customerbirthdate" type="date" autocomplete="bday"></div><div><label for="customerweddingdate">Wedding Date (Optional)</label><input id="customerweddingdate" type="date"></div></div><details id="customerphotopanel">
+</details><div class="order-gst order-only"><label for="billgst">GST (Inclusive)</label><select id="billgst" onchange="calculate()"><option value="0">Non-GST</option><option value="5" selected>5%</option><option value="12">12%</option><option value="18">18%</option></select></div><div class="actions order-only"><button class="secondary" onclick="viewCustomerBills()">Previous Bills</button></div><div id="customerhistory" class="muted order-only"></div><div id="previousbalancehint" class="previous-balance" hidden><strong id="previousbalancehinttext"></strong> <button type="button" class="secondary" onclick="$('previousbalancepanel').scrollIntoView({behavior:'smooth',block:'center'})">Pay Previous Bills ↓</button></div><h3>Items</h3><div class="scroll"><table class="bill-items"><thead><tr><th scope="col">S.No</th><th>Description</th><th>Qty</th><th>Rate ₹</th><th>Total ₹</th><th aria-label="Remove item"></th></tr></thead><tbody id="itemrows"></tbody><tfoot id="billtotal" aria-live="polite"></tfoot></table></div><div class="actions"><button class="secondary" onclick="addItem()">+ Add Item</button></div><input type="hidden" id="billdate"><div><label for="courierservice">Courier / Transport (optional)</label><select id="courierservice" onchange="toggleOtherCourierService()"><option value="">Select courier / transport</option><option value="ST Courier">ST Courier</option><option value="DTDC">DTDC</option><option value="Professional Courier">Professional Courier</option><option value="MSS Transport">MSS Transport</option><option value="Shop Pickup / Rack Collection">Shop Pickup / Rack Collection</option><option value="other">Other Transport</option></select></div><div id="othercourierservicefield" hidden><label for="othercourierservice">Courier / Transport Name</label><input id="othercourierservice" maxlength="80" autocomplete="organization"></div><p id="shoppickuphint" hidden class="muted">Customer will collect at the shop. Assign a rack after packing, then mark Delivered when collected.</p><div><details id="extraoptions"><summary style="cursor:pointer;font-weight:bold;padding:10px 0">Optional Details (Customer / Courier / Status)</summary><div class="grid order-only invoice-only"><div><label>Order / Delivery Status</label><select id="status"><option value="Pending Bills">Pending Bills</option><option value="Packing Completed">Packing Completed</option><option value="Ready in Rack">Ready in Rack</option><option value="Courier / Bus">Courier / Bus</option><option value="Delivered">Delivered</option></select></div><div><label>Delivered By</label><select id="deliveredby"></select></div></div><div class="grid"><div><label for="email">Customer Email (Optional)</label><input id="email" type="email" autocomplete="email"></div><div><label for="customerbirthdate">Date of Birth (Optional)</label><input id="customerbirthdate" type="date" autocomplete="bday"></div><div><label for="customerweddingdate">Wedding Date (Optional)</label><input id="customerweddingdate" type="date"></div></div><details id="customerphotopanel">
  <summary>Customer Photo (Optional)</summary>
  <div class="actions">
   <button type="button" class="secondary" onclick="$('customerphotofile').click()">Upload Photo</button>
@@ -409,13 +463,37 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
 <div id="shopsalesrows"></div>
 </div></section>
 <section id="history" class="page"><div class="panel"><h2>All Order Bills</h2><div class="grid"><div><label>Customer Order Category</label><select id="filterordercategory" onchange="renderHistory()"><option value="all">All Orders</option><option value="team">Team Orders</option><option value="single">Single Orders</option></select></div><div><label>Order Status</label><select id="filterstatus" onchange="renderHistory()"><option value="all">All Statuses</option><option>Pending Bills</option><option>Packing Completed</option><option>Ready in Rack</option><option>Courier / Bus</option><option>Delivered</option></select></div><div><label>Search</label><input id="filtersearch" oninput="renderHistory()" placeholder="Bill no / customer / mobile"></div></div><div id="historyrows" class="scroll"></div></div></section>
-<section id="production" class="page"><div class="panel"><h2>உற்பத்தி</h2><label for="productionsearch">Search — Bill No / Customer / Phone / Rack</label><input id="productionsearch" type="search" autocomplete="off" placeholder="Search current order location" oninput="renderProduction()"><div id="productionqueues"></div><div id="stageeditor" hidden></div></div></section><section id="credit" class="page"><div class="panel"><h2>Credit List — Orders & Shop Sales</h2><div id="creditrows" class="scroll"></div></div></section>
+<section id="production" class="page"><div class="panel"><h2>உற்பத்தி / Delivery Planner</h2><label for="productionsearch">Bill Number / Phone Number</label><input id="productionsearch" type="search" autocomplete="off" maxlength="50" placeholder="RS-1234 or 10-digit mobile number" oninput="resetProductionPlannerPages();renderProduction()">
+<div class="prod-planner-controls"><div class="prod-planner-date"><label for="productiondate">Expected delivery date</label><input type="date" id="productiondate" onchange="selectProductionPlannerDate()"></div><div class="actions"><button type="button" id="prodToday" onclick="setProductionPlannerDay('today')">Today</button><button type="button" id="prodTomorrow" onclick="setProductionPlannerDay('tomorrow')">Tomorrow</button><button type="button" id="prodAll" onclick="setProductionPlannerDay('all')">All Pending</button></div></div>
+<p id="prodplannerinfo" class="muted" role="status"></p><div id="productionplanner" aria-label="Delivery orders by category"></div>
+<details id="productionfulldetails" ontoggle="renderProductionFull()"><summary>Full production list (all dates and stages)</summary><div id="productionqueues"></div></details><div id="stageeditor" hidden></div></div></section><section id="credit" class="page"><div class="panel"><h2>Credit List — Orders & Shop Sales</h2><div id="creditrows" class="scroll"></div></div></section>
 <section id="reports" class="page"><div class="panel">
  <h2>Customer Purchase History</h2>
  <label for="purchasehistorysearch">Search by customer name or mobile number</label>
  <input id="purchasehistorysearch" type="search" oninput="renderCustomerPurchaseHistory()">
  <div id="customerpurchasehistory"></div>
-</div><div class="panel"><h2>Customer Details</h2><button type="button" onclick="exportAllCustomerDetails()">Download Customer Details Excel</button></div><div class="panel"><h2>Monthly GST / Normal Bill Export</h2><div class="grid"><div><label>Month</label><input id="exportmonth" type="month"></div><div><label>Category</label><select id="exportcategory"><option value="gst">GST Bills</option><option value="normal">Normal Bills (No GST)</option><option value="all">All Bills</option></select></div><div><label>Order Category</label><select id="exportordercategory"><option value="all">All Order Types</option><option value="team">Team Orders</option><option value="single">Single Orders</option><option value="shop">Shop Sale</option></select></div><div><label>Billing Type</label><select id="exporttype"><option value="all">Both</option><option value="order">Custom Orders</option><option value="direct">Shop Sales</option></select></div></div><button onclick="exportMonthly()">Export Excel-compatible CSV</button><p class="muted">CSV opens in Excel. For PDF, use browser Print → Save as PDF from the invoice.</p></div></section><section id="settings" class="page"><div class="panel"><h2>Shop / Sender Details</h2><div class="grid"><div><label>Shop Name</label><input id="shopname" value="RAINBOW SPORTS"></div><div><label>Shop Phone</label><input id="shopphone" value="9943295343"></div><div><label>Full Address</label><textarea id="shopaddress">Bommidi, Pappireddipatti Taluk, Dharmapuri District, Tamil Nadu</textarea></div><div><label>Shop PIN Code</label><input id="shoppin" value="635301" inputmode="numeric" maxlength="6"></div><div><label>GSTIN (verify)</label><input id="shopgst" value="33ALFPT8682N1Z9" maxlength="15"></div></div><button onclick="saveShop()">Save Shop Details</button><h3>Billing Staff Names</h3><p id="billingstafflist"></p><h2>Payment QR Settings</h2><p>UPI ID (locked in this version): <b>BHARATPE2C0Y0N0U1U34312@unitype</b></p><p class="muted">Fixed QR is the original BharatPe QR image. Amount QR uses a UPI payment URI and should be tested with a small payment before use. QR scanning does not automatically confirm payment.</p><div class="qrrow"><div class="qrbox"><img id="fixedqr" src="assets/bharatpe-fixed-qr.png" alt="Original BharatPe QR"><div>Fixed QR</div></div><div><label>Custom Amount ₹</label><input id="qramount" type="number" min="0" value="1" oninput="makeQR()"><div id="dynamicqr"></div><div>Amount QR</div></div></div><hr><h3>Backup / Import</h3><div class="actions"><button onclick="backup()">Download JSON Backup</button><button class="secondary" onclick="document.getElementById('restorefile').click()">Import JSON Backup (safe)</button><button class="secondary" onclick="importBrowserBills()">Import bills saved in this browser</button><input type="file" id="restorefile" accept=".json,application/json" class="hidden" onchange="restoreBackup(event)"></div><p class="muted">All PCs and mobile phones now share one secure online database. Import never replaces or deletes anything: bills already in the shared database are skipped, and you see a summary before anything is added. Old bills saved inside this browser are left untouched.</p><div id="importpanel" class="importbox hidden" aria-live="polite"></div></div><div class="panel"><h2>My Account</h2><p id="accountinfo" class="muted"></p><div class="grid"><div><label>Current Password</label><input id="pwcurrent" type="password" autocomplete="current-password"></div><div><label>New Password (min 8 characters)</label><input id="pwnext" type="password" autocomplete="new-password"></div></div><div class="actions"><button onclick="changePassword()">Change Password</button><button class="secondary" onclick="signOut()">Sign out</button></div></div><div class="panel hidden" id="whatsappapipanel"><h2>WhatsApp Cloud API</h2><p>Configure WABBS_API_TOKEN and WA_PUBLIC_ORIGIN in Netlify. Open a saved invoice preview to send a Tamil PDF link or English summary.</p><label>Test mobile number<input type="tel" id="testmobile" maxlength="10" placeholder="10 digits"></label><button type="button" onclick="sendSampleInvoice(this)">Send Tamil test invoice</button><p id="sampleStatus" role="status">Sample only. No sale or payment will be recorded.</p></div><div class="panel hidden" id="staffpanel"><h2>Staff Logins (Admin)</h2><p class="muted">Each staff member signs in with their own mobile number and password. Disabled staff are signed out immediately.</p><div id="stafflist"></div><h3>Add Staff Login</h3><div class="grid"><div><label>Name</label><input id="newstaffname" maxlength="80"></div><div><label>Mobile Number</label><input id="newstaffmobile" inputmode="tel" maxlength="14"></div><div><label>Password (min 8 characters)</label><input id="newstaffpassword" type="password" autocomplete="new-password"></div><div><label>Role</label><select id="newstaffrole"><option value="staff">Staff</option><option value="admin">Admin</option></select></div></div><button onclick="addStaff()">Add Staff Login</button></div></section>
+</div><div class="panel"><h2>Customer Details</h2><button type="button" onclick="exportAllCustomerDetails()">Download Customer Details Excel</button></div><div class="panel"><h2>Monthly GST / Normal Bill Export</h2><div class="grid"><div><label>Month</label><input id="exportmonth" type="month"></div><div><label>Category</label><select id="exportcategory"><option value="gst">GST Bills</option><option value="normal">Normal Bills (No GST)</option><option value="all">All Bills</option></select></div><div><label>Order Category</label><select id="exportordercategory"><option value="all">All Order Types</option><option value="team">Team Orders</option><option value="single">Single Orders</option><option value="shop">Shop Sale</option></select></div><div><label>Billing Type</label><select id="exporttype"><option value="all">Both</option><option value="order">Custom Orders</option><option value="direct">Shop Sales</option></select></div></div><button onclick="exportMonthly()">Export Excel-compatible CSV</button><p class="muted">CSV opens in Excel. For PDF, use browser Print → Save as PDF from the invoice.</p></div></section><section id="settings" class="page"><div class="panel"><h2>Shop / Sender Details</h2><div class="grid"><div><label>Shop Name</label><input id="shopname" value="RAINBOW SPORTS"></div><div><label>Shop Phone</label><input id="shopphone" value="9943295343"></div><div><label>Full Address</label><textarea id="shopaddress">Bommidi, Pappireddipatti Taluk, Dharmapuri District, Tamil Nadu</textarea></div><div><label>Shop PIN Code</label><input id="shoppin" value="635301" inputmode="numeric" maxlength="6"></div><div><label>GSTIN (verify)</label><input id="shopgst" value="33ALFPT8682N1Z9" maxlength="15"></div></div><button onclick="saveShop()">Save Shop Details</button><h3>Billing Staff Names</h3><p id="billingstafflist"></p><h2>Payment QR Settings</h2><p>UPI ID (locked in this version): <b>BHARATPE2C0Y0N0U1U34312@unitype</b></p><p class="muted">Fixed QR is the original BharatPe QR image. Amount QR uses a UPI payment URI and should be tested with a small payment before use. QR scanning does not automatically confirm payment.</p><div class="qrrow"><div class="qrbox"><img id="fixedqr" src="assets/bharatpe-fixed-qr.png" alt="Original BharatPe QR"><div>Fixed QR</div></div><div><label>Custom Amount ₹</label><input id="qramount" type="number" min="0" value="1" oninput="makeQR()"><div id="dynamicqr"></div><div>Amount QR</div></div></div><hr><h3>Backup / Import</h3><div class="actions"><button onclick="backup()">Download JSON Backup</button><button class="secondary" onclick="document.getElementById('restorefile').click()">Import JSON Backup (safe)</button><button class="secondary" onclick="importBrowserBills()">Import bills saved in this browser</button><input type="file" id="restorefile" accept=".json,application/json" class="hidden" onchange="restoreBackup(event)"></div><p class="muted">All PCs and mobile phones now share one secure online database. Import never replaces or deletes anything: bills already in the shared database are skipped, and you see a summary before anything is added. Old bills saved inside this browser are left untouched.</p><div id="importpanel" class="importbox hidden" aria-live="polite"></div></div><div class="panel"><h2>My Account</h2><p id="accountinfo" class="muted"></p><div class="grid"><div><label>Current Password</label><input id="pwcurrent" type="password" autocomplete="current-password"></div><div><label>New Password (min 8 characters)</label><input id="pwnext" type="password" autocomplete="new-password"></div></div><div class="actions"><button onclick="changePassword()">Change Password</button><button class="secondary" onclick="signOut()">Sign out</button></div></div><div class="panel hidden" id="whatsappapipanel"><h2>WhatsApp Cloud API</h2><p>Configure WABBS_API_TOKEN and WA_PUBLIC_ORIGIN in Netlify. Open a saved invoice preview to send a Tamil PDF link or English summary.</p><label>Test mobile number<input type="tel" id="testmobile" maxlength="10" placeholder="10 digits"></label><button type="button" onclick="sendSampleInvoice(this)">Send Tamil test invoice</button><p id="sampleStatus" role="status">Sample only. No sale or payment will be recorded.</p></div><div class="panel hidden" id="watemplatecatalog">
+ <h2>WhatsApp Templates / டெம்ப்ளேட் நிர்வாகம்</h2>
+ <p class="muted">Add a mapping for any approved Meta template. This catalog stores names and fields only; approval and actual sending must be verified with WABBS separately. No message is sent when adding or saving a template.</p>
+ <div class="actions"><button type="button" id="watemplateadd" onclick="editWaTemplate(-1)">+ Add Template</button><button type="button" class="secondary" onclick="loadWaTemplates()">Reload</button></div>
+ <div id="watemplatelist"></div>
+ <form id="watemplateeditor" hidden onsubmit="event.preventDefault();saveWaTemplate()">
+  <h3 id="watemplateeditheading">Add approved template</h3>
+  <div class="grid">
+   <div><label for="watemplatename">Approved template name</label><input id="watemplatename" maxlength="100" pattern="[a-z0-9_]{1,100}" required autocomplete="off" placeholder="invoice_update_tamil"></div>
+   <div><label for="watemplatelanguage">Language code</label><input id="watemplatelanguage" pattern="[a-z]{2,3}(_[A-Z]{2})?" maxlength="6" required autocomplete="off" placeholder="ta or en"></div>
+   <div><label for="watemplatepurpose">Purpose</label><select id="watemplatepurpose" onchange="waTemplatePurposeChanged()"><option value="invoice">Invoice</option><option value="ready_pickup">Ready for Pickup / வாங்க வர சொல்லவும்</option><option value="feedback">Customer thank-you / feedback</option><option value="authentication">Staff OTP (future)</option><option value="other">Other</option></select></div>
+   <div><label for="watemplateheader">Meta header type</label><select id="watemplateheader" onchange="waTemplateHeaderChanged()"><option value="none">None</option><option value="text">Text</option><option value="document">Document (PDF)</option><option value="image">Image</option><option value="video">Video</option></select></div>
+   <div><label for="watemplateheaderfield">Header value</label><select id="watemplateheaderfield"></select></div>
+  </div>
+  <label for="watemplatebody">Approved message body (copy exactly from Meta / WABBS)</label><textarea id="watemplatebody" maxlength="2000" rows="5" placeholder="Hello {{1}}, your order {{2}} is ready for pickup."></textarea><small>Required for Ready for Pickup preview. Saving the mapping does not create or approve a Meta template.</small><h3>Body variables in template order</h3>
+  <p class="muted">Match {{1}}, {{2}}, and so on to the corresponding billing field. Choose Not mapped if unsure.</p>
+  <div id="watemplatevariables"></div>
+  <div class="actions"><button type="button" class="secondary" onclick="addWaTemplateVariable()">+ Add variable</button><button type="submit" id="watemplatesave">Save Mapping</button><button type="button" class="secondary" onclick="closeWaTemplateEditor()">Cancel</button></div>
+ </form>
+ <p id="watemplatestatus" role="status">Catalog not loaded.</p>
+</div>
+<div class="panel hidden" id="staffpanel"><h2>Staff Logins (Admin)</h2><p class="muted">Each staff member signs in with their own mobile number and password. Disabled staff are signed out immediately.</p><div id="stafflist"></div><h3>Add Staff Login</h3><div class="grid"><div><label>Name</label><input id="newstaffname" maxlength="80"></div><div><label>Mobile Number</label><input id="newstaffmobile" inputmode="tel" maxlength="14"></div><div><label>Password (min 8 characters)</label><input id="newstaffpassword" type="password" autocomplete="new-password"></div><div><label>Role</label><select id="newstaffrole"><option value="staff">Staff</option><option value="admin">Admin</option></select></div></div><button onclick="addStaff()">Add Staff Login</button></div></section>
 </main>
 <dialog id="billactions" aria-labelledby="billactiontitle">
  <div class="bill-actions-heading">
@@ -424,6 +502,15 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
  </div>
  <div id="billactiondetails"></div>
  <div id="billactionbuttons"></div>
+</dialog>
+<dialog id="readytemplatedialog" aria-labelledby="readytitle" style="width:min(540px,94vw);max-height:88vh;overflow:auto;border:1px solid #b5c7da;border-radius:12px;padding:16px">
+ <h2 id="readytitle">Ready for Pickup · WhatsApp</h2><p id="readyrecipient"></p>
+ <label for="readytemplateselect">Approved Template</label><select id="readytemplateselect" onchange="selectReadyTemplate()"></select>
+ <div id="readymanualfields"></div><div class="actions"><button type="button" class="secondary" onclick="previewReadyTemplate()">Preview values</button></div>
+ <div id="readyvalues" class="muted"></div><pre id="readypreviewtext" style="white-space:pre-wrap;overflow-wrap:anywhere;background:#e9f7eb;border:1px solid #9dc7a6;border-radius:8px;padding:10px"></pre>
+ <label><input type="checkbox" id="readyconsent" onchange="updateReadySendButton()"> Customer has agreed to WhatsApp order updates</label>
+ <p id="readystatus" role="status" class="muted"></p>
+ <div class="actions"><button type="button" id="readysend" onclick="sendReadyTemplate()" disabled>Send WhatsApp</button><button type="button" class="secondary" onclick="closeReadyTemplate()">Close</button></div>
 </dialog>
 <template id="paymententrytemplate">
  <div class="payment-entry">
@@ -459,7 +546,7 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
   <button type="button" class="secondary" onclick="$('customerdetailsdialog').close()">Close</button>
  </div>
 </dialog>
-<div id="printdialog" class="hidden" role="dialog" aria-modal="true" aria-label="Print invoice settings" style="position:fixed;inset:0;background:#10223b99;z-index:9999;display:flex;align-items:center;justify-content:center;padding:15px"><div class="panel" style="width:min(480px,100%);max-height:90vh;overflow:auto;margin:0"><h2 id="printtitle">Invoice Print / PDF</h2><label>Paper Size</label><select id="paperpreset" onchange="updatePrintWidth()"><option value="a4">A4 Portrait — 210 × 297 mm</option><option value="58">Thermal 58 mm</option><option value="80">Thermal 80 mm (3-inch class)</option><option value="100">Thermal 100 mm (4-inch class)</option><option value="custom">Custom width (mm)</option></select><div id="customwidthbox" class="hidden"><label>Paper width in mm</label><input type="number" id="customwidth" min="40" max="210" value="80"></div><p class="muted">Select the matching paper size in your printer's Windows driver / browser print settings. For PDF, choose “Save as PDF” in the print destination.</p><div class="actions"><button onclick="startInvoicePrint()">Print / Save as PDF</button><button class="secondary" onclick="closePrintDialog()">Cancel</button></div></div></div><div id="previewdialog" class="hidden" role="dialog" aria-modal="true" aria-label="Invoice preview" style="position:fixed;inset:0;background:#10223bd9;z-index:9998;overflow:auto;padding:15px"><div style="max-width:850px;margin:auto"><div class="panel" style="position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px"><b style="flex:1">👁 Invoice Preview</b><button type="button" onclick="openPrintDialog()">🖨 Print / PDF</button><button type="button" style="background:#188653" onclick="whatsappCurrent()">💬 WhatsApp</button><button type="button" class="secondary" onclick="sendInvoiceTemplate('ta')">Tamil PDF Link</button><button type="button" onclick="sendInvoiceTemplate('en')">English Invoice</button><button type="button" class="secondary" onclick="openCustomerDetails()">Customer Details</button><button type="button" class="secondary" onclick="closeInvoicePreview()">Close ✕</button></div><section id="previewrack" class="panel hidden" aria-label="Rack">
+<div id="printdialog" class="hidden" role="dialog" aria-modal="true" aria-label="Print invoice settings" style="position:fixed;inset:0;background:#10223b99;z-index:9999;display:flex;align-items:center;justify-content:center;padding:15px"><div class="panel" style="width:min(480px,100%);max-height:90vh;overflow:auto;margin:0"><h2 id="printtitle">Invoice Print / PDF</h2><label>Paper Size</label><select id="paperpreset" onchange="updatePrintWidth()"><option value="a4">A4 Portrait — 210 × 297 mm</option><option value="58">Thermal 58 mm</option><option value="80">Thermal 80 mm (3-inch class)</option><option value="100">Thermal 100 mm (4-inch class)</option><option value="custom">Custom width (mm)</option></select><div id="customwidthbox" class="hidden"><label>Paper width in mm</label><input type="number" id="customwidth" min="40" max="210" value="80"></div><p class="muted">Select the matching paper size in your printer's Windows driver / browser print settings. For PDF, choose “Save as PDF” in the print destination.</p><div class="actions"><button onclick="startInvoicePrint()">Print / Save as PDF</button><button class="secondary" onclick="closePrintDialog()">Cancel</button></div></div></div><div id="previewdialog" class="hidden" role="dialog" aria-modal="true" aria-label="Invoice preview" style="position:fixed;inset:0;background:#10223bd9;z-index:9998;overflow:auto;padding:15px"><div style="max-width:850px;margin:auto"><div class="panel" style="position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px"><b style="flex:1">👁 Invoice Preview</b><button type="button" onclick="openPrintDialog()">🖨 Print / PDF</button><button type="button" style="background:#188653" onclick="whatsappCurrent()">💬 WhatsApp</button><button type="button" id="readytemplatebutton" class="secondary hidden" onclick="openReadyTemplate(activePreviewBill?.id)">Ready for Pickup</button><button type="button" class="secondary" onclick="sendInvoiceTemplate('ta')">Tamil PDF Link</button><button type="button" onclick="sendInvoiceTemplate('en')">English Invoice</button><button type="button" class="secondary" onclick="openCustomerDetails()">Customer Details</button><button type="button" class="secondary" onclick="closeInvoicePreview()">Close ✕</button></div><section id="previewrack" class="panel hidden" aria-label="Rack">
 <h3>Rack</h3><output id="previewracknumber" aria-live="polite"></output>
 <div id="previewrackactions" class="actions">
 <input id="previewrackinput" aria-label="Rack number" inputmode="numeric" placeholder="1–50 (blank = auto)" maxlength="24">
@@ -541,11 +628,36 @@ function readTeamContact(){
  contact.aadhaar=aadhaarSuffix(contact.aadhaar);
  return Object.fromEntries(Object.entries(contact).filter(([,value])=>value));
 }
+function toggleSinglePrintDetails(){
+ const single=$('ordertype').value==='single'&&currentType!=='direct';
+ $('singleprintmodebox').hidden=!single;
+ $('singleprintdetailsbox').hidden=!single||$('singleprintmode').value!=='printing';
+}
+function openPrintingVoiceNote(){
+ const button=$('recordbtn');
+ if(!button||currentType==='direct')return;
+ button.scrollIntoView({block:'center'});button.focus();toggleVoiceRecording();
+}
+function openPrintingAttachments(id){
+ editBill(id);
+ if(editId!==id)return;
+ $('attachmentsection').open=true;$('attachmentsection').scrollIntoView({block:'start'});
+}
+function singleOrderPrintFields(category,mode,details){
+ if(category!=='single')return {};
+ const valid=mode==='printing'||mode==='plain'?mode:'';
+ return {singlePrintMode:valid,singlePrintDetails:valid==='printing'?String(details||'').trim().slice(0,200):''};
+}
+function singleOrderPrintLabel(bill){
+ if(bill.orderCategory!=='single')return '';
+ return bill.singlePrintMode==='printing'?'Printing required':bill.singlePrintMode==='plain'?'Plain / No printing':'Printing preference not selected';
+}
 function toggleTeamName(){
  const team=$('ordertype').value==='team';
  $('teamnamebox').style.display=team?'':'none';
  $('teamcontactpanel').hidden=false;
  $('teamcontactsummary').textContent=team?'Team Contact & Address':'Billing Contact & Address';
+ toggleSinglePrintDetails();
 }
 function teamCourierDetails(bill){
  const c=bill.teamContact||{};
@@ -569,8 +681,18 @@ function useTeamAddressForCourier(){
  $('status').value='Courier / Bus';
  $('receiver').focus();
 }
+const SHOP_PICKUP_SERVICE='Shop Pickup / Rack Collection';
+function isShopPickup(bill){return bill?.courierservice===SHOP_PICKUP_SERVICE}
+function syncCourierPickupControls(){
+ const pickup=$('courierservice').value===SHOP_PICKUP_SERVICE;
+ $('shoppickuphint').hidden=!pickup;
+ const toggle=$('couriertoggle');if(toggle){toggle.closest('label').style.display=pickup?'none':'block';$('courierfields').style.display=!pickup&&toggle.checked?'block':'none'}
+ const courierOption=Array.from($('status').options).find(opt=>opt.value==='Courier / Bus');
+ if(courierOption)courierOption.disabled=pickup;
+}
 function toggleOtherCourierService(){
  $('othercourierservicefield').hidden=$('courierservice').value!=='other';
+ syncCourierPickupControls();
 }
 function fillCourierService(bill={}){
  $('courierservice').value=bill.courierservice||'';
@@ -586,7 +708,7 @@ function newBill(type){
  $('editor').classList.remove('conversion-editor');
  $('editorpaymenttitle').textContent='Payments Received Now';
  $('previewdraftbutton').textContent=type==='quotation'?'👁 Preview Quotation':'👁 Preview Bill';
- fillCourierService();$('takenbylabel').textContent=type==='direct'?'Staff Name / Billed By *':'1. Staff Name / Order Taken By *';fillTeamContact();$('teamcontactpanel').open=false;$('mobilelabel').textContent='Mobile Number (optional)';$('customerlabel').textContent=type==='direct'?'Customer Name (optional)':'2. Customer Name';$('billingstaffentry').open=false;$('billingstaffname').value='';$('billingstafffeedback').textContent='';$('customerMatches').hidden=true;editVersion=null;resetAttachmentDraft();renderDiary();$('pocketdiary').open=false;$('village').value='';currentType=type;resetPreviousBalance();$('editor').classList.toggle('shop-sale-editor',type==='direct');editId=null;renderBillingStaff();updateBillButton();$('editortitle').textContent=(type==='quotation'?'Quotation':type==='order'?'Customer Order':'Shop Sale')+' — '+nextNo(type)+' (confirmed on save)';['customer','mobile','deliverydate',...OPTIONAL_CUSTOMER_FIELDS,'remarks','receiver','receiverphone','receiverphone2','address','city','district','pincode','landmark'].forEach(id=>$(id).value='');$('state').value='Tamil Nadu';$('ordertype').value='team';$('teamname').value='';setBillGst();$('ordertypepanel').style.display=type==='direct'?'none':'';toggleTeamName();$('redeem').value=0;$('discount').value=0;$('customerhistory').textContent='';$('customer').dataset.autofilled='no';lastAutoPhone='';$('phonehint').textContent='Enter existing mobile number to fill customer name automatically.';$('takenby').value=type==='direct'?(activeBillingStaffNames().get((currentUser?.name||'').toLowerCase())||''):'';$('deliveredby').value='';$('billdate').value=new Date().toLocaleDateString('en-CA');$('status').value='Pending Bills';resetPaymentEntries('editorpayments','Cash');$('itemrows').innerHTML='';addItem();$('status').parentElement.style.display=type==='direct'?'none':'';$('deliveryfield').style.display=type==='direct'?'none':'';$('extraoptions').open=false;$('couriertoggle').checked=false;$('courierfields').style.display='none';$('rewardpanel').style.display=type==='direct'?'none':'';show('editor');calculate()}
+ fillCourierService();$('takenbylabel').textContent=type==='direct'?'Staff Name / Billed By *':'1. Staff Name / Order Taken By *';fillTeamContact();$('teamcontactpanel').open=false;$('mobilelabel').textContent='Mobile Number (optional)';$('customerlabel').textContent=type==='direct'?'Customer Name (optional)':'2. Customer Name';$('billingstaffentry').open=false;$('billingstaffname').value='';$('billingstafffeedback').textContent='';$('customerMatches').hidden=true;editVersion=null;resetAttachmentDraft();renderDiary();$('pocketdiary').open=false;$('village').value='';currentType=type;resetPreviousBalance();$('editor').classList.toggle('shop-sale-editor',type==='direct');editId=null;renderBillingStaff();updateBillButton();$('editortitle').textContent=(type==='quotation'?'Quotation':type==='order'?'Customer Order':'Shop Sale')+' — '+nextNo(type)+' (confirmed on save)';['customer','mobile','deliverydate',...OPTIONAL_CUSTOMER_FIELDS,'remarks','receiver','receiverphone','receiverphone2','address','city','district','pincode','landmark'].forEach(id=>$(id).value='');$('state').value='Tamil Nadu';$('ordertype').value='team';$('teamname').value='';$('singleprintmode').value='';$('singleprintdetails').value='';setBillGst();$('ordertypepanel').style.display=type==='direct'?'none':'';toggleTeamName();$('redeem').value=0;$('discount').value=0;$('customerhistory').textContent='';$('customer').dataset.autofilled='no';lastAutoPhone='';$('phonehint').textContent='Enter existing mobile number to fill customer name automatically.';$('takenby').value=type==='direct'?(activeBillingStaffNames().get((currentUser?.name||'').toLowerCase())||''):'';$('deliveredby').value='';$('billdate').value=new Date().toLocaleDateString('en-CA');$('status').value='Pending Bills';resetPaymentEntries('editorpayments','Cash');$('itemrows').innerHTML='';addItem();$('status').parentElement.style.display=type==='direct'?'none':'';$('deliveryfield').style.display=type==='direct'?'none':'';$('extraoptions').open=false;$('couriertoggle').checked=false;$('courierfields').style.display='none';$('rewardpanel').style.display=type==='direct'?'none':'';show('editor');calculate()}
 function renumberItemRows(){
  Array.from($('itemrows').rows).forEach((row,index)=>{
   row.cells[0].textContent=String(index+1);
@@ -649,6 +771,7 @@ function readCourierDetails(includeAddress=true){
  };
 }
 function hasCourierDetails(bill){
+ if(isShopPickup(bill))return false;
  return COURIER_ADDRESS_FIELDS.some(id=>id!=='state'&&bill[id])||Boolean(courierServiceName(bill));
 }
 function formBill(){let items=getItems(),a=amounts(items);
@@ -662,7 +785,7 @@ function formBill(){let items=getItems(),a=amounts(items);
   ...readOptionalCustomerDetails(),...readCourierDetails($('couriertoggle').checked)
  };
  }
- let redemption=validRedeem(a.total);a.total=Math.max(0,a.total-redemption-(Math.max(0,+$('discount').value||0)));return {village:$('village').value.trim(),teamContact:readTeamContact(),diary:readDiary(),discount:Math.max(0,+$('discount').value||0),id:editId||crypto.randomUUID(),no:existing?.type===currentType?existing.no:nextNo(currentType),type:currentType,orderCategory:$('ordertype').value,teamName:$('ordertype').value==='team'?$('teamname').value.trim():'',customer:$('customer').value.trim()||'Walk-in Customer',mobile:currentType==='quotation'?phoneDigits($('mobile').value):$('mobile').value,...readCourierDetails(),...readOptionalCustomerDetails(),takenby:$('takenby').value,deliveredby:$('deliveredby').value,redeemed:currentType==='order'?redemption:0,date:$('billdate').value,delivery:currentType==='direct'?$('billdate').value:$('deliverydate').value,status:currentType==='quotation'?'Quotation':$('status').value,paymode:bills.find(x=>x.id===editId)?.paymode||'Cash',remarks:$('remarks').value,items,...a,payments:editId?[...bills.find(x=>x.id===editId).payments]:[],stages:editId?[...(bills.find(x=>x.id===editId).stages||[])]:[]}}
+ let redemption=validRedeem(a.total);a.total=Math.max(0,a.total-redemption-(Math.max(0,+$('discount').value||0)));return {village:$('village').value.trim(),teamContact:readTeamContact(),diary:readDiary(),discount:Math.max(0,+$('discount').value||0),id:editId||crypto.randomUUID(),no:existing?.type===currentType?existing.no:nextNo(currentType),type:currentType,orderCategory:$('ordertype').value,...singleOrderPrintFields($('ordertype').value,$('singleprintmode').value,$('singleprintdetails').value),teamName:$('ordertype').value==='team'?$('teamname').value.trim():'',customer:$('customer').value.trim()||'Walk-in Customer',mobile:currentType==='quotation'?phoneDigits($('mobile').value):$('mobile').value,...readCourierDetails(),...readOptionalCustomerDetails(),takenby:$('takenby').value,deliveredby:$('deliveredby').value,redeemed:currentType==='order'?redemption:0,date:$('billdate').value,delivery:currentType==='direct'?$('billdate').value:$('deliverydate').value,status:currentType==='quotation'?'Quotation':$('status').value,paymode:bills.find(x=>x.id===editId)?.paymode||'Cash',remarks:$('remarks').value,items,...a,payments:editId?[...bills.find(x=>x.id===editId).payments]:[],stages:editId?[...(bills.find(x=>x.id===editId).stages||[])]:[]}}
 let savingBill=false;
 function updateBillButton(){
  const button=$('savebill');
@@ -701,7 +824,7 @@ async function prepareBillAttachments(token){
  }
  return true;
 }
-async function savePreparedBill(){let b=formBill();if(b.discount>Math.max(0,amounts(b.items).total-(b.redeemed||0))+0.001){$('discount').focus();return alert('Offer / discount cannot exceed the bill amount');}if(b.courierservice==='other'&&!courierServiceName(b)){$('extraoptions').open=true;$('othercourierservice').focus();return alert('Enter the courier / transport name');}if(!b.items.length||b.items.every(i=>!i.desc.trim()))return alert('Enter at least one item');if(isQuotation(b)&&(!b.customer||b.customer==='Walk-in Customer'||!/^\d{10}$/.test(phoneDigits(b.mobile))))return alert('Enter the customer name and a 10-digit mobile number');if(isShopSale(b)&&!b.takenby)return alert('Select the staff member who billed this sale');if(isShopSale(b)&&$('mobile').value.trim()&&!/^\d{10}$/.test(b.mobile))return alert('Enter a 10-digit mobile number or leave it blank');if(b.teamContact?.aadhaar&&!/^\d{4}$/.test(b.teamContact.aadhaar))return alert('Enter the last four Aadhaar digits or leave it blank');if(b.teamContact?.pan&&!/^[A-Z]{5}\d{4}[A-Z]$/.test(b.teamContact.pan))return alert('Enter a valid PAN format or leave it blank');if([b.teamContact?.pin,b.pincode].some(pin=>pin&&!/^[1-9]\d{5}$/.test(pin)))return alert('Enter a six-digit PIN or leave it blank');if(isOrderBill(b)&&b.redeemed>availableCoins(b.mobile,b.id))return alert('Not enough reward coins');if(!applyEditorPayments(b))return;
+async function savePreparedBill(){let b=formBill();const oldSingle=bills.find(x=>x.id===editId);if(isOrderBill(b)&&b.orderCategory==='single'&&!b.singlePrintMode&&(!oldSingle||oldSingle.orderCategory!=='single'||isQuotation(oldSingle))){$('singleprintmode').focus();return alert('Select Printing required or Plain for this single order.');}if(b.discount>Math.max(0,amounts(b.items).total-(b.redeemed||0))+0.001){$('discount').focus();return alert('Offer / discount cannot exceed the bill amount');}if(b.courierservice==='other'&&!courierServiceName(b)){$('extraoptions').open=true;$('othercourierservice').focus();return alert('Enter the courier / transport name');}if(isOrderBill(b)&&isShopPickup(b)&&b.status==='Courier / Bus'){ $('extraoptions').open=true;$('status').focus();return alert('Shop Pickup orders cannot be marked Courier / Bus. Choose the correct rack or delivery status.');}if(!b.items.length||b.items.every(i=>!i.desc.trim()))return alert('Enter at least one item');if(isQuotation(b)&&(!b.customer||b.customer==='Walk-in Customer'||!/^\d{10}$/.test(phoneDigits(b.mobile))))return alert('Enter the customer name and a 10-digit mobile number');if(isShopSale(b)&&!b.takenby)return alert('Select the staff member who billed this sale');if(isShopSale(b)&&$('mobile').value.trim()&&!/^\d{10}$/.test(b.mobile))return alert('Enter a 10-digit mobile number or leave it blank');if(b.teamContact?.aadhaar&&!/^\d{4}$/.test(b.teamContact.aadhaar))return alert('Enter the last four Aadhaar digits or leave it blank');if(b.teamContact?.pan&&!/^[A-Z]{5}\d{4}[A-Z]$/.test(b.teamContact.pan))return alert('Enter a valid PAN format or leave it blank');if([b.teamContact?.pin,b.pincode].some(pin=>pin&&!/^[1-9]\d{5}$/.test(pin)))return alert('Enter a six-digit PIN or leave it blank');if(isOrderBill(b)&&b.redeemed>availableCoins(b.mobile,b.id))return alert('Not enough reward coins');if(!applyEditorPayments(b))return;
  let previous;try{previous=previousBalancePlan(b)}catch(error){alert(error.message);return}
  if(previous.note)b.previousBalanceNote=previous.note;
  let i=bills.findIndex(x=>x.id===b.id);
@@ -727,11 +850,11 @@ async function savePreparedBill(){let b=formBill();if(b.discount>Math.max(0,amou
  if(isShopSale(b)){show('shopsales');return}
  if(b.quotationNo){$('filterstatus').value='all';$('filterordercategory').value='all';$('filtersearch').value=b.no}
  show('history');printInvoice(b)}
-function paid(b){return (b.payments||[]).reduce((s,p)=>s+p.amount,0)}function balance(b){return Math.max(0,b.total-paid(b))}let skippedPending=new Set();function resetSkipped(){skippedPending.clear();renderDashboard()}function skipPending(id){skippedPending.add(id);renderDashboard()}function searchBill(b,q){return [b.no,b.quotationNo,b.customer,b.mobile,b.receiver,b.receiverphone,b.receiverphone2,villageName(b),b.teamName,b.orderCategory,billingTypeLabel(b),b.id,b.rackNo?'Rack '+b.rackNo:'',isOrderBill(b)?latestProcess(b):''].some(v=>String(v??'').toLowerCase().includes(q))}function latestProcess(b){
+function paid(b){return (b.payments||[]).reduce((s,p)=>s+p.amount,0)}function balance(b){return Math.max(0,b.total-paid(b))}let skippedPending=new Set();function resetSkipped(){skippedPending.clear();renderDashboard()}function skipPending(id){skippedPending.add(id);renderDashboard()}function searchBill(b,q){return [b.no,b.quotationNo,b.customer,b.mobile,b.receiver,b.receiverphone,b.receiverphone2,villageName(b),b.teamName,b.orderCategory,billingTypeLabel(b),courierServiceName(b),singleOrderPrintLabel(b),b.orderCategory==='single'?b.singlePrintDetails:'',b.id,b.rackNo?'Rack '+b.rackNo:'',isOrderBill(b)?latestProcess(b):''].some(v=>String(v??'').toLowerCase().includes(q))}function latestProcess(b){
  if(isShopSale(b))return 'Shop Sale';
  if(isQuotation(b))return 'Quotation';
  const stage=productionStage(b);
- if(stage==='Rack')return b.rackNo?'Rack '+b.rackNo+' — Ready':'Rack — number not assigned';
+ if(stage==='Rack')return b.rackNo?'Rack '+b.rackNo+(isShopPickup(b)?' — Shop pickup':' — Ready'):'Rack — number not assigned';
  if(stage==='Courier')return 'Courier / Bus'+(courierServiceName(b)?' · '+courierServiceName(b):'');
  if(stage==='Delivered')return 'Delivered';
  if(stage==='Rack pending')return 'Packing completed — Rack / Courier pending';
@@ -800,8 +923,8 @@ function assignRack(id,input=''){
  renderCredit();
  return true;
 }
-function releaseRackForCourier(b){b.status='Courier / Bus'}
-function dispatchRackCourier(id){const b=bills.find(x=>x.id===id);if(!b||!isOrderBill(b))return;const service=prompt('Courier / transport name (ST Courier, DTDC, MSS Transport or other):',courierServiceName(b)||'');if(service===null)return;const name=service.trim();if(!name)return alert('Enter a courier / transport name');const known=['ST Courier','DTDC','MSS Transport','Professional Courier'];b.courierservice=known.find(x=>x.toLowerCase()===name.toLowerCase())||'other';b.othercourierservice=b.courierservice==='other'?name:'';releaseRackForCourier(b);persist();renderRack();renderDashboard();renderHistory();renderCredit()}
+function releaseRackForCourier(b){if(isShopPickup(b))return false;b.status='Courier / Bus';return true}
+function dispatchRackCourier(id){const b=bills.find(x=>x.id===id);if(!b||!isOrderBill(b))return;if(isShopPickup(b))return alert('Shop Pickup — mark Delivered after customer collects from rack.');const service=prompt('Courier / transport name (ST Courier, DTDC, MSS Transport or other):',courierServiceName(b)||'');if(service===null)return;const name=service.trim();if(!name)return alert('Enter a courier / transport name');if(/shop\s*(pickup|visit)|rack\s*collection/i.test(name))return alert('For shop collection, select Shop Pickup / Rack Collection in the bill.');const known=['ST Courier','DTDC','MSS Transport','Professional Courier'];b.courierservice=known.find(x=>x.toLowerCase()===name.toLowerCase())||'other';b.othercourierservice=b.courierservice==='other'?name:'';releaseRackForCourier(b);persist();renderRack();renderDashboard();renderHistory();renderCredit()}
 function clearRack(id){let b=bills.find(x=>x.id===id);if(!b||!isOrderBill(b)||!confirm('Clear this rack assignment?'))return;b.rackNo='';if(b.status==='Ready in Rack')b.status='Packing Completed';persist();renderDashboard()}
 function markRackDelivered(id){let b=bills.find(x=>x.id===id);if(!b||!isOrderBill(b)||!confirm('Confirm parcel handed over to customer?'))return;b.status='Delivered';persist();renderRack();renderDashboard();renderHistory();renderCredit();return true}
 function orderStatusTone(bill){
@@ -861,7 +984,7 @@ const DASH_TILE_LIMIT=50;
 const dashboardTilePages={cutting:0,inprocess:0,rackpending:0};
 function resetDashboardTilePages(){for(const key of Object.keys(dashboardTilePages))dashboardTilePages[key]=0}
 function dashboardTileGroup(bill){
- if(!isOrderBill(bill))return '';
+ if(!isOrderBill(bill)||bill.status==='Delivered'||rackSlot(bill.rackNo))return '';
  const stage=productionStage(bill);
  if(stage==='Cutting')return 'cutting';
  if(['Printing','Stitching','Packing'].includes(stage))return 'inprocess';
@@ -889,17 +1012,70 @@ function dashboardTilesMarkup(groups){
   const visible=group.slice(page*DASH_TILE_LIMIT,(page+1)*DASH_TILE_LIMIT);
   const first=visible.length?page*DASH_TILE_LIMIT+1:0;
   const range=first+'–'+(page*DASH_TILE_LIMIT+visible.length)+' / '+group.length;
-  return '<section class="dash-prod-lane '+key+'" aria-label="'+esc(labels[key])+'"><div class="dash-prod-label"><span>'+esc(labels[key])+'</span><span class="dash-prod-count">'+group.length+'</span></div><div class="dash-prod-grid">'+(visible.map(bill=>{
+  const singles=key==='cutting'?group.filter(bill=>bill.orderCategory==='single').length:0;
+  const legend=key==='cutting'?'<div class="dash-prod-kind-legend"><span>Team '+(group.length-singles)+'</span><span class="single">Single '+singles+'</span></div>':'';
+  return '<section class="dash-prod-lane '+key+'" aria-label="'+esc(labels[key])+'"><div class="dash-prod-label"><span>'+esc(labels[key])+'</span><span class="dash-prod-count">'+group.length+'</span></div>'+legend+'<div class="dash-prod-grid">'+(visible.map(bill=>{
    const stage=productionStage(bill),next=stage==='Rack pending'?'Assign rack':stage+' Done';
-   const title=[bill.no,bill.customer,productionStageTitles[stage]||stage].filter(Boolean).join(' · ');
-   return '<div class="dash-prod-tile" title="'+esc(title)+'"><button type="button" class="dash-prod-id" aria-label="Open bill '+esc(bill.no)+'" onclick="'+productionAction('openDashboardTile',bill)+'">'+esc(bill.no)+'</button><button type="button" class="dash-prod-tick" aria-label="'+esc(next+' for '+bill.no)+'" title="'+esc(next)+'" onclick="'+esc('dashboardTileTick('+JSON.stringify(bill.id)+','+JSON.stringify(stage)+',this)')+'">✓</button></div>';
+   const kind=bill.orderCategory==='single'?'Single':'Team';
+   const printLabel=singleOrderPrintLabel(bill);
+   const hasPrint=kind==='Single'&&bill.singlePrintMode==='printing';
+   const title=[bill.no,bill.customer,kind+' Order',printLabel,isShopPickup(bill)?'Shop Pickup / Rack Collection':'',productionStageTitles[stage]||stage].filter(Boolean).join(' · ');
+   const kindClass=(key==='cutting'?(kind==='Single'?' single-order':' team-order'):'')+(hasPrint?' printing-order':'');
+   const printer=hasPrint?'<span class="dash-prod-printer" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10v5H7zM5 8h14a2 2 0 0 1 2 2v7h-4v5H7v-5H3v-7a2 2 0 0 1 2-2zm4 9v3h6v-5H9zm8-6a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg></span>':'';
+   return '<div class="dash-prod-tile'+kindClass+'" title="'+esc(title)+'"><button type="button" class="dash-prod-id" aria-label="Open '+esc(kind)+' order bill '+esc(bill.no)+(printLabel?' — '+esc(printLabel):'')+'" onclick="'+productionAction('openDashboardTile',bill)+'">'+printer+'<span>'+esc(bill.no)+'</span></button><button type="button" class="dash-prod-tick" aria-label="'+esc(next+' for '+bill.no)+'" title="'+esc(next)+'" onclick="'+esc('dashboardTileTick('+JSON.stringify(bill.id)+','+JSON.stringify(stage)+',this)')+'">✓</button></div>';
   }).join('')||'<p class="dash-prod-empty">No matching bills</p>')+'</div><div class="dash-prod-page"><button type="button" class="secondary" aria-label="Previous '+esc(labels[key])+'"'+(page===0?' disabled':'')+' onclick="'+esc('dashboardTilePage('+JSON.stringify(key)+',-1)')+'">‹</button><span>'+range+'</span><button type="button" class="secondary" aria-label="Next '+esc(labels[key])+'"'+(page>=pages-1?' disabled':'')+' onclick="'+esc('dashboardTilePage('+JSON.stringify(key)+',1)')+'">›</button></div></section>';
  }).join('')+'</div>';
+}
+
+let dashboardRackShown=true;
+try{dashboardRackShown=localStorage.getItem('rainbow_dashboard_rack_slots_visible_v1')!=='0'}catch(e){}
+function dashboardRackOccupancy(orders){
+ const slots=Array.from({length:rackCapacity},()=>[]);
+ for(const bill of orders){
+  if(!isOrderBill(bill)||bill.status==='Delivered')continue;
+  const number=rackSlot(bill.rackNo);if(number)slots[number-1].push(bill);
+ }
+ return slots;
+}
+function dashboardRackSlotMarkup(slots,q){
+ return slots.map((orders,index)=>{
+  const number=index+1,padded=String(number).padStart(2,'0');
+  if(!orders.length)return '<div class="dash-rack-cell free" aria-label="Rack '+number+' empty" title="Rack '+number+' empty"><strong>'+padded+'</strong></div>';
+  const matching=q?orders.some(bill=>searchBill(bill,q)):false;
+  const title=orders.map(bill=>[bill.no,bill.customer,isShopPickup(bill)?'Shop Pickup':productionStage(bill)].filter(Boolean).join(' · ')).join(' | ');
+  return '<div class="dash-rack-cell occupied'+(q?(matching?' search-match':' search-muted'):'')+'" aria-label="Rack '+number+' occupied" title="'+esc(title)+'"><strong>R'+padded+'</strong>'+orders.map(bill=>
+   '<div class="dash-rack-order"><button type="button" aria-label="Open rack '+number+', bill '+esc(bill.no)+'" onclick="'+productionAction('openDashboardTile',bill)+'">'+esc(bill.no)+'</button><button type="button" class="dash-rack-deliver" aria-label="Confirm delivery for '+esc(bill.no)+' in rack '+number+'" title="Delivered / collected" onclick="'+esc('dashboardRackDelivered('+JSON.stringify(bill.id)+','+number+',this)')+'">✓</button></div>').join('')+'</div>';
+ }).join('');
+}
+function renderDashboardRackSlots(orders,q){
+ const slots=dashboardRackOccupancy(orders);
+ const used=slots.filter(items=>items.length).length,total=slots.reduce((sum,items)=>sum+items.length,0);
+ $('dashrackcount').textContent=used+'/'+rackCapacity+' occupied · '+(rackCapacity-used)+' free'+(total!==used?' · '+total+' bills':'');
+ const eye=$('dashrackeye'),grid=$('dashrackslots');
+ eye.textContent=dashboardRackShown?'👁 Hide':'👁 Show';eye.setAttribute('aria-expanded',String(dashboardRackShown));
+ grid.hidden=!dashboardRackShown;
+ if(dashboardRackShown)grid.innerHTML=dashboardRackSlotMarkup(slots,q);
+ else grid.replaceChildren();
+}
+function toggleDashboardRackSlots(){
+ dashboardRackShown=!dashboardRackShown;
+ try{localStorage.setItem('rainbow_dashboard_rack_slots_visible_v1',dashboardRackShown?'1':'0')}catch(e){}
+ renderDashboardRackSlots(bills,$('dashsearch').value.trim().toLowerCase());
+}
+async function dashboardRackDelivered(id,expectedRack,button){
+ if(savingQuickStage)return;
+ const bill=bills.find(b=>b.id===id&&isOrderBill(b));
+ if(!bill||bill.status==='Delivered'||rackSlot(bill.rackNo)!==expectedRack||!expectedRack)return;
+ const message=isShopPickup(bill)?'Confirm customer collected the order from Rack '+expectedRack+'?':'Confirm customer received the order from Rack '+expectedRack+'?';
+ if(!confirm(message))return;
+ savingQuickStage=true;if(button)button.disabled=true;
+ try{bill.status='Delivered';await persist()}finally{savingQuickStage=false;renderActive(true)}
 }
 function renderDashboardTiles(orders,q){
  const groups=dashboardTileGroups(orders,q);
  $('dashproductiontiles').innerHTML=dashboardTilesMarkup(groups);
  $('pendingcount').textContent=groups.cutting.length+' pending';
+ renderDashboardRackSlots(orders,q);
 }
 function renderDashboardCuttingDetails(){
  const target=$('pendingrows'),details=$('dashcuttingdetails');
@@ -917,6 +1093,13 @@ function openDashboardTile(id){
  const button=wrapper.querySelector('.compact-bill-summary');
  if(!button)return;
  openBillActions(button);
+ if(bill.orderCategory==='single'){
+  const detail=document.createElement('p');detail.textContent=singleOrderPrintLabel(bill)+(bill.singlePrintMode==='printing'&&bill.singlePrintDetails?' — '+bill.singlePrintDetails:'');
+  $('billactiondetails').append(detail);
+  if(bill.singlePrintMode==='printing'){
+   const button=document.createElement('button');button.type='button';button.className='secondary';button.textContent='Voice Notes / Design Attachments';button.onclick=()=>{$('billactions').close();openPrintingAttachments(bill.id)};$('billactiondetails').append(button);
+  }
+ }
  const stagePanel=document.createElement('div');
  stagePanel.innerHTML=quickStagesMarkup(bill);
  stagePanel.addEventListener('click',e=>{const button=e.target.closest('button');if(button&&!button.disabled)$('billactions').close()},true);
@@ -991,12 +1174,12 @@ function renderRack(){
  if(rackView===3){$('racklist').innerHTML=deliverySchedule(groups[3]);return}
  const shown=rackView===1?groups[1].sort((a,b)=>rackSlot(a.rackNo)-rackSlot(b.rackNo)):groups[rackView].reverse();
  $('racklist').innerHTML=shown.map(b=>{
-  const action=rackView===2?'':rackView===1?'<strong class="rack-number">Rack '+esc(b.rackNo)+'</strong> '+orderButton('dispatchRackCourier',b,'Send to Courier','secondary')+' '+orderButton('deliverProduction',b,'Delivered'):
+  const action=rackView===2?'':rackView===1?'<strong class="rack-number">Rack '+esc(b.rackNo)+'</strong> '+(isShopPickup(b)?'<small>Shop Pickup</small>':orderButton('dispatchRackCourier',b,'Send to Courier','secondary'))+' '+orderButton('deliverProduction',b,'Delivered'):
    needsCutting(b)?'<small>Cutting pending</small>':'<div class="rack-save-row"><input inputmode="numeric" aria-label="Rack number" placeholder="1-50 / auto"><button onclick="'+esc('placeParcel('+JSON.stringify(b.id)+',this.previousElementSibling.value)')+'">Assign Rack</button></div>';
   return '<article class="production-mini"><div class="production-mini-info">'+billCardIdentifiers(b)+'<strong>'+esc(b.customer)+'</strong><small>'+esc([b.mobile,productionStage(b),b.delivery].filter(Boolean).join(' | '))+'</small></div><div class="production-mini-actions">'+action+' '+orderButton('printBill',b,'Preview','secondary')+quickBillActions(b)+'</div></article>';
  }).join('')||'<p>No matching orders in this tab.</p>';
 }
-const statuses=['Pending Bills','Packing Completed','Ready in Rack','Courier / Bus','Delivered'];function statusSelect(b){return isShopSale(b)?'':'<select aria-label="Move status" onchange="moveStatus(\''+b.id+'\',this.value)">'+statuses.map(s=>'<option '+(b.status===s?'selected':'')+'>'+s+'</option>').join('')+'</select>'}function rackButton(b){
+const statuses=['Pending Bills','Packing Completed','Ready in Rack','Courier / Bus','Delivered'];function statusSelect(b){return isShopSale(b)?'':'<select aria-label="Move status" onchange="moveStatus(\''+b.id+'\',this.value)">'+statuses.filter(s=>s!=='Courier / Bus'||!isShopPickup(b)).map(s=>'<option '+(b.status===s?'selected':'')+'>'+s+'</option>').join('')+'</select>'}function rackButton(b){
  if(!isOrderBill(b)||b.status==='Delivered')return '';
  const action='assignRack('+JSON.stringify(b.id)+')';
  const label=b.rackNo?'Rack '+b.rackNo:'Assign Rack';
@@ -1005,8 +1188,8 @@ const statuses=['Pending Bills','Packing Completed','Ready in Rack','Courier / B
 function historyBillActions(bill){
  if(isShopSale(bill))return orderButton('printBill',bill,'Preview')+' '+orderButton('editBill',bill,'Edit','secondary')+(hasCourierDetails(bill)?' '+orderButton('printCourier',bill,'Courier Label','secondary'):'');
  return rackButton(bill)+orderButton('printBill',bill,'Preview')+' '+
-  orderButton('sendWhatsApp',bill,'WhatsApp','secondary')+' '+
-  (isOrderBill(bill)?orderButton('openStages',bill,'Stages','secondary')+' '+orderButton('printCourier',bill,'Courier Label','secondary')+' ':'')+
+  orderButton('sendWhatsApp',bill,'WhatsApp','secondary')+' '+(canSendReadyPickupClient(bill)?orderButton('openReadyTemplate',bill,'Ready Message','secondary')+' ':'')+
+  (isOrderBill(bill)?orderButton('openStages',bill,'Stages','secondary')+' '+(!isShopPickup(bill)?orderButton('printCourier',bill,'Courier Label','secondary')+' ':''):'')+
   (balance(bill)>0.009?orderButton('addPayment',bill,'+ Payment','secondary'):'');
 }
 function billList(arr,numberRows=false,allowCollection=false){
@@ -1038,7 +1221,7 @@ function convertQuotation(id){
  if(quote)editBill(id,true);
 }
 function renderCredit(){$('creditrows').innerHTML=billList(bills.filter(b=>!isQuotation(b)&&balance(b)>0.009).reverse(),false,true)}
-function moveStatus(id,s){let b=bills.find(x=>x.id===id);if(!b||!isOrderBill(b))return;if(s==='Ready in Rack'){
+function moveStatus(id,s){let b=bills.find(x=>x.id===id);if(!b||!isOrderBill(b))return;if(s==='Courier / Bus'&&isShopPickup(b)){renderHistory();return alert('Shop Pickup orders stay in rack until collected.');}if(s==='Ready in Rack'){
  if(!reserveRack(b)){renderHistory();renderDashboard();renderCredit();return}
  }else if(s==='Courier / Bus')releaseRackForCourier(b);else b.status=s;
  persist();renderHistory();renderDashboard();renderCredit()}
@@ -1047,7 +1230,7 @@ function editBill(id,convert=false){let b=bills.find(x=>x.id===id);if(!b||saving
   $('editor').classList.add('conversion-editor');
   $('editorpaymenttitle').textContent='Advance / Payments Received Now';
  }
- editId=id;fillTeamContact(b.teamContact||{});updateBillButton();editVersion=syncMeta.get(id)?.version??null;$('village').value=villageName(b);renderDiary(Array.isArray(b.diary)?b.diary:[]);loadBillAttachments(id);$('editortitle').textContent=(convert?'Convert to Bill — ':'Edit ')+b.no;['customer','mobile','deliverydate',...OPTIONAL_CUSTOMER_FIELDS,'remarks','receiver','receiverphone','receiverphone2','address','city','district','state','pincode','landmark'].forEach(k=>$(k).value=b[k]||'');$('deliverydate').value=deliveryDateValue(b);$('teamcontactpanel').open=Object.values(b.teamContact||{}).some(Boolean);fillCourierService(b);if(hasCourierDetails(b)||OPTIONAL_CUSTOMER_FIELDS.some(id=>b[id]))$('extraoptions').open=true;for(const field of ['takenby','deliveredby'])selectBillingStaff(field,b[field]||'');$('couriertoggle').checked=COURIER_ADDRESS_FIELDS.some(id=>id!=='state'&&b[id]);$('courierfields').style.display=$('couriertoggle').checked?'block':'none';$('ordertype').value=b.orderCategory||'team';$('teamname').value=b.teamName||'';toggleTeamName();$('redeem').value=b.redeemed||0;$('discount').value=b.discount||0;if(!convert)$('billdate').value=b.date;$('status').value=convert||isQuotation(b)?'Pending Bills':b.status;$('itemrows').innerHTML='';setBillGst(b.items);b.items.forEach(addItem);calculate()}
+ editId=id;fillTeamContact(b.teamContact||{});updateBillButton();editVersion=syncMeta.get(id)?.version??null;$('village').value=villageName(b);renderDiary(Array.isArray(b.diary)?b.diary:[]);loadBillAttachments(id);$('editortitle').textContent=(convert?'Convert to Bill — ':'Edit ')+b.no;['customer','mobile','deliverydate',...OPTIONAL_CUSTOMER_FIELDS,'remarks','receiver','receiverphone','receiverphone2','address','city','district','state','pincode','landmark'].forEach(k=>$(k).value=b[k]||'');$('deliverydate').value=deliveryDateValue(b);$('teamcontactpanel').open=Object.values(b.teamContact||{}).some(Boolean);fillCourierService(b);if(hasCourierDetails(b)||OPTIONAL_CUSTOMER_FIELDS.some(id=>b[id]))$('extraoptions').open=true;for(const field of ['takenby','deliveredby'])selectBillingStaff(field,b[field]||'');$('couriertoggle').checked=COURIER_ADDRESS_FIELDS.some(id=>id!=='state'&&b[id]);$('courierfields').style.display=$('couriertoggle').checked?'block':'none';syncCourierPickupControls();$('ordertype').value=b.orderCategory||'team';$('teamname').value=b.teamName||'';$('singleprintmode').value=b.singlePrintMode==='printing'||b.singlePrintMode==='plain'?b.singlePrintMode:'';$('singleprintdetails').value=b.singlePrintDetails||'';toggleTeamName();$('redeem').value=b.redeemed||0;$('discount').value=b.discount||0;if(!convert)$('billdate').value=b.date;$('status').value=convert||isQuotation(b)?'Pending Bills':b.status;$('itemrows').innerHTML='';setBillGst(b.items);b.items.forEach(addItem);calculate()}
 function addPaymentEntry(containerId,mode=''){
  const container=$(containerId);
  const row=$('paymententrytemplate').content.firstElementChild.cloneNode(true);
@@ -1256,7 +1439,7 @@ function printInvoice(b){activePreviewBill=b;
  const heading=quote?'QUOTATION / <span lang="ta">விலை மதிப்பீடு</span>':'TAX INVOICE / <span lang="ta">வரி விலைப்பட்டியல்</span>';
  const numberLabel=quote?'Quotation No.':'<span lang="ta">பில் எண்</span> / Invoice No.';
  const dateLabel=quote?'Quotation Date':'Invoice Date / <span lang="ta">பில் தேதி</span>';
-const shop=shopDetails();let a=amounts(b.items),rows=b.items.map((i,j)=>'<tr><td>'+(j+1)+'</td><td>'+esc(i.desc)+'</td><td>'+i.qty+'</td><td>'+money(i.rate)+'</td><td>'+money(i.qty*i.rate)+'</td></tr>').join('');let due=balance(b);$('invoiceprint').innerHTML='<div class="invoicehead"><div><img class="invoice-brand" src="assets/justhue-invoice-logo.webp" alt="JUSTHUE® — Wear Your Colour"></div><div style="text-align:center"><h1>'+esc(shop.shopname)+'</h1><small>RAINBOW GARMENTS PRODUCTION BY JUSTHUE®</small><p class="invsmall">T-Shirt Printing | Jersey & Sportswear | Corporate Tees | School / College / Teams</p></div><div class="invsmall"><b>GSTIN: '+esc(shop.shopgst)+'</b><br>☎ '+esc(shop.shopphone)+'<br>WhatsApp: 9042295343</div></div><h2 style="text-align:center">'+heading+'</h2><div class="invoicegrid"><div><b>Bill To / <span lang="ta">வாடிக்கையாளர்</span>:</b><p>'+invoiceCustomerMarkup(b)+'</p>'+(orderDetails?'<b>Order Type / <span lang="ta">ஆர்டர் வகை</span>:</b> '+esc(billingTypeLabel(b))+(b.teamName?' — '+esc(b.teamName):'')+'<br>':'')+'<b>Remarks / <span lang="ta">குறிப்பு</span>:</b> '+esc(b.remarks)+'</div><div><span class="invoice-id-label">'+numberLabel+'</span><strong class="invoice-number invoice-id-value">'+esc(b.no)+'</strong><b>'+dateLabel+':</b> '+esc(b.date)+(b.quotationNo?'<br><b>Quotation Ref.:</b> '+esc(b.quotationNo):'')+(isOrderBill(b)&&(b.rackNo||b.lastRackNo)?'<br><b>'+(b.rackNo?'Rack No.':'Previous Rack No.')+':</b> '+esc(b.rackNo||b.lastRackNo):'')+(courierServiceName(b)?'<br><b>Courier / Transport:</b> '+esc(courierServiceName(b)):'')+(quote?invoiceDeliveryDate(b):isShopSale(b)?'<br><b>Shop Sale</b>'+(b.takenby?'<br><b>Billed By / <span lang="ta">பில் போட்டவர்</span>:</b> '+esc(b.takenby):''):''+invoiceDeliveryDate(b)+'<br><b>Status / <span lang="ta">நிலை</span>:</b> '+esc(b.status))+'</div></div><table class="invtable"><thead><tr><th>S.No</th><th>Description / <span lang="ta">பொருள்</span></th><th>Qty / <span lang="ta">எண்ணிக்கை</span></th><th>Rate (₹) / <span lang="ta">விலை (₹)</span></th><th>Amount (₹) / <span lang="ta">தொகை (₹)</span></th></tr></thead><tbody>'+rows+'</tbody></table><div class="totals"><div><span>Taxable Value / <span lang="ta">வரி விதிக்கத்தக்க தொகை</span></span><span>'+money(a.subtotal)+'</span></div><div><span>CGST</span><span>'+money(a.tax/2)+'</span></div><div><span>SGST</span><span>'+money(a.tax/2)+'</span></div><div><span>Discount / <span lang="ta">தள்ளுபடி</span></span><span>-'+money(b.discount||0)+'</span></div><div><span>Reward Redeemed / <span lang="ta">பயன்படுத்திய புள்ளிகள்</span></span><span>-'+money(b.redeemed||0)+'</span></div><div><span>Total Amount / <span lang="ta">மொத்தம்</span></span><span>'+money(b.total)+'</span></div>'+(quote?'':'<div><span>Paid / <span lang="ta">செலுத்தியது</span></span><span>'+money(paid(b))+'</span></div><div><span>Balance / <span lang="ta">மீதி</span></span><span>'+money(due)+'</span></div>')+'</div>'+previousBalanceInvoiceMarkup(b)+'<div class="invfooter">'+(quote?'':'<div class="invsmall"><b>BharatPe Fixed QR</b><br><img src="assets/bharatpe-fixed-qr.png" alt="Fixed payment QR"></div>')+'<div class="invsmall">📍 '+esc(shop.shopaddress).replace(/\r?\n/g,'<br>')+'<br>PIN: '+esc(shop.shoppin)+'</div></div><section class="invoice-design" hidden></section><p class="invoice-greeting" lang="ta">இந்த நாள் இனிய நாளாக அமைய வாழ்த்துக்கள்.<br>வாழ்க வையகம்!<br>வாழ்க வளமுடன்!</p>';openInvoicePreview();loadInvoiceDesigns(b)}
+const shop=shopDetails();let a=amounts(b.items),rows=b.items.map((i,j)=>'<tr><td>'+(j+1)+'</td><td>'+esc(i.desc)+'</td><td>'+i.qty+'</td><td>'+money(i.rate)+'</td><td>'+money(i.qty*i.rate)+'</td></tr>').join('');let due=balance(b);$('invoiceprint').innerHTML='<div class="invoicehead"><div><img class="invoice-brand" src="assets/justhue-invoice-logo.webp" alt="JUSTHUE® — Wear Your Colour"></div><div style="text-align:center"><h1>'+esc(shop.shopname)+'</h1><small>RAINBOW GARMENTS PRODUCTION BY JUSTHUE®</small><p class="invsmall">T-Shirt Printing | Jersey & Sportswear | Corporate Tees | School / College / Teams</p></div><div class="invsmall"><b>GSTIN: '+esc(shop.shopgst)+'</b><br>☎ '+esc(shop.shopphone)+'<br>WhatsApp: 9042295343</div></div><h2 style="text-align:center">'+heading+'</h2><div class="invoicegrid"><div><b>Bill To / <span lang="ta">வாடிக்கையாளர்</span>:</b><p>'+invoiceCustomerMarkup(b)+'</p>'+(orderDetails?'<b>Order Type / <span lang="ta">ஆர்டர் வகை</span>:</b> '+esc(billingTypeLabel(b))+(b.teamName?' — '+esc(b.teamName):'')+'<br>':'')+'<b>Remarks / <span lang="ta">குறிப்பு</span>:</b> '+esc(b.remarks)+'</div><div><span class="invoice-id-label">'+numberLabel+'</span><strong class="invoice-number invoice-id-value">'+esc(b.no)+'</strong><b>'+dateLabel+':</b> '+esc(b.date)+(b.quotationNo?'<br><b>Quotation Ref.:</b> '+esc(b.quotationNo):'')+(isOrderBill(b)&&(b.rackNo||b.lastRackNo)?'<br><b>'+(b.rackNo?'Rack No.':'Previous Rack No.')+':</b> '+esc(b.rackNo||b.lastRackNo):'')+(courierServiceName(b)?'<br><b>'+(isShopPickup(b)?'Collection:':'Courier / Transport:')+'</b> '+esc(courierServiceName(b)):'')+(quote?invoiceDeliveryDate(b):isShopSale(b)?'<br><b>Shop Sale</b>'+(b.takenby?'<br><b>Billed By / <span lang="ta">பில் போட்டவர்</span>:</b> '+esc(b.takenby):''):''+invoiceDeliveryDate(b)+'<br><b>Status / <span lang="ta">நிலை</span>:</b> '+esc(b.status))+'</div></div><table class="invtable"><thead><tr><th>S.No</th><th>Description / <span lang="ta">பொருள்</span></th><th>Qty / <span lang="ta">எண்ணிக்கை</span></th><th>Rate (₹) / <span lang="ta">விலை (₹)</span></th><th>Amount (₹) / <span lang="ta">தொகை (₹)</span></th></tr></thead><tbody>'+rows+'</tbody></table><div class="totals"><div><span>Taxable Value / <span lang="ta">வரி விதிக்கத்தக்க தொகை</span></span><span>'+money(a.subtotal)+'</span></div><div><span>CGST</span><span>'+money(a.tax/2)+'</span></div><div><span>SGST</span><span>'+money(a.tax/2)+'</span></div><div><span>Discount / <span lang="ta">தள்ளுபடி</span></span><span>-'+money(b.discount||0)+'</span></div><div><span>Reward Redeemed / <span lang="ta">பயன்படுத்திய புள்ளிகள்</span></span><span>-'+money(b.redeemed||0)+'</span></div><div><span>Total Amount / <span lang="ta">மொத்தம்</span></span><span>'+money(b.total)+'</span></div>'+(quote?'':'<div><span>Paid / <span lang="ta">செலுத்தியது</span></span><span>'+money(paid(b))+'</span></div><div><span>Balance / <span lang="ta">மீதி</span></span><span>'+money(due)+'</span></div>')+'</div>'+previousBalanceInvoiceMarkup(b)+'<div class="invfooter">'+(quote?'':'<div class="invsmall"><b>BharatPe Fixed QR</b><br><img src="assets/bharatpe-fixed-qr.png" alt="Fixed payment QR"></div>')+'<div class="invsmall">📍 '+esc(shop.shopaddress).replace(/\r?\n/g,'<br>')+'<br>PIN: '+esc(shop.shoppin)+'</div></div><section class="invoice-design" hidden></section><p class="invoice-greeting" lang="ta">இந்த நாள் இனிய நாளாக அமைய வாழ்த்துக்கள்.<br>வாழ்க வையகம்!<br>வாழ்க வளமுடன்!</p>';openInvoicePreview();loadInvoiceDesigns(b)}
 
 let activePreviewBill=null;
 function customerDetailRows(bill){
@@ -1376,6 +1559,7 @@ function renderPreviewRack(){
  const bill=savedPreviewOrder();
  const delivered=bill?.status==='Delivered';
  $('previewrack').classList.toggle('hidden',!bill||delivered);
+ $('readytemplatebutton').classList.toggle('hidden',!canSendReadyPickupClient(bill));
  $('previewracknumber').textContent=bill&&!delivered?bill.rackNo||'':'';
  $('previewrackinput').value=$('previewracknumber').textContent;
 }
@@ -1437,7 +1621,7 @@ function orderCard(bill,details,actions){
 }
 function quickBillActions(bill){
  const cents=Math.round(balance(bill)*100);
- return '<div class="quick-bill-actions">'+orderButton('editBill',bill,'Edit','secondary')+
+ return '<div class="quick-bill-actions">'+orderButton('editBill',bill,'Edit','secondary')+(canSendReadyPickupClient(bill)?' '+orderButton('openReadyTemplate',bill,'Ready Message','secondary'):'')+
   (cents>0?orderButton('addPayment',bill,'+ Payment · '+money(cents/100),'collect-payment'):'<strong class="payment-complete">Fully paid</strong>')+'</div>';
 }
 function orderButton(handler,bill,label,style=''){
@@ -1584,6 +1768,7 @@ async function dispatchProduction(id){
  if(savingQuickStage)return;
  const bill=bills.find(b=>b.id===id&&isOrderBill(b));
  if(!bill||!['Rack pending','Rack'].includes(productionStage(bill)))return;
+ if(isShopPickup(bill))return alert('Shop Pickup — mark Delivered only after customer collects.');
  if(!confirm('Confirm parcel sent via '+(courierServiceName(bill)||'Courier / Bus')+'?'))return;
  savingQuickStage=true;
  try{releaseRackForCourier(bill);await persist()}finally{savingQuickStage=false;renderActive(true)}
@@ -1605,17 +1790,112 @@ function productionBoardMarkup(orders,includeDelivered=false,allowSkip=false,sea
    const action=esc('toggleQuickStage('+JSON.stringify(bill.id)+','+JSON.stringify(stage)+',this)');
    let controls='';
    if(quickStages.includes(stage))controls='<label class="stage-tick"><input type="checkbox" onchange="'+action+'"> '+esc(stage)+' Done</label>';
-   if(stage==='Rack pending')controls='<div class="rack-save-row"><input inputmode="numeric" aria-label="Rack number" placeholder="1–50 / auto"><button type="button" onclick="'+esc('saveProductionRack('+JSON.stringify(bill.id)+',this.previousElementSibling.value)')+'">Rack ✓</button></div> '+orderButton('dispatchProduction',bill,'Courier / Bus','secondary');
-   if(stage==='Rack'||stage==='Courier'||stage==='Rack pending')controls+=(stage==='Rack'?' <strong class="rack-number">Rack '+esc(bill.rackNo||'—')+'</strong> '+orderButton('dispatchProduction',bill,'Courier / Bus','secondary'):'')+' <label class="stage-tick"><input type="checkbox" onchange="'+esc('deliverProduction('+JSON.stringify(bill.id)+',this)')+'"> Delivered</label>';
-   return '<article class="production-mini"><div class="production-mini-info">'+billCardIdentifiers(bill)+'<strong>'+esc(bill.customer||'Customer')+'</strong><small>'+esc([billQuantity(bill)+' pcs',villageName(bill),bill.delivery,stage==='Courier'?courierServiceName(bill):''].filter(Boolean).join(' · '))+'</small>'+quickStagesMarkup(bill)+'</div><div class="production-mini-actions">'+controls+' '+orderButton('printBill',bill,'Preview','secondary')+(stage==='Courier'||stage==='Rack pending'?orderButton('printCourier',bill,'Courier Label','secondary'):'')+(allowSkip?orderButton('skipPending',bill,'Skip','secondary'):'')+quickBillActions(bill)+'</div></article>';
+   if(stage==='Rack pending')controls='<div class="rack-save-row"><input inputmode="numeric" aria-label="Rack number" placeholder="1–50 / auto"><button type="button" onclick="'+esc('saveProductionRack('+JSON.stringify(bill.id)+',this.previousElementSibling.value)')+'">Rack ✓</button></div> '+(isShopPickup(bill)?'<small>Shop Pickup</small>':orderButton('dispatchProduction',bill,'Courier / Bus','secondary'));
+   if(stage==='Rack'||stage==='Courier'||stage==='Rack pending')controls+=(stage==='Rack'?' <strong class="rack-number">Rack '+esc(bill.rackNo||'—')+'</strong> '+(isShopPickup(bill)?'<small>Shop Pickup</small>':orderButton('dispatchProduction',bill,'Courier / Bus','secondary')):'')+' <label class="stage-tick"><input type="checkbox" onchange="'+esc('deliverProduction('+JSON.stringify(bill.id)+',this)')+'"> Delivered</label>';
+   return '<article class="production-mini"><div class="production-mini-info">'+billCardIdentifiers(bill)+'<strong>'+esc(bill.customer||'Customer')+'</strong><small>'+esc([billQuantity(bill)+' pcs',villageName(bill),bill.delivery,stage==='Courier'?courierServiceName(bill):''].filter(Boolean).join(' · '))+'</small>'+quickStagesMarkup(bill)+'</div><div class="production-mini-actions">'+controls+' '+orderButton('printBill',bill,'Preview','secondary')+(!isShopPickup(bill)&&(stage==='Courier'||stage==='Rack pending')?orderButton('printCourier',bill,'Courier Label','secondary'):'')+(allowSkip?orderButton('skipPending',bill,'Skip','secondary'):'')+quickBillActions(bill)+'</div></article>';
   }).join('')||'<p class="muted lane-empty">No orders</p>')+'</div></section>';
  }).join('')+'</div>';
 }
-function renderProduction(){
+
+const PRODUCTION_PLANNER_LIMIT=15;
+let productionPlannerMode='date';
+const productionPlannerPages={single:0,team:0,quote:0};
+function resetProductionPlannerPages(){for(const key of Object.keys(productionPlannerPages))productionPlannerPages[key]=0}
+function productionLocalDate(offset=0,now=new Date()){
+ return new Date(now.getTime()+330*60000+offset*86400000).toISOString().slice(0,10);
+}
+function normalizedPlannerDate(value){
+ const text=String(value??'').trim();
+ let match=/^(\d{4})-(\d{2})-(\d{2})(?:T.*)?$/.exec(text);
+ if(!match){
+  const indian=/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/.exec(text);
+  if(!indian)return '';
+  match=[text,indian[3],indian[2].padStart(2,'0'),indian[1].padStart(2,'0')];
+ }
+ const iso=match[1]+'-'+match[2]+'-'+match[3];
+ const date=new Date(iso+'T00:00:00Z');
+ return Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===iso?iso:'';
+}
+function plannerSearchBill(bill,q){
+ if(!q)return true;
+ const key=String(q).trim().toLowerCase();
+ if(!key)return true;
+ if([bill.no,bill.quotationNo].some(no=>String(no??'').toLowerCase().includes(key)))return true;
+ if(!/^[+\d\s().-]+$/.test(key))return false;
+ const digits=key.replace(/\D/g,'');if(!digits)return false;
+ const localDigits=value=>{let d=String(value??'').replace(/\D/g,'');if(d.length===12&&d.startsWith('91'))d=d.slice(2);if(d.length===11&&d.startsWith('0'))d=d.slice(1);return d};
+ const needle=localDigits(digits);
+ return [bill.mobile,bill.receiverphone,bill.receiverphone2,bill.teamContact?.phone2].some(p=>String(p??'').replace(/\D/g,'').includes(digits)||localDigits(p).includes(needle));
+}
+function productionPlannerGroups(list,date,q,allPending=false){
+ const groups={single:[],team:[],quote:[]};
+ for(const bill of list){
+  if(!plannerSearchBill(bill,q))continue;
+  if(isQuotation(bill)){groups.quote.push(bill);continue}
+  if(!isOrderBill(bill)||bill.status==='Delivered')continue;
+  if(!allPending&&normalizedPlannerDate(deliveryDateValue(bill))!==date)continue;
+  groups[bill.orderCategory==='single'?'single':'team'].push(bill);
+ }
+ return groups;
+}
+function setProductionPlannerDay(day){
+ productionPlannerMode=day==='all'?'all':'date';
+ if(day!=='all')$('productiondate').value=productionLocalDate(day==='tomorrow'?1:0);
+ resetProductionPlannerPages();renderProductionPlanner();
+}
+function selectProductionPlannerDate(){productionPlannerMode='date';resetProductionPlannerPages();renderProductionPlanner()}
+function productionPlannerPage(key,delta){
+ if(!Object.prototype.hasOwnProperty.call(productionPlannerPages,key))return;
+ productionPlannerPages[key]=Math.max(0,productionPlannerPages[key]+delta);renderProductionPlanner();
+}
+function productionPlannerMarkup(groups){
+ const labels={single:'Single Orders',team:'Team Orders',quote:'All Quotations'};
+ return '<div class="prod-planner-lanes">'+Object.entries(groups).map(([key,group])=>{
+  const pages=Math.max(1,Math.ceil(group.length/PRODUCTION_PLANNER_LIMIT));
+  const page=Math.min(productionPlannerPages[key],pages-1);productionPlannerPages[key]=page;
+  const rows=group.slice(page*PRODUCTION_PLANNER_LIMIT,(page+1)*PRODUCTION_PLANNER_LIMIT);
+  const range=(rows.length?page*PRODUCTION_PLANNER_LIMIT+1:0)+'–'+(page*PRODUCTION_PLANNER_LIMIT+rows.length)+' / '+group.length;
+  return '<section class="prod-planner-lane '+key+'" aria-label="'+esc(labels[key])+'"><div class="prod-planner-heading"><span>'+esc(labels[key])+'</span><b>'+group.length+'</b></div><div class="prod-planner-grid">'+(rows.map(bill=>{
+   const phone=bill.mobile||bill.receiverphone||'';
+   const printer=key==='single'&&bill.singlePrintMode==='printing'?'🖨 ':'';
+   const date=key==='quote'?bill.date:deliveryDateValue(bill);
+   const detail=[bill.no,bill.customer,phone,date,key==='quote'?'Quotation':latestProcess(bill)].filter(Boolean).join(' · ');
+   const action=key==='quote'?'openProductionQuote':'openDashboardTile';
+   return '<button type="button" class="prod-planner-box" aria-label="Open '+esc(bill.no)+'" title="'+esc(detail)+'" onclick="'+productionAction(action,bill)+'"><span class="prod-planner-no">'+printer+esc(bill.no)+'</span>'+(phone?'<small>'+esc(phone)+'</small>':'<small>No phone</small>')+'</button>';
+  }).join('')||'<div class="prod-planner-empty">No matching '+(key==='quote'?'quotations':'orders')+'</div>')+'</div><div class="prod-planner-footer"><button type="button" class="secondary" aria-label="Previous '+esc(labels[key])+'"'+(page===0?' disabled':'')+' onclick="'+esc('productionPlannerPage('+JSON.stringify(key)+',-1)')+'">‹</button><span>'+range+'</span><button type="button" class="secondary" aria-label="Next '+esc(labels[key])+'"'+(page>=pages-1?' disabled':'')+' onclick="'+esc('productionPlannerPage('+JSON.stringify(key)+',1)')+'">›</button></div></section>';
+ }).join('')+'</div>';
+}
+function renderProductionPlanner(){
+ const dateInput=$('productiondate');
+ if(!dateInput.value)dateInput.value=productionLocalDate();
+ const date=normalizedPlannerDate(dateInput.value)||productionLocalDate();
+ const all=productionPlannerMode==='all';
+ const q=$('productionsearch').value.trim().toLowerCase();
+ const groups=productionPlannerGroups(bills,date,q,all);
+ $('prodToday').setAttribute('aria-pressed',String(!all&&date===productionLocalDate()));
+ $('prodTomorrow').setAttribute('aria-pressed',String(!all&&date===productionLocalDate(1)));
+ $('prodAll').setAttribute('aria-pressed',String(all));
+ $('prodplannerinfo').textContent=(all?'All pending orders, including undated.':'Due on selected date: '+date.split('-').reverse().join('/'))+' · '+(groups.single.length+groups.team.length)+' pending orders. Quotations show all dates.';
+ $('productionplanner').innerHTML=productionPlannerMarkup(groups);
+}
+function openProductionQuote(id){
+ const bill=bills.find(bill=>bill.id===id&&isQuotation(bill));if(!bill)return;
+ $('billactiontitle').textContent=bill.no;
+ $('billactiondetails').innerHTML='<p><strong>'+esc(bill.customer||'Customer')+'</strong></p><p>'+esc([bill.mobile,bill.date].filter(Boolean).join(' · '))+'</p><p>Quotation total: '+money(bill.total)+'</p>';
+ $('billactionbuttons').innerHTML='<div class="actions">'+orderButton('printBill',bill,'Preview','secondary')+orderButton('editBill',bill,'Edit','secondary')+orderButton('convertQuotation',bill,'Convert to Bill')+'</div>';
+ $('billactions').showModal();
+}
+function openFullProductionList(){
+ show('production');$('productionfulldetails').open=true;renderProductionFull();$('productionfulldetails').scrollIntoView({block:'start'});
+}
+function renderProductionFull(){
+ const details=$('productionfulldetails'),target=$('productionqueues');
+ if(!details.open){target.replaceChildren();return}
  const query=$('productionsearch').value.trim().toLowerCase();
  const orders=bills.filter(b=>isOrderBill(b)&&(!query||searchBill(b,query))).reverse();
- $('productionqueues').innerHTML=productionBoardMarkup(orders,true,false,Boolean(query));
+ target.innerHTML=productionBoardMarkup(orders,true,false,Boolean(query));
 }
+function renderProduction(){renderProductionPlanner();renderProductionFull()}
 let activeStageBill=null;
 function openStages(id){const b=bills.find(x=>x.id===id);if(!b||!isOrderBill(b))return;activeStageBill=id;show('production');stageeditor.scrollIntoView({block:'start'})}
 function renderStages(){const b=bills.find(x=>x.id===activeStageBill),el=$('stageeditor');el.hidden=!b;if(!b){el.innerHTML='';return}b.stages=b.stages||[];el.innerHTML='<h3>'+esc(b.no)+' — '+esc(b.customer)+'</h3><p class="muted">Any number of optional steps. Tick completed steps, edit names and notes, move steps up/down, or remove them. Changes save immediately for all staff.</p>'+b.stages.map((st,i)=>'<div class="stage-row"><input type="checkbox" '+(st.done?'checked':'')+' onchange="changeStage('+i+',&quot;done&quot;,this.checked)" aria-label="Stage complete"><input type="text" value="'+esc(st.name)+'" onchange="changeStage('+i+',&quot;name&quot;,this.value)" aria-label="Stage name"><input class="stage-note" type="text" placeholder="Reminder / Notes" value="'+esc(st.note||'')+'" onchange="changeStage('+i+',&quot;note&quot;,this.value)"><button class="secondary" onclick="shiftStage('+i+',-1)" '+(i===0?'disabled':'')+'>↑</button><button class="secondary" onclick="shiftStage('+i+',1)" '+(i===b.stages.length-1?'disabled':'')+'>↓</button><button class="secondary" onclick="removeStage('+i+')">✕</button></div>').join('')+'<div class="stage-controls"><input id="nextstage" placeholder="Next stage (e.g. Cutting / Printing)" list="stagechoices"><datalist id="stagechoices"><option value="Order Received"><option value="Cutting"><option value="Printing"><option value="Stitching"><option value="Checking"><option value="Packing"><option value="Rack"><option value="Courier / Bus"><option value="Delivered"></datalist><button onclick="addStage()">+ Add Stage</button><button class="secondary" onclick="show(&quot;history&quot;)">Back to Bill History</button></div><p class="muted">Completed '+b.stages.filter(x=>x.done).length+' / '+b.stages.length+' stages</p>'}
@@ -1766,6 +2046,7 @@ function invoiceCustomerMarkup(bill){
 function printCourier(id){
  const bill=bills.find(x=>x.id===id);
  if(!bill||(!isOrderBill(bill)&&!hasCourierDetails(bill)))return;
+ if(isShopPickup(bill))return alert('Shop Pickup order — courier label is not required.');
  const d=shopDetails();
  const {name,address,phones}=courierDestination(bill);
  const service=courierServiceName(bill);
@@ -2192,9 +2473,103 @@ function renderAccount(){
  $('accountinfo').textContent='Signed in as '+currentUser.name+' · '+currentUser.mobile+' · '+(currentUser.role==='admin'?'Admin':'Staff');
  $('staffpanel').classList.toggle('hidden',currentUser.role!=='admin');
  $('whatsappapipanel').classList.toggle('hidden',currentUser.role!=='admin');
+ $('watemplatecatalog').classList.toggle('hidden',currentUser.role!=='admin');
+ if(currentUser.role==='admin')loadWaTemplates();
  
  if(currentUser.role==='admin')loadStaff();
 }
+const WA_VALUE_LABELS={unmapped:'Not mapped',customerName:'Customer name',invoiceNo:'Bill number',invoiceDate:'Invoice date',totalAmount:'Total amount',amountPaid:'Amount paid',balanceAmount:'Balance amount',rackNo:'Rack number',deliveryDate:'Expected delivery date',pdfLink:'PDF link',invoicePdf:'Invoice PDF document',otpCode:'Verification code (OTP)',customText:'Custom text / manual value'};
+let waCatalog={revision:0,templates:[]},waEditIndex=-1,waCatalogLoaded=false,waCatalogBusy=false;
+const WA_PURPOSE_LABELS={invoice:'Invoice',ready_pickup:'Ready for Pickup',feedback:'Thank-you / feedback',authentication:'Staff OTP',other:'Other'};
+function waCatalogStatus(text){$('watemplatestatus').textContent=text}
+function populateWaFields(select,value='unmapped'){
+ const purpose=$('watemplatepurpose').value,allowOtp=purpose==='authentication',ready=purpose==='ready_pickup';
+ const readyFields=['customerName','invoiceNo','invoiceDate','totalAmount','amountPaid','balanceAmount','rackNo','deliveryDate','customText','unmapped'];
+ select.replaceChildren(...Object.entries(WA_VALUE_LABELS).filter(([key])=>(key!=='otpCode'||allowOtp)&&(!ready||readyFields.includes(key))).map(([key,label])=>new Option(label,key)));
+ select.value=Array.from(select.options).some(x=>x.value===value)?value:'unmapped';
+}
+function renderWaTemplates(){
+ const list=$('watemplatelist');list.replaceChildren();
+ for (const [i,t] of waCatalog.templates.entries()){
+  const item=document.createElement('article');item.className='staffrow';
+  const info=document.createElement('div'),title=document.createElement('strong'),desc=document.createElement('p'),vars=document.createElement('small');
+  title.textContent=t.name+' ('+t.language+')';
+  desc.textContent=(WA_PURPOSE_LABELS[t.purpose]||t.purpose)+' · Header: '+t.header+(t.header!=='none'?' — '+(WA_VALUE_LABELS[t.headerField]||'Not mapped'):'');
+  vars.textContent=t.variables.length?t.variables.map((v,j)=>'{{'+(j+1)+'}} '+(WA_VALUE_LABELS[v]||'Not mapped')).join(' · '):'No body variables';
+  info.append(title,desc,vars);
+  const controls=document.createElement('div');controls.className='actions';
+  for (const [label,fn] of [['Edit',()=>editWaTemplate(i)],['Remove',()=>removeWaTemplate(i)]]){
+   const button=document.createElement('button');button.type='button';button.className='secondary';button.textContent=label;button.onclick=fn;controls.append(button);
+  }
+  item.append(info,controls);list.append(item);
+ }
+ if(!waCatalog.templates.length)list.textContent='No saved templates. Add an approved template.';
+ $('watemplateadd').disabled=!waCatalogLoaded||waCatalogBusy;
+}
+async function loadWaTemplates(){
+ if(currentUser?.role!=='admin'||waCatalogBusy)return;
+ waCatalogBusy=true;$('watemplateadd').disabled=true;waCatalogStatus('Loading template mappings…');
+ try{
+  const result=await api('/api/settings/whatsapp-templates');
+  if(!Array.isArray(result.templates)||!Number.isSafeInteger(result.revision))throw new Error('Invalid catalog response.');
+  waCatalog=result;waCatalogLoaded=true;closeWaTemplateEditor();waCatalogStatus('Template mappings loaded. Sending remains unverified.');
+ }catch(error){waCatalogStatus('Cannot load templates: '+error.message)}
+ finally{waCatalogBusy=false;renderWaTemplates()}
+}
+function closeWaTemplateEditor(){$('watemplateeditor').hidden=true;waEditIndex=-1}
+function editWaTemplate(i){
+ if(!waCatalogLoaded||waCatalogBusy||currentUser?.role!=='admin')return;
+ if(i<0&&waCatalog.templates.length>=50)return waCatalogStatus('Maximum 50 templates.');
+ const t=i<0?{name:'',language:'ta',purpose:'other',header:'none',headerField:'unmapped',variables:[]}:waCatalog.templates[i];
+ if(!t)return;waEditIndex=i;
+ $('watemplateeditheading').textContent=i<0?'Add Approved Template':'Edit Template Mapping';
+ $('watemplatename').value=t.name;$('watemplatelanguage').value=t.language;$('watemplatepurpose').value=t.purpose;$('watemplateheader').value=t.header;$('watemplatebody').value=t.bodyText||'';
+ populateWaFields($('watemplateheaderfield'),t.headerField);waTemplateHeaderChanged();
+ $('watemplatevariables').replaceChildren();t.variables.forEach(addWaTemplateVariable);
+ waTemplatePurposeChanged();$('watemplateeditor').hidden=false;
+}
+function waTemplateHeaderChanged(){
+ const field=$('watemplateheaderfield');field.disabled=$('watemplateheader').value==='none';
+ if(field.disabled)field.value='unmapped';
+}
+function waTemplatePurposeChanged(){
+ const ready=$('watemplatepurpose').value==='ready_pickup';
+ $('watemplatebody').required=ready;
+ $('watemplateheader').disabled=ready;
+ if(ready)$('watemplateheader').value='none';
+ for(const field of [$('watemplateheaderfield'),...$('watemplatevariables').querySelectorAll('select')])populateWaFields(field,field.value);
+ waTemplateHeaderChanged();
+}
+function numberWaVariables(){[...$('watemplatevariables').children].forEach((row,i)=>row.querySelector('b').textContent='{{'+(i+1)+'}}')}
+function addWaTemplateVariable(value='unmapped'){
+ const rows=$('watemplatevariables');if(rows.childElementCount>=20)return waCatalogStatus('Maximum 20 body variables.');
+ const row=document.createElement('div');row.className='payment-entry';
+ const seq=document.createElement('b'),select=document.createElement('select'),remove=document.createElement('button');
+ select.setAttribute('aria-label','Body variable mapping');populateWaFields(select,value);
+ remove.type='button';remove.className='secondary';remove.textContent='Remove';remove.onclick=()=>{row.remove();numberWaVariables()};
+ row.append(seq,select,remove);rows.append(row);numberWaVariables();
+}
+async function persistWaCatalog(templates){
+ if(waCatalogBusy||currentUser?.role!=='admin')return false;
+ waCatalogBusy=true;$('watemplatesave').disabled=true;$('watemplateadd').disabled=true;
+ try{
+  waCatalog=await api('/api/settings/whatsapp-templates',{method:'PUT',body:{revision:waCatalog.revision,templates}});
+  closeWaTemplateEditor();waCatalogStatus('Mapping saved. Provider send test is still required.');return true;
+ }catch(e){waCatalogStatus('Not saved: '+e.message);return false}
+ finally{waCatalogBusy=false;$('watemplatesave').disabled=false;renderWaTemplates()}
+}
+async function saveWaTemplate(){
+ if(!waCatalogLoaded||waCatalogBusy)return;
+ const template={name:$('watemplatename').value.trim(),language:$('watemplatelanguage').value.trim(),purpose:$('watemplatepurpose').value,header:$('watemplateheader').value,headerField:$('watemplateheaderfield').value,bodyText:$('watemplatebody').value.trim(),variables:[...$('watemplatevariables').querySelectorAll('select')].map(x=>x.value)};
+ const templates=waCatalog.templates.slice();if(waEditIndex<0)templates.push(template);else templates[waEditIndex]=template;
+ await persistWaCatalog(templates);
+}
+async function removeWaTemplate(i){
+ if(!waCatalogLoaded||waCatalogBusy||!waCatalog.templates[i])return;
+ if(!confirm('Remove this saved template mapping? The approved Meta template itself will not be deleted.'))return;
+ await persistWaCatalog(waCatalog.templates.filter((_,index)=>index!==i));
+}
+
 async function sendSampleInvoice(button){
  const mobile=$('testmobile').value.trim(),status=$('sampleStatus');
  if(!/^[6-9]\d{9}$/.test(mobile))return status.textContent='Enter a 10-digit Indian mobile number.';
@@ -2206,6 +2581,92 @@ async function sendSampleInvoice(button){
  }catch(e){status.textContent=e.message+' Check WABBS logs before retrying.'}
  finally{button.disabled=false}
 }
+function canSendReadyPickupClient(bill){
+ if(!bill||!isOrderBill(bill)||!['Packing Completed','Ready in Rack'].includes(bill.status))return false;
+ const service=String(bill.courierservice||'').trim();
+ return !service||service==='Shop Pickup / Rack Collection';
+}
+let readyTarget=null,readyCatalog=null,readyPreviewState=null,readyBusy=false,readySession=0,readyPreviewGeneration=0;
+function readyStatus(text){$('readystatus').textContent=text}
+function updateReadySendButton(){
+ $('readysend').disabled=readyBusy||!readyPreviewState?.sendEnabled||!!readyPreviewState?.missing?.length||!$('readyconsent').checked;
+}
+function clearReadyPreview(){
+ readyPreviewGeneration++;readyPreviewState=null;$('readyvalues').textContent='';$('readypreviewtext').textContent='';updateReadySendButton();
+}
+function closeReadyTemplate(){
+ if(readyBusy)return;readySession++;readyTarget=null;readyCatalog=null;clearReadyPreview();$('readytemplatedialog').close();
+}
+async function openReadyTemplate(id){
+ if(readyBusy)return;
+ const bill=bills.find(b=>b.id===id);
+ const meta=syncMeta.get(id);
+ if(!canSendReadyPickupClient(bill))return alert('Ready for Pickup is for packed or rack-ready shop collection orders only.');
+ if(!meta||meta.json!==JSON.stringify(bill))return alert('Save and reopen this bill first.');
+ const session=++readySession;readyTarget={id,version:meta.version};readyCatalog=null;clearReadyPreview();
+ $('readyrecipient').textContent=(bill.customer||'Customer')+' · '+bill.no+' · '+(bill.mobile||'No mobile number');
+ $('readyconsent').checked=false;$('readytemplateselect').replaceChildren();$('readymanualfields').replaceChildren();
+ readyStatus('Loading approved template mappings…');
+ if(!$('readytemplatedialog').open)$('readytemplatedialog').showModal();
+ try{
+  const result=await api('/api/whatsapp/ready-templates');
+  if(session!==readySession)return;
+  readyCatalog=result;
+  $('readytemplateselect').replaceChildren(...result.templates.map((t,i)=>new Option(t.name+' · '+t.language,String(i))));
+  if(!result.templates.length){readyStatus('Admin: add the approved text-only Ready for Pickup template in Settings / WhatsApp Templates.');return}
+  $('readytemplateselect').value='0';await selectReadyTemplate();
+ }catch(e){if(session===readySession)readyStatus(e.message)}
+}
+async function selectReadyTemplate(){
+ clearReadyPreview();
+ const template=readyCatalog?.templates[Number($('readytemplateselect').value)];
+ const fields=$('readymanualfields');fields.replaceChildren();
+ if(!template)return;
+ template.variables.forEach((field,i)=>{
+  if(field!=='customText')return;
+  const label=document.createElement('label');label.textContent='Manual value {{'+(i+1)+'}}';
+  const input=document.createElement('input');input.maxLength=250;input.dataset.position=String(i+1);input.oninput=()=>{clearReadyPreview();readyStatus('Values changed. Preview again before sending.')};
+  label.append(input);fields.append(label);
+ });
+ await previewReadyTemplate();
+}
+function readyRequest(){
+ const template=readyCatalog?.templates[Number($('readytemplateselect').value)];
+ if(!readyTarget||!template)return null;
+ const manual=Object.fromEntries([...$('readymanualfields').querySelectorAll('input')].map(input=>[input.dataset.position,input.value]));
+ return {...readyTarget,name:template.name,language:template.language,catalogRevision:readyCatalog.revision,manual};
+}
+async function previewReadyTemplate(){
+ if(readyBusy)return;
+ const request=readyRequest();if(!request)return;
+ clearReadyPreview();const generation=readyPreviewGeneration,session=readySession;
+ readyStatus('Fetching saved bill values…');
+ try{
+  const preview=await api('/api/whatsapp/ready-preview',{method:'POST',body:request});
+  if(session!==readySession||generation!==readyPreviewGeneration)return;
+  readyPreviewState={...preview,request};
+  $('readyrecipient').textContent=preview.customer+' · '+preview.billNo+' · +'+preview.to;
+  $('readyvalues').textContent=preview.mapped.map((value,i)=>'{{'+(i+1)+'}} '+(value||'[missing]')).join(' | ');
+  $('readypreviewtext').textContent=preview.preview;
+  readyStatus(preview.missing.length?'Missing value(s): '+preview.missing.map(n=>'{{'+n+'}}').join(', ')+'. Complete the saved bill fields or manual value.':preview.sendEnabled?'Preview only — confirm customer consent before sending.':'Preview ready. Sending is disabled until the approved provider template is verified.');
+ }catch(e){if(session===readySession&&generation===readyPreviewGeneration)readyStatus(e.message)}
+ finally{updateReadySendButton()}
+}
+async function sendReadyTemplate(){
+ if(readyBusy||!readyPreviewState?.sendEnabled||readyPreviewState.missing.length||!$('readyconsent').checked)return;
+ const preview=readyPreviewState;
+ if(JSON.stringify(preview.request)!==JSON.stringify(readyRequest()))return alert('Values changed. Preview again.');
+ if(!confirm('Send Ready for Pickup message for '+preview.billNo+' to '+preview.customer+' on +'+preview.to+'?'))return;
+ readyBusy=true;updateReadySendButton();readyStatus('Sending to WhatsApp…');
+ try{
+  const result=await api('/api/whatsapp/ready-send',{method:'POST',body:{...preview.request,customerConsent:true}});
+  $('readyconsent').checked=false;readyPreviewState=null;
+  readyStatus('WABBS accepted the request. Delivery pending confirmation. '+result.messageId);
+ }catch(e){readyPreviewState=null;readyStatus(e.message+' Check WhatsApp before any retry.')}
+ finally{readyBusy=false;updateReadySendButton()}
+}
+$('readytemplatedialog').addEventListener('cancel',event=>{if(readyBusy){event.preventDefault();return}readySession++;readyTarget=null;readyCatalog=null;clearReadyPreview()});
+
 let sendingInvoice=false;
 async function sendInvoiceTemplate(language){
  if(sendingInvoice)return;
