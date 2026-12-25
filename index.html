@@ -316,6 +316,10 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
 .dash-prod-lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}
 .dash-prod-lane{min-width:0;border:1px solid var(--lane-border);border-radius:8px;background:var(--lane-bg);padding:5px}
 .dash-prod-lane.cutting{--lane-bg:#fff8d7;--lane-border:#dca91f;--tile-bg:#ffdf63;--tile-text:#392800}
+.dash-prod-lane.cutting .dash-prod-tile.single-order{--tile-bg:#ffb47b;--lane-border:#de772a;--tile-text:#512504}
+.dash-prod-kind-legend{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:0 3px 5px;font-size:10px}
+.dash-prod-kind-legend span{display:inline-flex;align-items:center;gap:4px;padding:2px 5px;border:1px solid #dca91f;border-radius:4px;background:#ffdf63;color:#392800;font-weight:700}
+.dash-prod-kind-legend .single{background:#ffb47b;border-color:#de772a;color:#512504}
 .dash-prod-lane.inprocess{--lane-bg:#edf5ff;--lane-border:#6796d8;--tile-bg:#c7dfff;--tile-text:#123b72}
 .dash-prod-lane.rackpending{--lane-bg:#edf9ef;--lane-border:#66aa79;--tile-bg:#bceac5;--tile-text:#164c23}
 .dash-prod-label{display:flex;align-items:center;justify-content:space-between;gap:3px;margin-bottom:5px;padding:4px 5px;font-size:12px;font-weight:800;color:var(--tile-text)}
@@ -889,10 +893,14 @@ function dashboardTilesMarkup(groups){
   const visible=group.slice(page*DASH_TILE_LIMIT,(page+1)*DASH_TILE_LIMIT);
   const first=visible.length?page*DASH_TILE_LIMIT+1:0;
   const range=first+'–'+(page*DASH_TILE_LIMIT+visible.length)+' / '+group.length;
-  return '<section class="dash-prod-lane '+key+'" aria-label="'+esc(labels[key])+'"><div class="dash-prod-label"><span>'+esc(labels[key])+'</span><span class="dash-prod-count">'+group.length+'</span></div><div class="dash-prod-grid">'+(visible.map(bill=>{
+  const singles=key==='cutting'?group.filter(bill=>bill.orderCategory==='single').length:0;
+  const legend=key==='cutting'?'<div class="dash-prod-kind-legend"><span>Team '+(group.length-singles)+'</span><span class="single">Single '+singles+'</span></div>':'';
+  return '<section class="dash-prod-lane '+key+'" aria-label="'+esc(labels[key])+'"><div class="dash-prod-label"><span>'+esc(labels[key])+'</span><span class="dash-prod-count">'+group.length+'</span></div>'+legend+'<div class="dash-prod-grid">'+(visible.map(bill=>{
    const stage=productionStage(bill),next=stage==='Rack pending'?'Assign rack':stage+' Done';
-   const title=[bill.no,bill.customer,productionStageTitles[stage]||stage].filter(Boolean).join(' · ');
-   return '<div class="dash-prod-tile" title="'+esc(title)+'"><button type="button" class="dash-prod-id" aria-label="Open bill '+esc(bill.no)+'" onclick="'+productionAction('openDashboardTile',bill)+'">'+esc(bill.no)+'</button><button type="button" class="dash-prod-tick" aria-label="'+esc(next+' for '+bill.no)+'" title="'+esc(next)+'" onclick="'+esc('dashboardTileTick('+JSON.stringify(bill.id)+','+JSON.stringify(stage)+',this)')+'">✓</button></div>';
+   const kind=bill.orderCategory==='single'?'Single':'Team';
+   const title=[bill.no,bill.customer,kind+' Order',productionStageTitles[stage]||stage].filter(Boolean).join(' · ');
+   const kindClass=key==='cutting'?(kind==='Single'?' single-order':' team-order'):'';
+   return '<div class="dash-prod-tile'+kindClass+'" title="'+esc(title)+'"><button type="button" class="dash-prod-id" aria-label="Open '+esc(kind)+' order bill '+esc(bill.no)+'" onclick="'+productionAction('openDashboardTile',bill)+'">'+esc(bill.no)+'</button><button type="button" class="dash-prod-tick" aria-label="'+esc(next+' for '+bill.no)+'" title="'+esc(next)+'" onclick="'+esc('dashboardTileTick('+JSON.stringify(bill.id)+','+JSON.stringify(stage)+',this)')+'">✓</button></div>';
   }).join('')||'<p class="dash-prod-empty">No matching bills</p>')+'</div><div class="dash-prod-page"><button type="button" class="secondary" aria-label="Previous '+esc(labels[key])+'"'+(page===0?' disabled':'')+' onclick="'+esc('dashboardTilePage('+JSON.stringify(key)+',-1)')+'">‹</button><span>'+range+'</span><button type="button" class="secondary" aria-label="Next '+esc(labels[key])+'"'+(page>=pages-1?' disabled':'')+' onclick="'+esc('dashboardTilePage('+JSON.stringify(key)+',1)')+'">›</button></div></section>';
  }).join('')+'</div>';
 }
