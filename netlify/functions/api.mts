@@ -162,7 +162,7 @@ async function createSession(staffId: number) {
 // ---------- bills ----------
 const prefixFor = (type: string) => (type === "quotation" ? "Q" : "RS");
 
-function normalizeFulfillment(bill: any) {
+function normalizeFulfillment(bill: any, previous?: any) {
   if (bill.type === "quotation") {
     delete bill.rackNo;
     delete bill.lastRackNo;
@@ -178,8 +178,14 @@ function normalizeFulfillment(bill: any) {
     delete bill.lastRackNo;
     bill.status = "Shop Sale";
   } else if (bill.type === "order" && bill.status === "Delivered") {
+    // Release the physical rack but keep the last assignment for invoice history.
+    // The previous record also covers older clients that omit lastRackNo on delivery.
+    const previousDeliveredRack = previous?.status === "Delivered" ? rackSlot(previous.lastRackNo) : 0;
+    const historicRack = previousDeliveredRack || rackSlot(bill.rackNo) || rackSlot(bill.lastRackNo)
+      || rackSlot(previous?.rackNo) || rackSlot(previous?.lastRackNo);
+    if (historicRack) bill.lastRackNo = String(historicRack);
+    else delete bill.lastRackNo;
     delete bill.rackNo;
-    delete bill.lastRackNo;
   }
 }
 
@@ -278,7 +284,7 @@ async function saveBills(staff: Staff, changes: any[]) {
           else delete bill.quotationNo;
           if (existing.body.orderCategory === "shop") bill.orderCategory = "shop";
         }
-        normalizeFulfillment(bill);
+        normalizeFulfillment(bill, existing.body);
         const oldPayments = Array.isArray(existing.body.payments) ? existing.body.payments : [];
         const kept = oldPayments.every((p: any, i: number) => stable(p) === stable(bill.payments[i]));
         if (!kept) throw new HttpError(400, "Existing payment entries cannot be removed or changed.");
