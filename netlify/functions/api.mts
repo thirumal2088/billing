@@ -521,6 +521,32 @@ async function resolveReadyPickup(input:any){
  return {bill,template,to,mapped,missing,preview};
 }
 
+// Invoice templates verified in WABBS: document header; six body variables; no dynamic URL button.
+function invoiceTemplatePayload(b:any,language:string,documentUrl:string,phone:string){
+  const total=Number(b.total);
+  const amounts=Array.isArray(b.payments)?b.payments.map((p:any)=>Number(p.amount)):[];
+  if(!Number.isFinite(total)||amounts.some((n:number)=>!Number.isFinite(n))||!b.no||!b.date)
+    throw new HttpError(400,"Invoice number, date, total or payment amount is invalid.");
+  const paid=amounts.reduce((sum:number,n:number)=>sum+n,0);
+  const values=[b.customer||"Customer",b.no,readyPickupDate(b.date),total.toFixed(2),paid.toFixed(2),Math.max(0,total-paid).toFixed(2)];
+  const variables=Object.fromEntries(values.map((x,i)=>["variables_"+(i+1),String(x).replace(/\s+/g," ").trim()]));
+  if(Object.values(variables).some(v=>!v))throw new HttpError(400,"Complete all six invoice fields.");
+  const filename="Invoice-"+String(b.no).replace(/[^a-zA-Z0-9_-]/g,"-").slice(0,80)+".pdf";
+  return {to:"91"+phone,type:"template",template:{name:language==="ta"?"invoice_update_tamil":"invoice_update",language,header_type:"document",header_url:documentUrl,header_filename:filename,...variables}};
+}
+function invoiceAcceptance(status:number,result:any){
+  if(status>=200&&status<300&&result?.success===true&&typeof result.message_id==="string"&&result.message_id.trim())
+    return {accepted:true,messageId:result.message_id};
+  const codeText=[result?.error?.code,result?.code,result?.error?.message,typeof result?.error==="string"?result.error:"",result?.message].filter(v=>typeof v==="string"||typeof v==="number").join(" ");
+  const code=/\b(132001|132012|132000|131026|131047|131049|131042|130472)\b/.exec(codeText)?.[1];
+  if(code==="132001")throw new HttpError(502,"Meta 132001: approved template name or language mismatch. Check WABBS Request Logs.");
+  if(code==="132012"||code==="132000")throw new HttpError(502,"Meta "+code+": template parameter format or count mismatch. Check WABBS Request Logs.");
+  if(code)throw new HttpError(502,"Meta rejected the message ("+code+"). Check WABBS Request Logs.");
+  if(status===401)throw new HttpError(502,"WABBS rejected the API token (HTTP 401). Check token settings.");
+  if(status===400||status===403||status===429||status===503)throw new HttpError(502,"WABBS rejected the request (HTTP "+status+"). Check Request Logs.");
+  throw new HttpError(502,"WABBS acceptance unconfirmed (HTTP "+status+"). Check Report and Request Logs before retrying.");
+}
+
 async function route(req: Request): Promise<Response> {
   const url = new URL(req.url);
   const path = url.pathname.replace(/\/+$/, "");
@@ -687,18 +713,18 @@ async function route(req: Request): Promise<Response> {
   if(path==="/api/whatsapp/send" && method==="POST"){
     await requireStaff(req);
     const {id,version,language,jpeg,sample,mobile}=await readJson(req);
-    if(sample===true){await requireAdmin(req);if(language!=="ta")throw new HttpError(400,"Tamil sample only.");}
+    if(sample===true){await requireAdmin(req);}
     const {WABBS_API_TOKEN:token,WA_PUBLIC_ORIGIN:origin}=process.env;
     if(!token)throw new HttpError(503,"Set WABBS_API_TOKEN on Netlify.");
     if(!["ta","en"].includes(language))throw new HttpError(400,"Unknown language");
-    const {rows}=sample===true?{rows:[{body:{mobile,total:100,no:"TEST",type:"sample"},version}]}:await q("SELECT body,version FROM bills WHERE id=$1",[id]);
+    const {rows}=sample===true?{rows:[{body:{mobile,customer:"Test Customer",total:100,no:"TEST-"+randomBytes(4).toString("hex").toUpperCase(),date:new Date().toLocaleDateString("en-GB",{timeZone:"Asia/Kolkata"}),payments:[],type:"sample"},version}]}:await q("SELECT body,version FROM bills WHERE id=$1",[id]);
     const b=rows[0]?.body;
     if(!b||b.type==="quotation"||String(rows[0].version)!==String(version))throw new HttpError(409,"Reopen the saved invoice.");
     const phone=String(b.mobile||"").replace(/\D/g,"").replace(/^(?:0091|91|0)(?=\d{10}$)/,"");
     if(!/^[6-9]\d{9}$/.test(phone))throw new HttpError(400,"Check customer mobile number.");
-    const ta=language==="ta";
-    let values=[b.customer||"Customer",b.no,Number(b.total).toFixed(2)];
-    if(ta){
+    // Generate a real PDF for both approved document-header templates.
+    let documentUrl="";
+    {
       if(!origin||!/^https:\/\/[a-z0-9.-]+$/i.test(origin)||new URL(origin).origin!==url.origin)throw new HttpError(503,"Set WA_PUBLIC_ORIGIN to this HTTPS site without trailing slash.");
       const doc=await PDFDocument.create();
       if(sample===true){
@@ -706,7 +732,7 @@ async function route(req: Request): Promise<Response> {
         const line=(text:string,y:number,size=14,x=35)=>page.drawText(text,{x,y,size});
         line("RAINBOW SPORTS   /   BOMMIDI",397,18);
         line("TEST INVOICE",330,30);
-        line("TEST-"+randomBytes(4).toString("hex").toUpperCase()+"   |   "+new Date().toLocaleDateString("en-IN",{timeZone:"Asia/Kolkata"}),295);
+        line(b.no+"   |   "+b.date,295);
         line("Sample T-shirt     x 1",226);line("INR 100.00",226,14,395);
         page.drawLine({start:{x:35,y:209},end:{x:505,y:209},thickness:1});
         line("Sample total",180,16);line("INR 100.00",180,16,395);
@@ -721,16 +747,22 @@ async function route(req: Request): Promise<Response> {
       page.drawImage(image,{x:18,y:page.getHeight()-height-18,width:560,height});
       }
       const key=randomBytes(32).toString("hex");
+      documentUrl=origin+"/api/invoice-pdf/"+key+".pdf";
+      // Validate the saved values before writing the temporary PDF link.
+      invoiceTemplatePayload(b,language,documentUrl,phone);
       await q("DELETE FROM wa_invoice_links WHERE expires<=now()");
       await q("INSERT INTO wa_invoice_links VALUES($1,$2,now()+interval '7 days')",[sha256(key),Buffer.from(await doc.save())]);
-      values=[origin+"/api/invoice-pdf/"+key+".pdf"];
+
     }
-    const variables=Object.fromEntries(values.map((x,i)=>["variables_"+(i+1),String(x).replace(/\s+/g," ").trim()]));
-    const payload={to:"91"+phone,type:"template",template:{name:ta?"rainbow_sports_bill_tamil":"invoice",language,...variables}};
-    const response=await fetch("https://wabbs.in/api/wa-send",{method:"POST",redirect:"error",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify(payload),signal:AbortSignal.timeout(12000)});
-    const result:any=await response.json();
-    if(!response.ok||result.success!==true||!result.message_id)throw new HttpError(502,"WABBS did not confirm acceptance. Code "+(Number(result.error?.code)||"unknown"));
-    return json({accepted:true,messageId:result.message_id});
+    const payload=invoiceTemplatePayload(b,language,documentUrl,phone);
+    let response:Response;
+    try{
+      response=await fetch("https://wabbs.in/api/wa-send",{method:"POST",redirect:"error",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify(payload),signal:AbortSignal.timeout(12000)});
+    }catch{
+      throw new HttpError(502,"WABBS acceptance unconfirmed. Check Report and Request Logs before retrying.");
+    }
+    const result:any=await response.json().catch(()=>null);
+    return json(invoiceAcceptance(response.status,result));
   }
 
   // --- bills ---
