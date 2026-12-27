@@ -380,18 +380,49 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
 .prod-planner-footer button{margin:0;padding:3px 6px;font-size:11px}
 #productionfulldetails summary{cursor:pointer;font-size:12px;font-weight:700}
 @media(max-width:760px){.prod-planner-lanes{grid-template-columns:1fr}.prod-planner-grid{max-height:205px}.prod-planner-box{min-height:46px}}
-</style></head><body><div id="loginscreen" class="loginscreen"><form class="panel loginpanel" id="loginform" onsubmit="event.preventDefault();submitLogin()"><h1>🌈 RAINBOW SPORTS</h1><p class="muted">JUSTHUE® • Billing & Order Management</p><h2 id="logintitle">Staff Login</h2><div id="setupfields" class="hidden"><p class="muted">First-time setup: create the owner (admin) login. You need the setup key saved in the Netlify project settings.</p><label>Setup Key</label><input id="setupkey" type="password" autocomplete="off"><label>Your Name</label><input id="setupname" maxlength="80"></div><label>Mobile Number</label><input id="loginmobile" name="username" inputmode="tel" autocomplete="username" maxlength="14" required><label>Password</label><input id="loginpassword" name="password" type="password" autocomplete="current-password" required><p id="loginerror" class="loginerror" role="alert"></p><button id="loginbutton" type="submit">Sign in</button></form></div><header><h1>🌈 RAINBOW SPORTS — BOMMIDI</h1><small>JUSTHUE® • Billing & Order Management</small><div id="userbar" class="hidden"><span id="syncstate" class="syncpill">● Connecting…</span><span id="username"></span><button type="button" class="secondary" onclick="signOut()">Sign out</button></div></header><main><div class="tabs"><button onclick="show('dashboard')" id="tabdashboard">Dashboard</button><button onclick="show('quotations')" id="tabquotations">Quotation</button><button onclick="newBill('order')" id="taborder">Order</button><button onclick="show('shopsales')" id="tabshopsales">Shop Sale</button><button onclick="show('history')" id="tabhistory">All Bills</button><button id="tabrack" onclick="show('rack')">Rack</button><button onclick="show('production')" id="tabproduction">உற்பத்தி</button><button onclick="show('credit')" id="tabcredit">Credit List</button><button onclick="show('reports')" id="tabreports">Monthly Exports</button><button onclick="show('settings')" id="tabsettings">Settings / Backup</button></div>
-<section id="dashboard" class="page"><div class="panel dash-panel"><div class="dash-heading"><h2>Dashboard</h2><div class="actions"><button type="button" onclick="newBill('order')">+ New Invoice / Order</button><button type="button" onclick="newBill('direct')">+ New Shop Sale</button><button onclick="show('rack')">Rack</button><button class="secondary" onclick="show('history')">All Bills</button></div></div></div>
-<div class="panel dash-production-panel"><div class="dash-heading"><h3>Production · உற்பத்தி</h3><button type="button" class="secondary" onclick="openFullProductionList()">Full production list</button></div>
+</style><style id="compact-dashboard-css">
+#dashboard [hidden]{display:none!important}
+.dash-view-switch{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.dash-view-switch .dash-month-button{margin-left:auto}
+#dashboard[data-dashview="cutting"] .dash-prod-lanes{grid-template-columns:1fr}
+#dashboard[data-dashview="cutting"] .dash-prod-grid{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));max-height:330px;gap:5px}
+.dash-cutting-note,.dash-month-note{margin:6px 0 10px;font-size:12px}
+.dash-cutting-scroll{max-height:380px;overflow:auto}
+#dashmonthpanel h3{margin:0}
+.dash-month-filters{display:grid;grid-template-columns:minmax(230px,1.3fr) minmax(125px,.8fr) minmax(180px,1fr) minmax(160px,1fr);gap:10px;margin-top:10px}
+.dash-month-input{display:flex;align-items:center;gap:6px}
+.dash-month-input input{min-width:120px;flex:1}
+.dash-month-input button{white-space:nowrap;font-size:12px;padding:8px}
+.dash-month-pager{display:flex;justify-content:flex-end;gap:9px;align-items:center;margin:7px 0 10px}
+.dash-month-pager .range{font-size:13px;font-weight:700}
+.dash-month-scroll{max-height:56vh;overflow:auto;overscroll-behavior:contain}
+.dash-month-scroll .compact-bills{margin-top:0}
+#dashmonthtotals .bill-list-totals{margin:8px 0}
+@media(max-width:850px){.dash-month-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-view-switch .dash-month-button{margin-left:0}}
+@media(max-width:510px){.dash-month-filters{grid-template-columns:1fr}.dash-view-switch button{flex:1 1 100%;text-align:center}.dash-month-scroll{max-height:60vh}}
+</style></head><body><div id="loginscreen" class="loginscreen"><form class="panel loginpanel" id="loginform" onsubmit="event.preventDefault();submitLogin()"><h1>🌈 RAINBOW SPORTS</h1><p class="muted">JUSTHUE® • Billing & Order Management</p><h2 id="logintitle">Staff Login</h2><div id="setupfields" class="hidden"><p class="muted">First-time setup: create the owner (admin) login. You need the setup key saved in the Netlify project settings.</p><label>Setup Key</label><input id="setupkey" type="password" autocomplete="off"><label>Your Name</label><input id="setupname" maxlength="80"></div><label>Mobile Number</label><input id="loginmobile" name="username" inputmode="tel" autocomplete="username" maxlength="14" required><label>Password</label><input id="loginpassword" name="password" type="password" autocomplete="current-password" required><p id="loginerror" class="loginerror" role="alert"></p><button id="loginbutton" type="submit">Sign in</button></form></div><header><h1>🌈 RAINBOW SPORTS — BOMMIDI</h1><small>JUSTHUE® • Billing & Order Management</small><div id="userbar" class="hidden"><span id="syncstate" class="syncpill">● Connecting…</span><span id="username"></span><button type="button" class="secondary" onclick="signOut()">Sign out</button></div></header><main><div class="tabs"><button onclick="dashboardView='cutting';$('dashcuttingdetails').open=false;show('dashboard')" id="tabdashboard">Dashboard</button><button onclick="show('quotations')" id="tabquotations">Quotation</button><button onclick="newBill('order')" id="taborder">Order</button><button onclick="show('shopsales')" id="tabshopsales">Shop Sale</button><button onclick="show('history')" id="tabhistory">All Bills</button><button id="tabrack" onclick="show('rack')">Rack</button><button onclick="show('production')" id="tabproduction">உற்பத்தி</button><button onclick="show('credit')" id="tabcredit">Credit List</button><button onclick="show('reports')" id="tabreports">Monthly Exports</button><button onclick="show('settings')" id="tabsettings">Settings / Backup</button></div>
+<section id="dashboard" class="page" data-dashview="cutting"><div class="panel dash-panel"><div class="dash-heading"><h2>Dashboard</h2><div class="actions"><button type="button" onclick="newBill('order')">+ New Invoice / Order</button><button type="button" onclick="newBill('direct')">+ New Shop Sale</button><button onclick="show('rack')">Rack</button><button class="secondary" onclick="show('history')">All Bills</button></div></div><div class="dash-view-switch" role="group" aria-label="Dashboard view"><button id="dashviewcutting" type="button" aria-pressed="true" onclick="setDashboardView('cutting')">Cutting Pending · வெட்ட வேண்டியது</button><button id="dashviewproduction" type="button" aria-pressed="false" class="secondary" onclick="setDashboardView('production')">Production &amp; Rack</button><button id="dashviewmonthly" type="button" aria-pressed="false" class="secondary dash-month-button" onclick="setDashboardView('monthly')">Month-wise Bills →</button></div></div>
+<div class="panel dash-production-panel" id="dashworkpanel"><div class="dash-heading"><h3 id="dashworktitle">Cutting Pending · வெட்ட வேண்டியது</h3><button type="button" class="secondary" onclick="openFullProductionList()">Full production list</button></div>
 <input type="search" id="dashsearch" oninput="resetDashboardTilePages();renderDashboard()" placeholder="Bill no / customer / mobile" autocomplete="off">
-<div id="dashproductiontiles" aria-label="Production bill numbers"></div>
+<p class="muted dash-cutting-note" id="dashcuttingnote">All unfinished cutting work across every month. Click bill to view; ✓ marks cutting completed.</p><div id="dashproductiontiles" aria-label="Production bill numbers"></div>
 
-<div id="dashrackstrip" class="dash-rack-strip">
+<div id="dashrackstrip" class="dash-rack-strip" hidden>
  <div class="dash-rack-heading"><strong>ரேக்கில் உள்ளது / Rack 1–50</strong><span id="dashrackcount" class="dash-rack-count" aria-live="polite"></span><button type="button" id="dashrackeye" class="secondary" aria-controls="dashrackslots" aria-expanded="true" title="Show or hide rack boxes" onclick="toggleDashboardRackSlots()">👁 Hide</button></div>
  <div id="dashrackslots" class="dash-rack-grid" aria-label="Rack slots in number order"></div>
 </div>
-<details id="dashcuttingdetails" ontoggle="renderDashboardCuttingDetails()"><summary>Detailed cutting list <span id="pendingcount" class="pill status-pill status-yellow"></span></summary><div id="pendingrows"></div></details></div>
-<div class="panel dash-panel"><div class="hidden" id="stats"></div></div></section>
+<details id="dashcuttingdetails" ontoggle="renderDashboardCuttingDetails()"><summary>Detailed cutting list <span id="pendingcount" class="pill status-pill status-yellow"></span></summary><div id="pendingrows" class="dash-cutting-scroll"></div></details></div>
+<div id="dashmonthpanel" class="panel dash-panel" hidden>
+ <div class="dash-heading"><h3>Month-wise Bills · மாத வாரியாக</h3><span id="dashmonthcount" class="muted" aria-live="polite"></span></div>
+ <div class="dash-month-filters">
+  <div><label for="dashmonth">Invoice month / பில் மாதம்</label><div class="dash-month-input"><input id="dashmonth" type="month" onchange="dashboardMonthChange()"><button type="button" class="secondary" onclick="dashboardAllMonths()">All Months</button></div></div>
+  <div><label for="dashmonthtype">Bill type</label><select id="dashmonthtype" onchange="dashboardMonthFilter()"><option value="all">All Bills</option><option value="single">Single Order</option><option value="team">Team Order</option><option value="shop">Shop Sale</option></select></div>
+  <div><label for="dashmonthstatus">Order status</label><select id="dashmonthstatus" onchange="dashboardMonthFilter()"><option value="all">All Statuses</option><option value="cutting">Cutting Pending</option><option value="inprocess">Cutting Done / In Production</option><option value="rackpending">Packing Done / Rack Pending</option><option value="rack">In Rack</option><option value="courier">Courier / Bus</option><option value="delivered">Delivered</option></select></div>
+  <div><label for="dashmonthsearch">Search</label><input id="dashmonthsearch" type="search" autocomplete="off" placeholder="Bill no / name / phone" oninput="dashboardMonthFilter()"></div>
+ </div>
+ <p class="muted dash-month-note">By invoice date, with current order status. Cutting Pending separately includes older unfinished bills.</p>
+ <div id="dashmonthtotals"></div><div id="dashmonthpager" class="dash-month-pager"></div>
+ <div id="dashmonthrows" class="dash-month-scroll scroll"></div>
+</div><div class="panel dash-panel hidden" id="dashanalyticspanel"><div class="hidden" id="stats"></div></div></section>
 <section id="rack" class="page"><div class="panel"><h2>Rack</h2>
 <input type="search" id="rackquery" oninput="renderRack()" placeholder="Phone / customer / bill / rack number">
 <div class="actions" id="racktabs"></div><div id="racklist" aria-live="polite"></div></div></section>
@@ -980,6 +1011,54 @@ function salesChart(){
  '<div class="chart-foot"><span>'+data.count+' bills</span><span>Order Sales <b>'+fmt(data.orders)+'</b></span><button type="button" onclick="show(&quot;shopsales&quot;)">Shop Sales '+fmt(data.shop)+'</button><span>By invoice date</span></div></details>';
 }
 
+let dashboardView='cutting',dashboardMonthInitialized=false,dashboardMonthPage=0;
+const DASH_MONTH_LIMIT=10;
+function dashboardLocalMonth(now=new Date()){return new Date(now.getTime()+19800000).toISOString().slice(0,7)}
+function dashboardBillMonth(bill){
+ const d=String(bill?.date||'').trim();
+ const iso=/^(\d{4})-(0[1-9]|1[0-2])-\d{2}(?:$|T)/.exec(d);
+ if(iso)return iso[1]+'-'+iso[2];
+ const legacy=/^\d{1,2}\/(0?[1-9]|1[0-2])\/(\d{4})$/.exec(d);
+ return legacy?legacy[2]+'-'+legacy[1].padStart(2,'0'):'';
+}
+function dashboardMonthRows(list,month,type,status,q){
+ return list.filter(bill=>{
+  if(!isOrderBill(bill)&&!isShopSale(bill))return false;
+  if(month&&dashboardBillMonth(bill)!==month)return false;
+  if(type==='shop'&&!isShopSale(bill))return false;
+  if((type==='single'||type==='team')&&(!isOrderBill(bill)||(bill.orderCategory||'team')!==type))return false;
+  if(status!=='all'){
+   if(!isOrderBill(bill))return false;
+   const stage=productionStage(bill);
+   const matched=status==='cutting'?stage==='Cutting':status==='inprocess'?['Printing','Stitching','Packing'].includes(stage):status==='rackpending'?stage==='Rack pending':status==='rack'?stage==='Rack':status==='courier'?stage==='Courier':status==='delivered'?stage==='Delivered':false;
+   if(!matched)return false;
+  }
+  return !q||searchBill(bill,q);
+ }).slice().reverse();
+}
+function setDashboardView(view){
+ if(!['cutting','production','monthly'].includes(view))return;
+ dashboardView=view;
+ if(view==='monthly'&&!dashboardMonthInitialized){$('dashmonth').value=dashboardLocalMonth();dashboardMonthInitialized=true;chartOpen=false;}
+ if(view==='cutting')$('dashcuttingdetails').open=false;
+ resetDashboardTilePages();renderDashboard();
+}
+function dashboardMonthChange(){dashboardMonthInitialized=true;dashboardMonthPage=0;chartOpen=false;renderDashboard()}
+function dashboardAllMonths(){$('dashmonth').value='';dashboardMonthChange()}
+function dashboardMonthFilter(){dashboardMonthPage=0;renderDashboard()}
+function dashboardMonthMove(delta){dashboardMonthPage=Math.max(0,dashboardMonthPage+delta);renderDashboard()}
+function renderDashboardMonth(){
+ const month=$('dashmonth').value,type=$('dashmonthtype').value,status=$('dashmonthstatus').value,q=$('dashmonthsearch').value.trim().toLowerCase();
+ const rows=dashboardMonthRows(bills,month,type,status,q);
+ const pages=Math.max(1,Math.ceil(rows.length/DASH_MONTH_LIMIT));dashboardMonthPage=Math.min(dashboardMonthPage,pages-1);
+ const start=dashboardMonthPage*DASH_MONTH_LIMIT,visible=rows.slice(start,start+DASH_MONTH_LIMIT);
+ $('dashmonthcount').textContent=rows.length+' bills · '+(month||'All months');
+ $('dashmonthtotals').innerHTML=billListTotals(rows);
+ $('dashmonthpager').innerHTML='<button type="button" class="secondary" aria-label="Previous month bill page" onclick="dashboardMonthMove(-1)"'+(dashboardMonthPage===0?' disabled':'')+'>←</button><span class="range">'+(visible.length?start+1:0)+'–'+(start+visible.length)+' / '+rows.length+'</span><button type="button" class="secondary" aria-label="Next month bill page" onclick="dashboardMonthMove(1)"'+(dashboardMonthPage>=pages-1?' disabled':'')+'>→</button>';
+ $('dashmonthrows').innerHTML=visible.length?'<div class="compact-bills">'+visible.map((bill,i)=>compactBillRow(bill,historyBillActions(bill),start+i+1)).join('')+'</div>':'<p class="muted">No matching bills in this month.</p>';
+ $('dashmonthrows').scrollTop=0;
+}
+
 const DASH_TILE_LIMIT=50;
 const dashboardTilePages={cutting:0,inprocess:0,rackpending:0};
 function resetDashboardTilePages(){for(const key of Object.keys(dashboardTilePages))dashboardTilePages[key]=0}
@@ -1073,9 +1152,10 @@ async function dashboardRackDelivered(id,expectedRack,button){
 }
 function renderDashboardTiles(orders,q){
  const groups=dashboardTileGroups(orders,q);
- $('dashproductiontiles').innerHTML=dashboardTilesMarkup(groups);
+ const cuttingOnly=dashboardView==='cutting';
+ $('dashproductiontiles').innerHTML=dashboardTilesMarkup(cuttingOnly?{cutting:groups.cutting}:groups);
  $('pendingcount').textContent=groups.cutting.length+' pending';
- renderDashboardRackSlots(orders,q);
+ if(!cuttingOnly)renderDashboardRackSlots(orders,q);
 }
 function renderDashboardCuttingDetails(){
  const target=$('pendingrows'),details=$('dashcuttingdetails');
@@ -1111,13 +1191,30 @@ async function dashboardTileTick(id,expectedStage,button){
  if(expectedStage==='Rack pending'){await quickAssignRack(id);return}
  if(quickStages.includes(expectedStage))await toggleQuickStage(id,expectedStage,button);
 }
-function renderDashboard(){let orders=bills.filter(isOrderBill);
- const showTotals=canViewBillingTotals();
+function renderDashboard(){
+ const monthView=dashboardView==='monthly',cuttingOnly=dashboardView==='cutting';
+ $('dashboard').dataset.dashview=dashboardView;
+ $('dashworkpanel').hidden=monthView;$('dashmonthpanel').hidden=!monthView;
+ $('dashrackstrip').hidden=cuttingOnly||monthView;$('dashcuttingnote').hidden=!cuttingOnly;
+ $('dashworktitle').textContent=cuttingOnly?'Cutting Pending · வெட்ட வேண்டியது':'Production & Rack · உற்பத்தி';
+ for(const [key,id] of [['cutting','dashviewcutting'],['production','dashviewproduction'],['monthly','dashviewmonthly']]){
+  const button=$(id),active=key===dashboardView;button.setAttribute('aria-pressed',String(active));button.classList.toggle('secondary',!active);
+ }
+ const showTotals=monthView&&canViewBillingTotals();
  $('stats').classList.toggle('hidden',!showTotals);
- $('stats').parentElement.classList.toggle('hidden',!showTotals);
- if(showTotals)salesChart();else $('stats').innerHTML='';
- const q=$('dashsearch').value.trim().toLowerCase();
- renderDashboardTiles(orders,q);renderDashboardCuttingDetails();
+ $('dashanalyticspanel').classList.toggle('hidden',!showTotals);
+ if(monthView){
+  renderDashboardMonth();
+  if(showTotals){
+   const month=$('dashmonth').value;
+   if(month){chartYear=month.slice(0,4);chartMonth=Number(month.slice(5,7))-1}
+   else chartMonth=-2;
+   salesChart();
+  }else $('stats').innerHTML='';
+  return;
+ }
+ $('stats').innerHTML='';
+ renderDashboardTiles(bills.filter(isOrderBill),$('dashsearch').value.trim().toLowerCase());renderDashboardCuttingDetails();
 }
 function needsCutting(b){return isOrderBill(b)&&productionStage(b)==='Cutting'}
 var rackView=1;
@@ -2381,7 +2478,7 @@ function refreshFromServer(){
 function renderActive(force){
  const page=document.querySelector('.page.active')?.id;
  const focused=document.activeElement;
- const typing=focused&&/^(INPUT|SELECT|TEXTAREA)$/.test(focused.tagName)&&!['dashsearch','rackquery','filtersearch','quotationsearch'].includes(focused.id);
+ const typing=focused&&/^(INPUT|SELECT|TEXTAREA)$/.test(focused.tagName)&&!['dashsearch','rackquery','filtersearch','quotationsearch','dashmonthsearch'].includes(focused.id);
  if(!force&&typing){pendingRender=true;return}
  pendingRender=false;
  if(page==='dashboard')renderDashboard();
