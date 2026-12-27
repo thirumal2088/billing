@@ -547,6 +547,85 @@ function invoiceAcceptance(status:number,result:any){
   throw new HttpError(502,"WABBS acceptance unconfirmed (HTTP "+status+"). Check Report and Request Logs before retrying.");
 }
 
+// Exact Tamil utility templates submitted to Meta on 27 December 2026.
+// No staff-selected template name or arbitrary message text reaches WABBS.
+const ORDER_STATUS_TEMPLATES:any={
+  "pickup": {
+    "name": "order_ready_pickup",
+    "label": "Shop Pickup / நேரில் பெறவும்",
+    "body": "*Your Order Status*\n\nவணக்கம் {{1}},\n\nஉங்களது ஆர்டர் வெற்றிகரமாக தயாரித்து முடிக்கப்பட்டுவிட்டது.\nபில் எண்: {{2}}\n\nதயவுசெய்து கடைக்கு நேரில் வந்து உங்கள் ஆர்டரைப் பெற்றுக்கொள்ளவும்.\n\nநன்றி,\nRainbow Sports & JUSTHUE, பொம்மிடி"
+  },
+  "transport": {
+    "name": "order_ready_transport",
+    "label": "Transport / டிரான்ஸ்போர்ட்",
+    "body": "*Your Order Status*\n\nவணக்கம் {{1}},\n\nஉங்களது ஆர்டர் வெற்றிகரமாக தயாரித்து முடிக்கப்பட்டுவிட்டது.\nபில் எண்: {{2}}\nமீதித் தொகை: ₹{{3}}\n\nமீதித் தொகை இருப்பின் செலுத்தவும். தொகை முழுமையாகப் பெறப்பட்டதும் உங்கள் ஆர்டர் டிரான்ஸ்போர்ட் மூலம் அனுப்பப்படும்.\n\nநன்றி,\nRainbow Sports & JUSTHUE, பொம்மிடி"
+  },
+  "courier": {
+    "name": "order_ready_courier",
+    "label": "Courier / கொரியர்",
+    "body": "*Your Order Status*\n\nவணக்கம் {{1}},\n\nஉங்களது ஆர்டர் வெற்றிகரமாக தயாரித்து முடிக்கப்பட்டுவிட்டது.\nபில் எண்: {{2}}\nமீதித் தொகை: ₹{{3}}\n\nமீதித் தொகை இருப்பின் செலுத்தவும். தொகை முழுமையாகப் பெறப்பட்டதும் உங்கள் ஆர்டர் கொரியர் மூலம் அனுப்பப்படும்.\n\nநன்றி,\nRainbow Sports & JUSTHUE, பொம்மிடி"
+  },
+  "dispatched": {
+    "name": "order_dispatched",
+    "label": "Dispatched / அனுப்பப்பட்டது",
+    "body": "*Your Order Status*\n\nவணக்கம் {{1}},\n\nஉங்களது ஆர்டர் அனுப்பப்பட்டுவிட்டது.\nபில் எண்: {{2}}\nஅனுப்பிய சேவை: {{3}}\nபார்சல் / LR / Tracking எண்: {{4}}\n\nஉங்கள் ஆர்டரைப் பெறுவதற்கு இந்த விவரங்களைப் பயன்படுத்திக் கொள்ளலாம்.\n\nநன்றி,\nRainbow Sports & JUSTHUE, பொம்மிடி"
+  }
+};
+function statusDeliveryKind(bill:any){
+ const service=String(bill?.courierservice||"").trim();
+ if(service==="Shop Pickup / Rack Collection")return "pickup";
+ if(["ST Courier","DTDC","Professional Courier"].includes(service))return "courier";
+ if(service==="MSS Transport")return "transport";
+ if(service==="other"){
+   const other=String(bill.othercourierservice||"").trim();
+   if(!other||/shop\s*(pickup|visit)|rack\s*collection/i.test(other))return "";
+   if(/courier|கொரியர்/i.test(other))return "courier";
+   // The form explicitly labels this option Other Transport.
+   return "transport";
+ }
+ return "";
+}
+function statusKind(bill:any){
+ if(!bill||bill.type!=="order"||bill.orderCategory==="shop")throw new HttpError(400,"Order Status is only for customer orders.");
+ const kind=statusDeliveryKind(bill);
+ if(!kind)throw new HttpError(400,"Select the delivery method in this bill first: Shop Pickup, Transport or Courier.");
+ if(bill.status==="Courier / Bus"&&kind!=="pickup")return "dispatched";
+ if(["Packing Completed","Ready in Rack"].includes(bill.status))return kind;
+ throw new HttpError(400,"Order Status is available only after packing or actual dispatch.");
+}
+function statusText(value:any,max=250){
+ return String(value??"").replace(/\s+/g," ").trim().slice(0,max);
+}
+function orderStatusPreview(bill:any,input:any){
+ const kind=statusKind(bill),template=ORDER_STATUS_TEMPLATES[kind];
+ const values=[statusText(bill.customer||"Customer"),statusText(bill.no)];
+ if(kind==="transport"||kind==="courier"){
+  const total=Number(bill.total),amounts=Array.isArray(bill.payments)?bill.payments.map((p:any)=>Number(p.amount)):[];
+  if(bill.total===null||bill.total===""||!Number.isFinite(total)||amounts.some((v:number)=>!Number.isFinite(v)))
+   throw new HttpError(400,"Check saved bill amounts.");
+  const paid=amounts.reduce((sum:number,n:number)=>sum+n,0);
+  values.push(Math.max(0,total-paid).toFixed(2));
+ }
+ if(kind==="dispatched"){
+  const service=statusText(bill.courierservice==="other"?bill.othercourierservice:bill.courierservice);
+  const tracking=input?.noTracking===true?"வழங்கப்படவில்லை":statusText(input?.tracking,120);
+  values.push(service,tracking);
+ }
+ const missing=values.map((v,i)=>v?0:i+1).filter(Boolean);
+ const preview=template.body.replace(/\{\{(\d+)\}\}/g,(_:string,n:string)=>values[Number(n)-1]||"[Enter value]");
+ return {kind,template,mapped:values,missing,preview,customer:values[0],billNo:values[1],to:readyPickupPhone(bill)};
+}
+async function resolveOrderStatus(input:any){
+ if(!UUID_RE.test(String(input?.id||"")))throw new HttpError(400,"Invalid invoice ID.");
+ const {rows}=await q("SELECT body,version FROM bills WHERE id=$1",[input.id]);
+ const bill=rows[0]?.body;
+ if(!bill||String(rows[0].version)!==String(input.version))throw new HttpError(409,"Bill changed. Reopen the saved bill.");
+ return orderStatusPreview(bill,input);
+}
+function orderStatusSendEnabled(name:string){
+ const approved=String(process.env.WA_ORDER_STATUS_APPROVED||"").split(",").map(x=>x.trim());
+ return process.env.WA_ORDER_STATUS_SEND_ENABLED==="true"&&approved.includes(name);
+}
 async function route(req: Request): Promise<Response> {
   const url = new URL(req.url);
   const path = url.pathname.replace(/\/+$/, "");
@@ -680,6 +759,33 @@ async function route(req: Request): Promise<Response> {
     const {rows}=await q("SELECT pdf FROM wa_invoice_links WHERE hash=$1 AND expires>now()",[sha256(pdfMatch[1])]);
     if(!rows.length)throw new HttpError(404,"Invoice link expired or unavailable.");
     return new Response(new Uint8Array(rows[0].pdf),{headers:{"Content-Type":"application/pdf","Content-Disposition":"inline; filename=invoice.pdf","Cache-Control":"private, no-store","Referrer-Policy":"no-referrer","X-Robots-Tag":"noindex","X-Content-Type-Options":"nosniff"}});
+  }
+
+  if(path==="/api/whatsapp/order-status-preview"&&method==="POST"){
+    await requireStaff(req);
+    const ready=await resolveOrderStatus(await readJson(req));
+    return json({kind:ready.kind,label:ready.template.label,templateName:ready.template.name,customer:ready.customer,billNo:ready.billNo,to:ready.to,missing:ready.missing,preview:ready.preview,sendEnabled:orderStatusSendEnabled(ready.template.name)});
+  }
+  if(path==="/api/whatsapp/order-status-send"&&method==="POST"){
+    await requireStaff(req);
+    const input=await readJson(req);
+    if(input?.customerConsent!==true)throw new HttpError(400,"Customer consent is required.");
+    // Re-read the saved bill, so staff cannot choose an inappropriate template or an incorrect balance.
+    const ready=await resolveOrderStatus(input);
+    if(!orderStatusSendEnabled(ready.template.name))throw new HttpError(503,"Order Status sending is disabled until this exact Meta template is approved and tested.");
+    if(ready.missing.length)throw new HttpError(400,"Complete the missing tracking number or choose No tracking number.");
+    if(input.templateName!==ready.template.name||input.preview!==ready.preview)throw new HttpError(409,"Bill or message changed. Preview again.");
+    const token=process.env.WABBS_API_TOKEN;
+    if(!token)throw new HttpError(503,"Set WABBS_API_TOKEN on Netlify.");
+    const variables=Object.fromEntries(ready.mapped.map((value:string,i:number)=>["variables_"+(i+1),value]));
+    const payload={to:ready.to,type:"template",template:{name:ready.template.name,language:"ta",...variables}};
+    let response:Response;
+    try{
+      response=await fetch("https://wabbs.in/api/wa-send",{method:"POST",redirect:"error",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify(payload),signal:AbortSignal.timeout(12000)});
+    }catch{
+      throw new HttpError(502,"WABBS acceptance unconfirmed. Check Report before retrying.");
+    }
+    return json(invoiceAcceptance(response.status,await response.json().catch(()=>null)));
   }
 
   if(path==="/api/whatsapp/ready-templates"&&method==="GET"){
