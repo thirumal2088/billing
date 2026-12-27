@@ -382,6 +382,7 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
 @media(max-width:760px){.prod-planner-lanes{grid-template-columns:1fr}.prod-planner-grid{max-height:205px}.prod-planner-box{min-height:46px}}
 </style><style id="compact-dashboard-css">
 #dashboard [hidden]{display:none!important}
+#dashboard .dash-view-switch button,#dashboard .dash-heading h3,#dashboard .dash-prod-label,#dashboard .dash-month-filters label{font-family:Arial,'Nirmala UI','Noto Sans Tamil',Latha,sans-serif}
 .dash-view-switch{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
 .dash-view-switch .dash-month-button{margin-left:auto}
 #dashboard[data-dashview="cutting"] .dash-prod-lanes{grid-template-columns:1fr}
@@ -395,8 +396,8 @@ button.voice-note-button[data-state="recording"]{background:#a51c30;color:white}
 .dash-month-input button{white-space:nowrap;font-size:12px;padding:8px}
 .dash-month-pager{display:flex;justify-content:flex-end;gap:9px;align-items:center;margin:7px 0 10px}
 .dash-month-pager .range{font-size:13px;font-weight:700}
-.dash-month-scroll{max-height:56vh;overflow:auto;overscroll-behavior:contain}
-.dash-month-scroll .compact-bills{margin-top:0}
+.dash-month-scroll{max-height:clamp(240px,calc(100vh - 560px),540px);overflow:auto;overscroll-behavior:contain}
+.dash-month-scroll .compact-bills{margin-top:0;max-width:100%}
 #dashmonthtotals .bill-list-totals{margin:8px 0}
 @media(max-width:850px){.dash-month-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-view-switch .dash-month-button{margin-left:0}}
 @media(max-width:510px){.dash-month-filters{grid-template-columns:1fr}.dash-view-switch button{flex:1 1 100%;text-align:center}.dash-month-scroll{max-height:60vh}}
